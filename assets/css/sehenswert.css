@@ -13,7 +13,7 @@ License: 	The WebFont(s) listed in this document must follow the YouWorkForThem
 			from using the WebFonts(s) listed without a purchased license. 
 			All details above must always remain unaltered and visible in your CSS.
 */
-@font-face{font-family:'K4 Nob';src:url(../fonts/nobleman.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'K4 Nob';src:url(../../fonts/nobleman.woff2) format('woff2');font-weight:400;font-display:swap}
 :root{--ink:#0b0b0b;--grau:#6b6b6b;--linie:rgba(0,0,0,.13);--gelb:#ffef72;--papier:#f5f4f0;--rand:clamp(20px,5vw,80px);--ease:cubic-bezier(.2,.7,.1,1)}
 body{margin:0;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 .k4{font-family:'neue-haas-grotesk-display',system-ui,sans-serif;color:var(--ink);background:#fff;font-kerning:normal}
