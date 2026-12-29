@@ -51,9 +51,7 @@ function sw_navigation() {
 	);
 }
 
-/** Ist dieser Pfad die aktuelle Seite (oder ein Unterpfad)? */
 function sw_ist_aktiv( $pfad ) {
-	$jetzt = wp_parse_url( home_url( add_query_arg( array() ) ), PHP_URL_PATH ) ?: '/';
-	$req   = isset( $_SERVER['REQUEST_URI'] ) ? wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ) : $jetzt;
+	$req = isset( $_SERVER['REQUEST_URI'] ) ? wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ) : '/';
 	return '/' !== $pfad && 0 === strpos( (string) $req, $pfad );
 }
