@@ -1,0 +1,40 @@
+<?php
+/**
+ * SEHENSWERT – Theme-Grundlage.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'SEHENSWERT_VERSION', '0.1.0' );
+
+add_action( 'after_setup_theme', function () {
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
+	register_nav_menus( array(
+		'haupt' => 'Hauptleiste',
+		'fuss'  => 'Fußzeile',
+	) );
+} );
+
+add_action( 'wp_enqueue_scripts', function () {
+	$uri = get_template_directory_uri();
+	// Neue Haas Grotesk über Adobe Fonts (Kit uzl4voy).
+	wp_enqueue_style( 'sehenswert-adobe-fonts', 'https://use.typekit.net/uzl4voy.css', array(), null );
+	wp_enqueue_style( 'sehenswert', $uri . '/assets/css/sehenswert.css', array( 'sehenswert-adobe-fonts' ), SEHENSWERT_VERSION );
+	wp_enqueue_script( 'sehenswert', $uri . '/assets/js/sehenswert.js', array(), SEHENSWERT_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+} );
+
+// Nobleman-Schrift früh laden (liegt nur auf dem Server unter fonts/).
+add_action( 'wp_head', function () {
+	printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( get_template_directory_uri() . '/fonts/nobleman.woff2' ) );
+}, 1 );
+
+add_filter( 'body_class', function ( $classes ) {
+	$classes[] = 'k4';
+	return $classes;
+} );
+
+// Keine Emoji-Skripte von WordPress.
+remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+remove_action( 'wp_print_styles', 'print_emoji_styles' );
