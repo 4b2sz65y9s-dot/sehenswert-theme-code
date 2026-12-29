@@ -1,0 +1,70 @@
+/* Einzelseiten Ausstellung, Termin, Ort (aus Ausstellung/Termin/Ort.dc.html) */
+.au-kopf{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:64px;align-items:end}
+.au-zeit{position:relative;height:2px;background:var(--linie);margin-top:18px}
+.au-zeit > span{position:absolute;left:0;top:0;height:2px;background:var(--ink)}
+.au-zeit > i{position:absolute;top:-5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--gelb);box-shadow:0 0 0 1px var(--ink)}
+.au-body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:112px;align-items:start}
+.au-info{background:var(--papier);padding:32px 32px 36px;display:grid;gap:22px}
+.au-info dt{margin:0 0 6px}
+.au-info dd{margin:0;font-size:16px;line-height:1.5}
+.au-info > div + div{padding-top:22px;border-top:1px solid var(--linie)}
+.au-karte{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.au-ev{display:grid;grid-template-columns:110px 96px minmax(0,1fr);gap:24px;align-items:center;padding:20px 0;border-top:1px solid var(--linie)}
+.au-ev .bild{aspect-ratio:4/3}
+.au-ev:hover .t,.au-mehr a:hover .t,.au-text:hover .t{background-size:100% 34%}
+.au-mehr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.au-text{display:grid;grid-template-columns:160px minmax(0,1fr);gap:24px;align-items:center;padding:22px 0;border-top:1px solid var(--linie)}
+.au-text .bild{aspect-ratio:4/3}
+@media (max-width:1000px){.au-kopf,.au-body,.au-karte{grid-template-columns:minmax(0,1fr) !important;gap:40px}.au-karte > div:first-child{border-right:0 !important}.au-mehr{grid-template-columns:minmax(0,1fr)}.au-ev{grid-template-columns:80px 72px minmax(0,1fr);gap:14px}.h1m{font-size:52px !important}.au-kopf > div:last-child{align-items:flex-start !important}}
+.au-ig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.au-ig > div{aspect-ratio:4/5;background:var(--papier);display:flex;flex-direction:column;justify-content:space-between;padding:18px;box-sizing:border-box;border:1px solid var(--linie)}
+.au-quelle{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 14px;border:1px solid var(--linie);border-radius:999px;font-size:15px}
+@media (max-width:1000px){.au-ig{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bu-raster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 56px}
+.bu-buch{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;align-items:start}
+.bu-cover{aspect-ratio:3/4;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;background:var(--papier);border:1px solid var(--linie);box-shadow:6px 8px 0 -1px #e4e2da}
+.bu-bild{display:block;width:100%;height:auto;box-shadow:6px 8px 0 -1px #e4e2da}
+.bu-cover.dunkel{background:#111;color:#fff;border-color:#111}
+.bu-cover .lbl{font-size:10px;letter-spacing:1.2px}
+.bu-ct{font:400 17px/1.08 'neue-haas-grotesk-display',sans-serif;letter-spacing:-.01em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical}
+@media (max-width:760px){.bu-raster{grid-template-columns:minmax(0,1fr)}.bu-buch{grid-template-columns:110px minmax(0,1fr);gap:18px}}
+.te-kopf{display:grid;grid-template-columns:240px minmax(0,1fr);gap:72px;align-items:start}
+.te-datum{border-top:1px solid var(--ink);padding-top:18px}
+.te-body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:112px;align-items:start}
+.te-info{background:var(--papier);padding:32px 32px 36px;display:grid;gap:22px;margin:0}
+.te-info dt{margin:0 0 6px}
+.te-info dd{margin:0;font-size:16px;line-height:1.5}
+.te-info > div + div{padding-top:22px;border-top:1px solid var(--linie)}
+.te-ausst{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:center;padding-top:40px;border-top:1px solid var(--ink)}
+.te-ausst:hover .t,.te-ev:hover .t{background-size:100% 34%}
+.te-karte{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.te-ev{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:24px;align-items:baseline;padding:20px 0;border-top:1px solid var(--linie)}
+@media (max-width:1000px){.te-kopf,.te-body,.te-ausst,.te-karte{grid-template-columns:minmax(0,1fr) !important;gap:36px}.te-karte > div:first-child{border-right:0 !important}.te-ev{grid-template-columns:80px minmax(0,1fr);gap:14px}.te-ev > span:last-child{display:none}.h1m{font-size:46px !important}}
+.zeiten{width:100%;border-collapse:collapse;font-size:16px}
+.zeiten td{padding:9px 0;border-top:1px solid var(--linie)}
+.zeiten td:last-child{text-align:right}
+.zeiten tr.heute td{font-weight:500}
+.ev{display:grid;grid-template-columns:96px minmax(0,1fr);gap:22px;align-items:center;padding:22px 0;border-top:1px solid var(--linie)}
+.ev .bild{aspect-ratio:4/3}
+.ev:hover .t{background-size:100% 34%}
+@media (max-width:1000px){.ort-o,.ort-u,.ort-k{grid-template-columns:minmax(0,1fr) !important}.ort-k > div:first-child{border-right:0 !important}.h1m{font-size:56px !important}}
+/* Theme-Ergänzungen */
+.au-aktion{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.au-knoepfe{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.au-text-lang p{margin:0 0 .9em;font-size:24px;line-height:1.45;letter-spacing:-.005em}
+.au-text-lang p:last-child{margin-bottom:0}
+.au-karte > div:first-child,.te-karte > div:first-child{border-right:1px solid var(--ink)}
+.au-karte-bild{min-height:420px;height:100%;aspect-ratio:auto !important}
+.au-karte-leer{background:var(--papier)}
+.ort-text{margin-top:28px;max-width:680px}
+.ort-text p{margin:0 0 .8em;font-size:21px;line-height:1.5}
+.ort-k{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.ort-k > div:first-child{border-right:1px solid var(--ink)}
+.ort-k-rechts{padding:48px var(--rand) 56px}
+.ort-ausst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.kal-menu[hidden]{display:none !important}
+.fakt .pf::after{display:none}
+.h1m{hyphens:auto;-webkit-hyphens:auto}
+.au-karte.ohne-bild,.te-karte.ohne-bild{grid-template-columns:minmax(0,1fr)}
+.ohne-bild > div:first-child{border-right:0 !important}
+@media (max-width:1000px){.au-aktion,.au-knoepfe{align-items:flex-start;justify-content:flex-start}.au-text-lang p{font-size:20px}.ort-k{grid-template-columns:minmax(0,1fr)}.ort-k > div:first-child{border-right:0;border-bottom:1px solid var(--linie)}.ort-ausst{grid-template-columns:minmax(0,1fr)}.au-karte-bild{min-height:260px}}

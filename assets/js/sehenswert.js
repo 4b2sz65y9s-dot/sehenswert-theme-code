@@ -12,12 +12,44 @@
 	document.querySelectorAll('[data-sw-menue-zu]').forEach((k) => k.addEventListener('click', () => setze(false)));
 	document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setze(false); });
 
-	// Merkliste-Zähler (localStorage wie im Prototyp).
-	try {
-		const n = JSON.parse(localStorage.getItem('k4merk') || '[]').length;
+	// Merkliste (localStorage k4merk wie im Prototyp: [{t: a|e|o|t, id}]).
+	const lies = () => { try { return JSON.parse(localStorage.getItem('k4merk') || '[]'); } catch (e) { return []; } };
+	const zaehler = () => {
 		const el = document.querySelector('[data-sw-merk-n]');
-		if (el && n) { el.textContent = n; el.hidden = false; }
-	} catch (e) {}
+		if (!el) return;
+		const n = lies().length;
+		el.textContent = n; el.hidden = !n;
+	};
+	const merkKnopf = (k) => {
+		const [t, id] = k.dataset.swMerk.split(':');
+		const an = lies().some((m) => m.t === t && String(m.id) === id);
+		k.setAttribute('aria-pressed', an ? 'true' : 'false');
+		k.textContent = an ? 'Gemerkt' : 'Merken';
+	};
+	document.querySelectorAll('[data-sw-merk]').forEach((k) => {
+		merkKnopf(k);
+		k.addEventListener('click', () => {
+			const [t, id] = k.dataset.swMerk.split(':');
+			let l = lies();
+			const da = l.some((m) => m.t === t && String(m.id) === id);
+			l = da ? l.filter((m) => !(m.t === t && String(m.id) === id)) : l.concat([{ t, id: Number(id) }]);
+			try { localStorage.setItem('k4merk', JSON.stringify(l)); } catch (e) {}
+			merkKnopf(k); zaehler();
+		});
+	});
+	zaehler();
+
+	// Kalender-Menü („In meinen Kalender“, „Letzten Tag eintragen“).
+	document.querySelectorAll('[data-sw-kal]').forEach((w) => {
+		const b = w.querySelector('button');
+		const m = w.querySelector('.kal-menu');
+		if (!b || !m) return;
+		const setz = (an) => { m.hidden = !an; b.setAttribute('aria-expanded', an ? 'true' : 'false'); };
+		b.addEventListener('click', (e) => { e.stopPropagation(); setz(m.hidden); });
+		m.addEventListener('click', () => setz(false));
+		document.addEventListener('click', (e) => { if (!w.contains(e.target)) setz(false); });
+		document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setz(false); });
+	});
 
 	// Newsletter: Anmeldung ist noch nicht freigeschaltet.
 	const nl = document.querySelector('[data-sw-newsletter]');
