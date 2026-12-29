@@ -11,25 +11,14 @@ function sw_heute() {
 	return wp_date( 'Ymd' );
 }
 
-/** IDs der Ausstellungen, die heute laufen (nur veröffentlicht). */
+/** IDs der Ausstellungen, die heute laufen (nur veröffentlicht, auch ohne Enddatum). */
 function sw_laufende_ids() {
 	static $ids = null;
-	if ( null !== $ids ) {
-		return $ids;
+	if ( null === $ids ) {
+		$ids = array_values( array_filter( sw_ausstellungen_aktuell( array(), 0 ), function ( $a ) {
+			return sw_laufzeit( $a )['laeuft'];
+		} ) );
 	}
-	$heute = sw_heute();
-	$ids   = get_posts( array(
-		'post_type'      => 'k4_ausstellung',
-		'post_status'    => 'publish',
-		'posts_per_page' => -1,
-		'fields'         => 'ids',
-		'no_found_rows'  => true,
-		'meta_query'     => array(
-			'relation' => 'AND',
-			array( 'key' => 'beginn', 'value' => $heute, 'compare' => '<=', 'type' => 'NUMERIC' ),
-			array( 'key' => 'ende', 'value' => $heute, 'compare' => '>=', 'type' => 'NUMERIC' ),
-		),
-	) );
 	return $ids;
 }
 
