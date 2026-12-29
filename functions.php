@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SEHENSWERT_VERSION', '0.4.0' );
+define( 'SEHENSWERT_VERSION', '0.5.0' );
 
 require_once __DIR__ . '/inc/daten.php';
 require_once __DIR__ . '/inc/helfer.php';
@@ -34,6 +34,15 @@ add_action( 'wp_enqueue_scripts', function () {
 		wp_enqueue_style( 'sehenswert-uebersicht', $uri . '/assets/css/uebersicht.css', array( 'sehenswert' ), SEHENSWERT_VERSION );
 	}
 	wp_enqueue_script( 'sehenswert', $uri . '/assets/js/sehenswert.js', array(), SEHENSWERT_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+} );
+
+// /kalender/ zeigt die Terminübersicht (wie /termine/).
+add_action( 'init', function () {
+	add_rewrite_rule( '^kalender/?$', 'index.php?post_type=k4_event', 'top' );
+	if ( '1' !== get_option( 'sw_rewrite_kalender' ) ) {
+		flush_rewrite_rules( false );
+		update_option( 'sw_rewrite_kalender', '1' );
+	}
 } );
 
 // Nobleman-Schrift früh laden (liegt nur auf dem Server unter fonts/).

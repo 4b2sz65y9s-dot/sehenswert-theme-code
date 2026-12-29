@@ -26,6 +26,19 @@
 		k.setAttribute('aria-pressed', an ? 'true' : 'false');
 		k.textContent = an ? 'Gemerkt' : 'Merken';
 	};
+	// Kleine Merk-Knöpfe (nur Symbol) in Listen.
+	document.querySelectorAll('[data-sw-merk-icon]').forEach((k) => {
+		const [t, id] = k.dataset.swMerkIcon.split(':');
+		const setz = () => k.setAttribute('aria-pressed', lies().some((m) => m.t === t && String(m.id) === id) ? 'true' : 'false');
+		setz();
+		k.addEventListener('click', () => {
+			let l = lies();
+			const da = l.some((m) => m.t === t && String(m.id) === id);
+			l = da ? l.filter((m) => !(m.t === t && String(m.id) === id)) : l.concat([{ t, id: Number(id) }]);
+			try { localStorage.setItem('k4merk', JSON.stringify(l)); } catch (e) {}
+			setz(); zaehler();
+		});
+	});
 	document.querySelectorAll('[data-sw-merk]').forEach((k) => {
 		merkKnopf(k);
 		k.addEventListener('click', () => {
@@ -81,6 +94,28 @@
 		const qf = au.querySelector('[data-sw-q]');
 		if (qf) qf.addEventListener('input', () => { st.q = qf.value; zeige(); });
 		au.querySelector('[data-sw-reset]').addEventListener('click', () => { st.zeit = 'alle'; st.region = ''; st.q = ''; if (qf) qf.value = ''; zeige(); });
+	}
+
+	// Kalender: Tag und Art filtern.
+	const kal = document.querySelector('[data-sw-kalender]');
+	if (kal) {
+		const st = { tag: '', typ: '' };
+		const zeige = () => {
+			let gesamt = 0;
+			kal.querySelectorAll('.kal-tag').forEach((sec) => {
+				let n = 0;
+				sec.querySelectorAll('.ev').forEach((e) => { const ok = !st.typ || e.dataset.typ === st.typ; e.hidden = !ok; if (ok) n++; });
+				const sichtbar = n > 0 && (!st.tag || sec.dataset.tag === st.tag);
+				sec.hidden = !sichtbar; if (sichtbar) gesamt += n;
+				const z = sec.querySelector('[data-sw-n]'); if (z) z.textContent = n;
+			});
+			kal.querySelector('[data-sw-leer]').hidden = gesamt > 0;
+			kal.querySelectorAll('[data-sw-tag]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.swTag === st.tag ? 'true' : 'false'));
+			kal.querySelectorAll('[data-sw-typ]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.swTyp === st.typ ? 'true' : 'false'));
+		};
+		kal.querySelectorAll('[data-sw-tag]').forEach((b) => b.addEventListener('click', () => { st.tag = st.tag === b.dataset.swTag ? '' : b.dataset.swTag; zeige(); }));
+		kal.querySelectorAll('[data-sw-typ]').forEach((b) => b.addEventListener('click', () => { st.typ = b.dataset.swTyp; zeige(); }));
+		const alle = kal.querySelector('[data-sw-alle]'); if (alle) alle.addEventListener('click', () => { st.tag = ''; st.typ = ''; zeige(); });
 	}
 
 	// Newsletter: Anmeldung ist noch nicht freigeschaltet.
