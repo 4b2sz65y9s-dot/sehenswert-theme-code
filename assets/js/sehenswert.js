@@ -51,6 +51,38 @@
 		document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setz(false); });
 	});
 
+	// Übersicht Ausstellungen: Zeitraum, Region, Suche, Sortierung.
+	const au = document.querySelector('[data-sw-ausst]');
+	if (au) {
+		const st = { zeit: 'alle', region: '', q: '', sort: 'ende' };
+		const raster = au.querySelector('[data-sw-raster]');
+		const karten = [...au.querySelectorAll('.as-karte')];
+		const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+		const knopf = (sel, wert) => au.querySelectorAll(sel).forEach((b) => b.setAttribute('aria-pressed', b.dataset[Object.keys(b.dataset)[0]] === wert ? 'true' : 'false'));
+		const zeige = () => {
+			let n = 0;
+			const q = norm(st.q.trim());
+			karten.forEach((k) => {
+				const ok = (st.zeit === 'alle' || (st.zeit === 'bald' ? k.dataset.bald === '1' : k.dataset.zeit === st.zeit))
+					&& (!st.region || k.dataset.region === st.region)
+					&& (!q || norm(k.dataset.such).includes(q));
+				k.hidden = !ok; if (ok) n++;
+			});
+			const sorter = { ende: (a, b) => a.dataset.reihe - b.dataset.reihe, beginn: (a, b) => b.dataset.beginn.localeCompare(a.dataset.beginn), titel: (a, b) => a.dataset.titel.localeCompare(b.dataset.titel, 'de') }[st.sort];
+			karten.slice().sort(sorter).forEach((k) => raster.appendChild(k));
+			au.querySelector('[data-sw-anzahl]').textContent = n;
+			au.querySelector('[data-sw-leer]').hidden = n > 0;
+			au.querySelector('[data-sw-reset]').hidden = st.zeit === 'alle' && !st.region && !st.q;
+			knopf('[data-sw-zeit]', st.zeit); knopf('[data-sw-region]', st.region); knopf('[data-sw-sort]', st.sort);
+		};
+		au.querySelectorAll('[data-sw-zeit]').forEach((b) => b.addEventListener('click', () => { st.zeit = b.dataset.swZeit; zeige(); }));
+		au.querySelectorAll('[data-sw-region]').forEach((b) => b.addEventListener('click', () => { st.region = b.dataset.swRegion; zeige(); }));
+		au.querySelectorAll('[data-sw-sort]').forEach((b) => b.addEventListener('click', () => { st.sort = b.dataset.swSort; zeige(); }));
+		const qf = au.querySelector('[data-sw-q]');
+		if (qf) qf.addEventListener('input', () => { st.q = qf.value; zeige(); });
+		au.querySelector('[data-sw-reset]').addEventListener('click', () => { st.zeit = 'alle'; st.region = ''; st.q = ''; if (qf) qf.value = ''; zeige(); });
+	}
+
 	// Newsletter: Anmeldung ist noch nicht freigeschaltet.
 	const nl = document.querySelector('[data-sw-newsletter]');
 	if (nl) nl.addEventListener('submit', (e) => {
