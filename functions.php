@@ -5,7 +5,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SEHENSWERT_VERSION', '0.1.0' );
+define( 'SEHENSWERT_VERSION', '0.2.0' );
+
+require_once __DIR__ . '/inc/daten.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -22,6 +24,8 @@ add_action( 'wp_enqueue_scripts', function () {
 	// Neue Haas Grotesk über Adobe Fonts (Kit uzl4voy).
 	wp_enqueue_style( 'sehenswert-adobe-fonts', 'https://use.typekit.net/uzl4voy.css', array(), null );
 	wp_enqueue_style( 'sehenswert', $uri . '/assets/css/sehenswert.css', array( 'sehenswert-adobe-fonts' ), SEHENSWERT_VERSION );
+	wp_enqueue_style( 'sehenswert-kopf', $uri . '/assets/css/kopf.css', array( 'sehenswert' ), SEHENSWERT_VERSION );
+	wp_enqueue_style( 'sehenswert-fuss', $uri . '/assets/css/fuss.css', array( 'sehenswert' ), SEHENSWERT_VERSION );
 	wp_enqueue_script( 'sehenswert', $uri . '/assets/js/sehenswert.js', array(), SEHENSWERT_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 } );
 
@@ -29,11 +33,6 @@ add_action( 'wp_enqueue_scripts', function () {
 add_action( 'wp_head', function () {
 	printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( get_template_directory_uri() . '/fonts/nobleman.woff2' ) );
 }, 1 );
-
-add_filter( 'body_class', function ( $classes ) {
-	$classes[] = 'k4';
-	return $classes;
-} );
 
 // Keine Emoji-Skripte von WordPress.
 remove_action( 'wp_head', 'print_emoji_detection_script', 7 );

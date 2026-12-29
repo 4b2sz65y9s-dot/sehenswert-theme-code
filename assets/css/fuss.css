@@ -1,0 +1,4 @@
+.spalten a{display:block;padding:5px 0;transition:color .3s}
+.spalten a:hover{color:var(--grau)}
+@media (max-width:900px){.fuss-raster{grid-template-columns:minmax(0,1fr) !important;gap:56px !important}.spalten{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+.nl-falle{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
