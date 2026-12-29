@@ -1,0 +1,10 @@
+# Lizenzierte Schriften nicht ins Repository
+*.woff
+*.woff2
+*.ttf
+*.otf
+fonts/
+# Sonstiges
+.DS_Store
+node_modules/
+*.zip
