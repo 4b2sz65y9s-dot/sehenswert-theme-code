@@ -1,0 +1,18 @@
+/* Einfache Seiten (Impressum, Datenschutz) nach recht_mk.py */
+.re-kopf{padding-top:96px;padding-bottom:56px}
+.re-abschnitt{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;padding:48px 0;border-top:1px solid var(--linie)}
+.re-abschnitt h2{margin:0;font-weight:400;font-size:28px;line-height:1.1;letter-spacing:-.02em}
+.re-text{max-width:760px}
+.re-text p,.re-text li,.re-text label{margin:0;font-size:17px;line-height:1.6}
+.re-text p + p,.re-text p + ul,.re-text ul + p,.re-text p + form,.re-text form + p{margin-top:14px}
+.re-text ul{margin:0;padding-left:20px}
+.re-text li + li{margin-top:6px}
+.re-text h3{margin:28px 0 8px;font-weight:500;font-size:17px}
+.re-text h3:first-child{margin-top:0}
+.re-text a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.re-optout{margin-top:22px;padding:20px 22px;border-top:2px solid var(--ink);background:#f6f5f1}
+.re-optout p{font-size:15px;color:#555}
+.re-optout form{display:flex;gap:12px;align-items:flex-start}
+.re-optout input[type=checkbox]{width:20px;height:20px;margin:3px 0 0;accent-color:#000;flex:none}
+.re-optout label strong{font-weight:500}
+@media (max-width:900px){.re-abschnitt{grid-template-columns:minmax(0,1fr);gap:18px}}

@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SEHENSWERT_VERSION', '0.10.0' );
+define( 'SEHENSWERT_VERSION', '0.11.0' );
 
 require_once __DIR__ . '/inc/daten.php';
 require_once __DIR__ . '/inc/helfer.php';
@@ -40,6 +40,9 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 	if ( get_query_var( 'sw_magazin' ) ) {
 		wp_enqueue_style( 'sehenswert-magazin', $uri . '/assets/css/magazin.css', array( 'sehenswert' ), SEHENSWERT_VERSION );
+	}
+	if ( is_page() && ! is_front_page() ) {
+		wp_enqueue_style( 'sehenswert-recht', $uri . '/assets/css/recht.css', array( 'sehenswert' ), SEHENSWERT_VERSION );
 	}
 	if ( is_front_page() ) {
 		wp_enqueue_style( 'sehenswert-start', $uri . '/assets/css/start.css', array( 'sehenswert' ), SEHENSWERT_VERSION );
