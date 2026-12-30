@@ -35,3 +35,4 @@
 @media (max-width:1000px){.gross-raster{grid-template-columns:minmax(0,1fr) !important}}
 .kal-tag[hidden],.ev[hidden],[data-sw-leer][hidden]{display:none !important}
 .ev .bild{display:block}
+@media (max-width:700px){[data-sw-kalender] .ev{grid-template-columns:64px minmax(0,1fr);gap:14px 16px}[data-sw-kalender] .ev .bild{display:none}[data-sw-kalender] .ev>a span[style*="font-size: 30px"]{font-size:22px !important;hyphens:auto;overflow-wrap:anywhere}[data-sw-kalender] .ev>span:last-child{grid-column:2}[data-sw-kalender] .kal-tag h2{font-size:28px !important}[data-sw-alle]{text-align:right;max-width:50%}}
