@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SEHENSWERT_VERSION', '0.6.0' );
+define( 'SEHENSWERT_VERSION', '0.7.0' );
 
 require_once __DIR__ . '/inc/daten.php';
 require_once __DIR__ . '/inc/helfer.php';
@@ -29,6 +29,9 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'sehenswert-fuss', $uri . '/assets/css/fuss.css', array( 'sehenswert' ), SEHENSWERT_VERSION );
 	if ( is_singular( array( 'k4_ausstellung', 'k4_event', 'k4_ort' ) ) ) {
 		wp_enqueue_style( 'sehenswert-einzel', $uri . '/assets/css/einzel.css', array( 'sehenswert' ), SEHENSWERT_VERSION );
+	}
+	if ( is_front_page() ) {
+		wp_enqueue_style( 'sehenswert-start', $uri . '/assets/css/start.css', array( 'sehenswert' ), SEHENSWERT_VERSION );
 	}
 	if ( is_post_type_archive( array( 'k4_ausstellung', 'k4_event', 'k4_ort' ) ) ) {
 		wp_enqueue_style( 'sehenswert-uebersicht', $uri . '/assets/css/uebersicht.css', array( 'sehenswert' ), SEHENSWERT_VERSION );

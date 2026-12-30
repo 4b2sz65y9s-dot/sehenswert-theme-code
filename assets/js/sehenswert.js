@@ -147,6 +147,39 @@
 		ol.querySelector('[data-sw-reset] button').addEventListener('click', () => { st.typ = ''; st.region = ''; st.lauf = false; st.q = ''; q.value = ''; zeige(); });
 	}
 
+	// Startseite: Bühne wechselt alle 8 Sekunden (beim ersten Besuch erst nach „Abspielen“).
+	const bu = document.querySelector('[data-sw-buehne]');
+	if (bu) {
+		const held = [...bu.querySelectorAll('.held')];
+		const reiter = [...bu.querySelectorAll('[data-sw-reiter]')];
+		const pause = bu.querySelector('[data-sw-pause]');
+		const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		let akt = 0, timer = null, laeuft = false;
+		try { laeuft = !ruhig && localStorage.getItem('k4besuch') === '1'; localStorage.setItem('k4besuch', '1'); } catch (e) {}
+		const zeige = (i) => {
+			akt = (i + held.length) % held.length;
+			held.forEach((h, j) => {
+				const an = j === akt;
+				h.style.opacity = an ? '1' : '0'; h.style.pointerEvents = an ? '' : 'none';
+				h.setAttribute('aria-hidden', an ? 'false' : 'true');
+				h.querySelectorAll('a').forEach((a) => { if (an) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); });
+			});
+			reiter.forEach((r, j) => {
+				r.setAttribute('aria-pressed', j === akt ? 'true' : 'false');
+				const f = r.querySelector('.fortschritt > span');
+				f.classList.remove('laeuft'); void f.offsetWidth;
+				if (j === akt && laeuft) f.classList.add('laeuft');
+			});
+		};
+		const start = () => { clearInterval(timer); if (laeuft && held.length > 1) timer = setInterval(() => zeige(akt + 1), 8000); };
+		const setz = () => { if (pause) pause.textContent = laeuft ? 'Anhalten' : 'Abspielen'; };
+		reiter.forEach((r) => r.addEventListener('click', () => { zeige(Number(r.dataset.swReiter)); start(); }));
+		if (pause) pause.addEventListener('click', () => { laeuft = !laeuft; setz(); zeige(akt); start(); });
+		bu.addEventListener('mouseenter', () => clearInterval(timer));
+		bu.addEventListener('mouseleave', start);
+		setz(); zeige(0); start();
+	}
+
 	// Newsletter: Anmeldung ist noch nicht freigeschaltet.
 	const nl = document.querySelector('[data-sw-newsletter]');
 	if (nl) nl.addEventListener('submit', (e) => {
