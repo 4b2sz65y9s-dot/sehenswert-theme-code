@@ -180,6 +180,23 @@
 		setz(); zeige(0); start();
 	}
 
+	// Magazin: Rubrik filtern.
+	const mg = document.querySelector('[data-sw-magazin]');
+	if (mg) {
+		mg.querySelectorAll('[data-sw-rub]').forEach((b) => b.addEventListener('click', () => {
+			const r = b.dataset.swRub;
+			mg.querySelectorAll('[data-sw-rub]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+			mg.querySelectorAll('.mg-raster > a').forEach((a) => { a.hidden = !!r && a.dataset.rub !== r; });
+		}));
+	}
+
+	// Artikel: Anhören und Link kopieren.
+	const hk = document.querySelector('[data-sw-hoer]'), hoerAu = document.querySelector('[data-sw-audio]');
+	if (hk && hoerAu) hk.addEventListener('click', () => { hoerAu.hidden = false; if (hoerAu.paused) hoerAu.play(); else hoerAu.pause(); });
+	document.querySelectorAll('[data-sw-link]').forEach((b) => b.addEventListener('click', () => {
+		if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.swLink).then(() => { b.textContent = '✓'; setTimeout(() => { b.textContent = '↗'; }, 1600); });
+	}));
+
 	// Newsletter: Anmeldung ist noch nicht freigeschaltet.
 	const nl = document.querySelector('[data-sw-newsletter]');
 	if (nl) nl.addEventListener('submit', (e) => {

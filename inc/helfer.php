@@ -337,3 +337,53 @@ function sw_osm_link( $ort ) {
 	}
 	return 'https://www.openstreetmap.org/?mlat=' . rawurlencode( $ort['lat'] ) . '&mlon=' . rawurlencode( $ort['lng'] ) . '#map=17/' . rawurlencode( $ort['lat'] ) . '/' . rawurlencode( $ort['lng'] );
 }
+
+/** Magazin-Text: Rubrik, Datum, Bild, Teaser, Ort der Ausstellung, Lesezeit. */
+function sw_text( $p ) {
+	$p    = get_post( $p );
+	$kat  = get_the_category( $p->ID );
+	$aus  = maybe_unserialize( get_post_meta( $p->ID, 'bezug_ausstellungen', true ) );
+	$aid  = is_array( $aus ) && $aus ? (int) $aus[0] : 0;
+	$ort  = $aid ? sw_ort( get_post_meta( $aid, 'ort', true ) ) : null;
+	if ( ! $ort ) {
+		$orte = maybe_unserialize( get_post_meta( $p->ID, 'bezug_orte', true ) );
+		$ort  = is_array( $orte ) && $orte ? sw_ort( (int) $orte[0] ) : null;
+	}
+	$inhalt = (string) $p->post_content;
+	$pos    = strpos( $inhalt, '<figure class="k4-bildstrecke"' );
+	$text   = false !== $pos ? substr( $inhalt, 0, $pos ) : $inhalt;
+	$worte  = str_word_count( wp_strip_all_tags( $text ) );
+	$autor  = get_the_author_meta( 'display_name', $p->post_author );
+	if ( ! $autor || 'mag_k4_nolte' === get_the_author_meta( 'user_login', $p->post_author ) ) {
+		$autor = 'Redaktion';
+	}
+	return array(
+		'id'      => $p->ID,
+		'titel'   => get_the_title( $p ),
+		'url'     => get_permalink( $p ),
+		'rubrik'  => $kat ? $kat[0]->name : 'Magazin',
+		'datum'   => wp_date( 'j. F Y', get_post_timestamp( $p ) ),
+		'kurz'    => wp_date( 'j.n.Y', get_post_timestamp( $p ) ),
+		'monat'   => wp_date( 'F Y', get_post_timestamp( $p ) ),
+		'teaser'  => $p->post_excerpt ? $p->post_excerpt : wp_trim_words( wp_strip_all_tags( $text ), 30, ' …' ),
+		'bild'    => sw_bild( get_post_thumbnail_id( $p ) ),
+		'ort'     => $ort,
+		'wo'      => $ort ? $ort['n'] . ' · ' . $ort['stadt'] : '',
+		'aid'     => $aid,
+		'lesezeit' => max( 1, (int) round( $worte / 220 ) ) . ' Min.',
+		'autor'   => $autor,
+		'text'    => $text,
+		'rest'    => false !== $pos ? substr( $inhalt, $pos ) : '',
+	);
+}
+
+/** Kritiken aus der Lektüre zu einem Text (veröffentlicht, mit Haltung). */
+function sw_stimmen( $aid ) {
+	if ( ! $aid ) {
+		return array();
+	}
+	$l = get_posts( array( 'post_type' => 'k4_lektuere', 'post_status' => 'publish', 'numberposts' => -1, 'meta_query' => array( array( 'key' => 'bereich', 'value' => 'presseschau' ), array( 'key' => 'bezug_ausstellungen', 'value' => '"' . (int) $aid . '"', 'compare' => 'LIKE' ) ) ) );
+	return array_values( array_filter( $l, function ( $x ) {
+		return '' !== (string) get_post_meta( $x->ID, 'haltung', true );
+	} ) );
+}
