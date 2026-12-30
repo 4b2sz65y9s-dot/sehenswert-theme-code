@@ -33,3 +33,4 @@
 @keyframes k4sBox{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 @media (max-width:700px){.k4s{padding:0}.k4s-box{max-height:100vh;height:100%;border:0}.k4s-feld{font-size:24px}.k4s-kopf,.k4s-r{padding-left:var(--rand);padding-right:var(--rand)}.k4s-fuss{display:none}}
 @media (prefers-reduced-motion:reduce){.k4s,.k4s-box{animation:none}}
+.k4s-feld:focus,.k4s-feld:focus-visible{outline:none;box-shadow:none}

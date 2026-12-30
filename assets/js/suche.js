@@ -44,7 +44,7 @@
 
 	const gruppen = (q) => {
 		if (!q) {
-			const jetzt = IDX ? IDX.filter((e) => e.y === 'a' && e.l && e.b).sort((a, b) => a.e - b.e).slice(0, 5).map((e) => ({ e, pos: -1 })) : [];
+			const jetzt = IDX ? IDX.filter((e) => e.y === 'a' && e.l && e.b).sort((a, b) => (a.e || 99999999) - (b.e || 99999999)).slice(0, 5).map((e) => ({ e, pos: -1 })) : [];
 			const wege = [
 				['Kalender: heute und diese Woche', (ZAHL.termine || 0) + ' kommende Termine', 'kalender/', '◷'],
 				['Alle Ausstellungen', 'Was gerade läuft und was bald endet', 'ausstellungen/', '◫'],
