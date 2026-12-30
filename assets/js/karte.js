@@ -134,6 +134,16 @@
 				zeichne();
 			});
 		}
+		// Sprung auf ein Werk (#werk-ID, z. B. aus der Suche).
+		const zumWerk = () => {
+			const m = /^#werk-(\d+)$/.exec(location.hash); if (!m) return;
+			const w = D.werke.find((x) => x.id === Number(m[1])); if (!w) return;
+			st.sicht = 'ms'; st.skulp = true; st.swahl = w.id; st.wahl = null;
+			st.v.ms = { z: 2, cx: w.ms[0], cy: w.ms[1] };
+			zeichne();
+			el.scrollIntoView({ block: 'center' });
+		};
+		if (D.werke.length && opt.skulpturen) { window.addEventListener('hashchange', zumWerk); zumWerk(); }
 		zeichne();
 	};
 

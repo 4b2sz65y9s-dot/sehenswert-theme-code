@@ -5,11 +5,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SEHENSWERT_VERSION', '0.11.0' );
+define( 'SEHENSWERT_VERSION', '0.12.0' );
 
 require_once __DIR__ . '/inc/daten.php';
 require_once __DIR__ . '/inc/helfer.php';
 require_once __DIR__ . '/inc/karte.php';
+require_once __DIR__ . '/inc/suche.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -50,6 +51,9 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( is_post_type_archive( array( 'k4_ausstellung', 'k4_event', 'k4_ort' ) ) ) {
 		wp_enqueue_style( 'sehenswert-uebersicht', $uri . '/assets/css/uebersicht.css', array( 'sehenswert' ), SEHENSWERT_VERSION );
 	}
+	wp_enqueue_style( 'sehenswert-suche', $uri . '/assets/css/suche.css', array( 'sehenswert' ), SEHENSWERT_VERSION );
+	wp_enqueue_script( 'sehenswert-suche', $uri . '/assets/js/suche.js', array(), SEHENSWERT_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	wp_add_inline_script( 'sehenswert-suche', 'window.swSuche=' . wp_json_encode( array( 'api' => rest_url( 'sehenswert/v1/suche' ), 'home' => home_url( '/' ) ) ) . ';', 'before' );
 	wp_enqueue_script( 'sehenswert', $uri . '/assets/js/sehenswert.js', array(), SEHENSWERT_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 } );
 

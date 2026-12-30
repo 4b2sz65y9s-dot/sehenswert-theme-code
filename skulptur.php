@@ -104,7 +104,7 @@ $spr_name = array( 'de' => 'Deutsch', 'en' => 'Englisch' );
 	</div>
 </section>
 
-<section class="wrap sp-zwei" style="display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 112px; align-items: start; padding-top: 72px; padding-bottom: 128px">
+<section class="wrap sp-zwei" id="lektuere" style="scroll-margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 112px; align-items: start; padding-top: 72px; padding-bottom: 128px">
 	<div>
 		<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 22px"><h2 class="sw" style="margin: 0; font-size: 56px; line-height: 1"><?php echo sw_nob( 'Lektüre' ); // phpcs:ignore ?></h2><span class="lbl grau num"><span data-sw-anz><?php echo count( $liste ); ?></span> Texte</span></div>
 		<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px">
