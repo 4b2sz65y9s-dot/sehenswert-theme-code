@@ -17,7 +17,7 @@ while ( have_posts() ) :
 	?>
 <section class="wrap re-kopf">
 	<p class="lbl grau" style="margin: 0 0 18px"><?php echo $recht ? 'SEHENSWERT · Rechtliches' : 'SEHENSWERT'; ?></p>
-	<h1 class="sw" style="margin: 0; font-size: clamp(64px, 7.4vw, 124px); line-height: .9"><?php echo sw_nob( get_the_title() ); // phpcs:ignore ?></h1>
+	<h1 class="sw" style="margin: 0; font-size: clamp(44px, 11vw, 124px); line-height: .9"><?php echo sw_nob( get_the_title() ); // phpcs:ignore ?></h1>
 	<?php if ( $vor ) : ?>
 	<p style="margin: 28px 0 0; max-width: 760px; font-size: 21px; line-height: 1.45"><?php echo esc_html( $vor ); ?></p>
 	<?php endif; ?>
