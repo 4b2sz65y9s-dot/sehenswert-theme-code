@@ -150,7 +150,7 @@ $spr_name = array( 'de' => 'Deutsch', 'en' => 'Englisch' );
 	</aside>
 </section>
 
-<section id="karte" style="border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); margin-bottom: 112px">
+<section style="border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); margin-bottom: 112px">
 	<?php sw_karte( array( 'hoehe' => 760, 'skulpturen' => true ) ); ?>
 </section>
 

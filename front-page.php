@@ -206,7 +206,7 @@ $tage_sp = sw_tage_bis_skulptur();
 			<p style="margin: 0; padding: 22px 0; border-top: 1px solid var(--linie); font-size: 18px; line-height: 1.4">Gerade sind keine Termine eingetragen. <a href="<?php echo esc_url( home_url( '/ausstellungen/' ) ); ?>" class="ps-link"><?php echo count( $laufende ); ?> Ausstellungen laufen</a>, die meisten Häuser haben am Wochenende geöffnet.</p>
 		<?php endif; ?>
 	</div>
-	<div id="karte"><?php sw_karte( array( 'hoehe' => 760 ) ); ?></div>
+	<div><?php sw_karte( array( 'hoehe' => 760 ) ); ?></div>
 </section>
 
 <?php if ( $texte ) : ?>
