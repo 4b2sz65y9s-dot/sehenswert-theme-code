@@ -1,7 +1,7 @@
 <?php
 /**
  * Schwerpunkt Skulptur Projekte (nach Skulptur.dc.html), erreichbar unter /skulptur-projekte-2027/.
- * Art Map, Sommerseite und Partner-Anzeige folgen.
+ * Sommerseite und Partner-Anzeige folgen.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -150,11 +150,15 @@ $spr_name = array( 'de' => 'Deutsch', 'en' => 'Englisch' );
 	</aside>
 </section>
 
+<section id="karte" style="border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); margin-bottom: 112px">
+	<?php sw_karte( array( 'hoehe' => 760, 'skulpturen' => true ) ); ?>
+</section>
+
 <?php if ( $w_gr ) : ?>
 <section class="wrap" style="padding-bottom: 144px">
 	<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 28px">
 		<div><p class="lbl grau" style="margin: 0 0 14px">Stadtraum</p><h2 style="margin: 0; font-weight: 400; font-size: 64px; line-height: 1; letter-spacing: -0.03em">Im Stadtraum geblieben</h2></div>
-		<p class="grau" style="margin: 0; max-width: 420px; font-size: 15px; line-height: 1.5"><span class="num"><?php echo count( $werke ); ?></span> Arbeiten aus fünfzig Jahren stehen noch. Die Art Map mit allen Standorten folgt, die Standorte für 2027 tragen wir ein, sobald sie öffentlich sind.</p>
+		<p class="grau" style="margin: 0; max-width: 420px; font-size: 15px; line-height: 1.5"><span class="num"><?php echo count( $werke ); ?></span> Arbeiten aus fünfzig Jahren stehen noch. Raute auf der Karte: steht noch, gestrichelt: stand einmal dort. Die Standorte für 2027 tragen wir ein, sobald sie öffentlich sind.</p>
 	</div>
 	<?php foreach ( $w_gr as $aus => $ws ) : ?>
 		<div class="gruppe">

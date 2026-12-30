@@ -5,10 +5,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SEHENSWERT_VERSION', '0.9.0' );
+define( 'SEHENSWERT_VERSION', '0.10.0' );
 
 require_once __DIR__ . '/inc/daten.php';
 require_once __DIR__ . '/inc/helfer.php';
+require_once __DIR__ . '/inc/karte.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );

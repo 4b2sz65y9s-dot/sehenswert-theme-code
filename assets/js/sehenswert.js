@@ -139,6 +139,8 @@
 			ol.querySelectorAll('[data-sw-typ]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.swTyp === st.typ ? 'true' : 'false'));
 			ol.querySelectorAll('[data-sw-region]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.swRegion === st.region ? 'true' : 'false'));
 			ol.querySelector('[data-sw-lauf]').setAttribute('aria-pressed', st.lauf ? 'true' : 'false');
+			const ids = (st.typ || st.region || st.lauf || st.q) ? [...ol.querySelectorAll('.ortz:not([hidden])')].map((a) => Number(a.dataset.id)) : null;
+			document.dispatchEvent(new CustomEvent('sw-karte-nur', { detail: ids }));
 		};
 		ol.querySelectorAll('[data-sw-typ]').forEach((b) => b.addEventListener('click', () => { st.typ = b.dataset.swTyp; zeige(); }));
 		ol.querySelectorAll('[data-sw-region]').forEach((b) => b.addEventListener('click', () => { st.region = st.region === b.dataset.swRegion ? '' : b.dataset.swRegion; zeige(); }));

@@ -1,0 +1,60 @@
+/* Art Map (nach Karte.dc.html) */
+.k4-karte{position:relative;overflow:hidden;background:#efeee9;color:#000}
+.k4-kl{position:absolute;top:0;left:0;right:0;padding:22px 28px 12px;background:#efeee9;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;z-index:7}
+.k4-titel{font-size:34px;line-height:1}
+.k4-chips{display:flex;gap:8px}
+.k4-chips .chip{white-space:nowrap}
+.k4-chips .chip[hidden]{display:none}
+.k4-raute{display:inline-block;width:9px;height:9px;background:#fff;border:1.5px solid currentColor;transform:rotate(45deg);margin-right:6px}
+.k4-leg{display:flex;gap:18px;align-items:center}
+.k4-leg>span{display:inline-flex;gap:6px;align-items:center}
+.k4-leg>span[hidden]{display:none}
+.k4-l-gelb{width:12px;height:12px;border-radius:50%;background:#ffef72;border:1.5px solid #000}
+.k4-l-ort{width:10px;height:10px;border-radius:50%;background:#000}
+.k4-l-sk{width:10px;height:10px;background:#fff;border:2px solid #000}
+.k4-fl{position:absolute;inset:84px 0 0;overflow:hidden;border-top:1px solid #dedcd4;touch-action:pan-y}
+.k4-rahmen{position:absolute;inset:0 28px 28px}
+.k4-box{position:relative;height:100%;aspect-ratio:1000/781;margin:0 auto;max-width:100%;container-type:inline-size}
+.k4-gk{position:absolute;pointer-events:none;max-width:none;display:block;transition:left .9s cubic-bezier(.65,0,.3,1),top .9s cubic-bezier(.65,0,.3,1),width .9s cubic-bezier(.65,0,.3,1),height .9s cubic-bezier(.65,0,.3,1)}
+.k4-lbl{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;font-family:'K4 Haas','Inter Tight',sans-serif}
+.k4-punkt{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.k4-punkt span{display:block;box-sizing:border-box;border-radius:50%;transition:transform .15s}
+.k4-punkt:hover span,.k4-punkt:focus-visible span{transform:scale(1.5)}
+.k4-punkt:hover span[style*="rotate"],.k4-punkt:focus-visible span[style*="rotate"]{transform:rotate(45deg) scale(1.5) !important}
+.k4-punkt.lebt::after{content:"";position:absolute;inset:4px;border-radius:50%;pointer-events:none;animation:k4atmen 3.2s ease-out infinite}
+@keyframes k4atmen{0%{box-shadow:0 0 0 0 rgba(255,239,114,.85)}70%,100%{box-shadow:0 0 0 12px rgba(255,239,114,0)}}
+.k4-punkt:focus-visible{outline:2px solid #000;outline-offset:2px;border-radius:50%}
+.k4-ohne .k4-gk{transition:none}
+.k4-zoom{position:absolute;right:20px;bottom:36px;display:flex;flex-direction:column;background:#fff;border:1px solid #d6d4cb;border-radius:999px;overflow:hidden;z-index:6}
+.k4-zoom button{width:38px;height:38px;border:0;background:#fff;font:400 20px/1 'K4 Haas','Inter Tight',sans-serif;cursor:pointer;color:#000}
+.k4-zoom button+button{border-top:1px solid #e6e4dd}
+.k4-mass{position:absolute;right:0;bottom:2%;display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none;font-size:12px;color:#6e6d68;z-index:5}
+.k4-mass i{display:block;min-width:40px;height:4px;border:1.2px solid #6e6d68;border-top:0}
+.k4-osm{position:absolute;right:12px;bottom:8px;font-size:12px;color:#8a8983;pointer-events:none}
+.k4-vor{position:absolute;transform:translate(-50%,calc(-100% - 22px));width:220px;background:#fff;box-shadow:0 18px 40px -18px rgba(0,0,0,.45);pointer-events:none;z-index:8}
+.k4-vor[hidden]{display:none}
+.k4-vor.unten{transform:translate(-50%,22px)}
+.k4-vor::after{content:'';position:absolute;left:50%;bottom:-7px;width:14px;height:14px;background:#fff;transform:translateX(-50%) rotate(45deg)}
+.k4-vor.unten::after{bottom:auto;top:-7px}
+.k4-vor-b{display:block;aspect-ratio:3/2;background:#ecebe7 center/cover}
+.k4-vor-t{display:block;padding:12px 14px 14px;position:relative;z-index:1;background:#fff}
+.k4-vor-t .lbl{display:block;font-size:11px}
+.k4-vor-n{display:block;margin-top:5px;font-size:16px;line-height:1.15}
+.k4-vor-a{display:block;margin-top:4px;font-size:14px;line-height:1.3;color:#555}
+.k4-pan{position:absolute;left:28px;bottom:28px;width:320px;max-width:calc(100% - 40px);background:#fff;border-top:2px solid #000;padding:22px 22px 20px;z-index:3;display:flex;flex-direction:column;gap:8px;box-shadow:0 18px 40px -20px rgba(0,0,0,.35)}
+.k4-pan[hidden]{display:none}
+.k4-pan .grau{font-size:15px;color:#555}
+.k4-pan-t{font-size:26px;line-height:1.08;padding-right:24px}
+.k4-pan-a{display:inline-flex;gap:8px;align-items:center;margin-top:6px}
+.k4-pan-l{margin-top:10px;padding-top:12px;border-top:1px solid var(--linie);color:#000;text-decoration:none}
+.k4-pan-x{position:absolute;right:12px;top:10px;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:#777}
+@media (prefers-reduced-motion:reduce){.k4-punkt.lebt::after{animation:none}.k4-gk{transition:none}}
+@media (max-width:700px){
+.k4-kl{padding:16px 16px 10px;gap:10px}
+.k4-titel{font-size:28px}
+.k4-leg{display:none}
+.k4-chips{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
+.k4-fl{top:112px}
+.k4-rahmen{inset:0 8px 28px}
+.k4-pan{left:0;right:0;bottom:0;width:auto;max-width:none;max-height:46%;overflow:auto;border-top:0;border-radius:16px 16px 0 0;box-shadow:0 -12px 30px -18px rgba(0,0,0,.4)}
+}

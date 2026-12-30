@@ -1,7 +1,6 @@
 <?php
 /**
  * Orte (nach Orte.dc.html): alle Orte von A bis Z mit Filtern.
- * Die Karte kommt mit der Art Map dazu.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -75,9 +74,13 @@ $gesamt    = count( $posten );
 		<button type="button" class="chip" aria-pressed="false" data-sw-lauf><span class="punkt"></span>Ausstellung läuft</button>
 	</span>
 </div>
-<div class="wrap lbl grau" style="padding-bottom: 14px"><span aria-live="polite">Die Liste zeigt <span class="num" style="color: var(--ink)" data-sw-anz><?php echo (int) $gesamt; ?></span> von <span class="num"><?php echo (int) $gesamt; ?></span> Orten<span data-sw-reset hidden> · <button type="button" style="all: unset; cursor: pointer; color: var(--ink); text-decoration: underline; text-underline-offset: 3px">Filter zurücksetzen</button></span></span></div>
+<div class="wrap lbl grau" style="padding-bottom: 14px; display: flex; justify-content: space-between; gap: 16px"><span aria-live="polite">Karte und Liste zeigen <span class="num" style="color: var(--ink)" data-sw-anz><?php echo (int) $gesamt; ?></span> von <span class="num"><?php echo (int) $gesamt; ?></span> Orten<span data-sw-reset hidden> · <button type="button" style="all: unset; cursor: pointer; color: var(--ink); text-decoration: underline; text-underline-offset: 3px">Filter zurücksetzen</button></span></span><a href="#liste" style="color: var(--ink)">Zur Liste ↓</a></div>
 
-<section id="liste" class="wrap" style="padding-top: 72px; padding-bottom: 152px">
+<section id="karte" style="border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink)">
+	<?php sw_karte( array( 'hoehe' => 760, 'filter' => true, 'id' => 'art-map' ) ); ?>
+</section>
+
+<section id="liste" class="wrap" style="padding-top: 128px; padding-bottom: 152px">
 	<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 36px">
 		<h2 class="sw" style="margin: 0; font-size: 68px; line-height: 1"><?php echo sw_nob( 'Von A bis Z' ); // phpcs:ignore ?></h2>
 	</div>
@@ -89,7 +92,7 @@ $gesamt    = count( $posten );
 					$o    = $e['o'];
 					$such = strtolower( remove_accents( $e['name'] . ' ' . $o['stadt'] . ' ' . $o['typ'] ) );
 					?>
-					<a href="<?php echo esc_url( get_permalink( $e['id'] ) ); ?>" class="ortz" data-typ="<?php echo esc_attr( $o['typ'] ); ?>" data-region="<?php echo esc_attr( $e['reg'] ); ?>" data-lauf="<?php echo $e['lauf'] ? '1' : '0'; ?>" data-such="<?php echo esc_attr( $such ); ?>">
+					<a href="<?php echo esc_url( get_permalink( $e['id'] ) ); ?>" class="ortz" data-id="<?php echo (int) $e['id']; ?>" data-typ="<?php echo esc_attr( $o['typ'] ); ?>" data-region="<?php echo esc_attr( $e['reg'] ); ?>" data-lauf="<?php echo $e['lauf'] ? '1' : '0'; ?>" data-such="<?php echo esc_attr( $such ); ?>">
 						<span style="font-size: 21px; line-height: 1.2"><span class="t"><?php echo esc_html( $e['name'] ); ?></span><span class="grau" style="display: block; font-size: 15px; margin-top: 3px"><?php echo esc_html( $o['stadt'] ); ?></span></span>
 						<span class="lbl grau" style="flex: none; display: inline-flex; align-items: center; gap: 8px; text-align: right"><?php echo esc_html( $o['typ'] ); ?><span class="punkt" style="visibility: <?php echo $e['lauf'] ? 'visible' : 'hidden'; ?>"></span></span>
 					</a>

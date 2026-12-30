@@ -2,7 +2,7 @@
 /**
  * Startseite (nach Main.dc.html).
  * Bühne: neueste Magazin-Texte; solange es keine gibt, laufende Ausstellungen mit eigenem Bild.
- * Gast, Anzeigen und Art Map folgen, sobald es Inhalte bzw. die Karte gibt.
+ * Gast und Anzeigen folgen, sobald es Inhalte gibt.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -175,7 +175,7 @@ $tage_sp = sw_tage_bis_skulptur();
 	</p>
 	<nav class="wege" aria-label="Einstiege">
 		<a href="<?php echo esc_url( home_url( '/ausstellungen/' ) ); ?>"><span class="lbl grau">01</span><span class="w-t">Was läuft?</span><span class="w-s">Ausstellungen und Termine, nach Laufzeit sortiert</span><span class="w-p" aria-hidden="true">→</span></a>
-		<a href="<?php echo esc_url( home_url( '/orte/' ) ); ?>"><span class="lbl grau">02</span><span class="w-t">Wo ist was?</span><span class="w-s">Museen, Galerien und Kunstvereine von A bis Z</span><span class="w-p" aria-hidden="true">→</span></a>
+		<a href="<?php echo esc_url( home_url( '/orte/#karte' ) ); ?>"><span class="lbl grau">02</span><span class="w-t">Wo ist was?</span><span class="w-s">Art Map mit allen Orten und Skulpturen</span><span class="w-p" aria-hidden="true">→</span></a>
 		<a href="<?php echo esc_url( home_url( '/kalender/' ) ); ?>"><span class="lbl grau">03</span><span class="w-t">Was ist los?</span><span class="w-s">Führungen, Eröffnungen und Gespräche im Kalender</span><span class="w-p" aria-hidden="true">→</span></a>
 	</nav>
 	<a href="<?php echo esc_url( home_url( '/skulptur-projekte-2027/' ) ); ?>" class="sp-streifen"><span style="display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; justify-content: space-between"><span style="display: inline-flex; gap: 10px; align-items: baseline"><span class="punkt" style="align-self: center"></span><span class="lbl">Skulptur Projekte Münster 2027</span><span class="grau" style="font-size: 15px">13. Juni bis 3. Oktober</span></span><span style="display: inline-flex; gap: 16px; align-items: baseline"><span class="num" style="font-size: 15px">Noch <?php echo (int) $tage_sp; ?> Tage</span><span class="lbl pf">Zum Schwerpunkt</span></span></span></a>
@@ -206,19 +206,7 @@ $tage_sp = sw_tage_bis_skulptur();
 			<p style="margin: 0; padding: 22px 0; border-top: 1px solid var(--linie); font-size: 18px; line-height: 1.4">Gerade sind keine Termine eingetragen. <a href="<?php echo esc_url( home_url( '/ausstellungen/' ) ); ?>" class="ps-link"><?php echo count( $laufende ); ?> Ausstellungen laufen</a>, die meisten Häuser haben am Wochenende geöffnet.</p>
 		<?php endif; ?>
 	</div>
-	<div style="padding: 56px var(--rand) 56px">
-		<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 28px">
-			<div><p class="lbl grau" style="margin: 0 0 14px">Ausstellungen</p><h2 class="sw" style="margin: 0; font-weight: 400; font-size: 52px; line-height: 1; letter-spacing: 0"><?php echo sw_nob( 'Endet bald' ); // phpcs:ignore ?></h2></div>
-			<a href="<?php echo esc_url( home_url( '/ausstellungen/' ) ); ?>" class="lbl pf">Alle Ausstellungen</a>
-		</div>
-		<?php foreach ( $gerade as $a ) :
-			$o = sw_ort( get_post_meta( $a[0], 'ort', true ) );
-			?>
-			<a href="<?php echo esc_url( get_permalink( $a[0] ) ); ?>" style="display: block; padding: 18px 0; border-top: 1px solid var(--linie)">
-				<span style="display: block; font-size: 21px; line-height: 1.18"><span class="t"><?php echo esc_html( get_the_title( $a[0] ) ); ?></span></span><span class="grau" style="display: block; margin-top: 5px; font-size: 15px"><?php echo esc_html( $o ? $o['n'] . ', ' . $o['stadt'] : '' ); ?></span><span class="lauf-l" style="display: block"><span style="width: <?php echo (int) $a[1]['prozent']; ?>%"></span></span><span class="lbl grau num" style="display: flex; justify-content: space-between; margin-top: 8px"><span><?php echo esc_html( $a[1]['rest'] ); ?></span><span><?php echo esc_html( $a[1]['bis'] ? 'bis ' . sw_datum_kurz( $a[1]['bis'], false ) : '' ); ?></span></span>
-			</a>
-		<?php endforeach; ?>
-	</div>
+	<div id="karte"><?php sw_karte( array( 'hoehe' => 760 ) ); ?></div>
 </section>
 
 <?php if ( $texte ) : ?>

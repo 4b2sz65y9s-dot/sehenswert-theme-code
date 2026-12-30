@@ -1,0 +1,141 @@
+/* Art Map: eigene Grundkarte, Punkte aus WordPress. Zoomstufen Münster 1/2/4, Region 1/2/4/8. */
+(() => {
+	'use strict';
+	const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+	const LBL = { wasser: [13, 400, 0, 'italic', '#6f7376', 'none'], viertel: [11, 600, 1.6, 'normal', '#7f7e78', 'uppercase'], mark: [12, 400, 0, 'normal', '#6e6d68', 'none'], gross: [13, 600, 1.4, 'normal', '#5f5e59', 'uppercase'], stadt: [11, 400, 0.4, 'normal', '#6f6e69', 'none'] };
+	const MASS = { ms: [[1, '1 km'], [2, '500 m'], [4, '250 m']], rg: [[1, '10 km'], [2, '5 km'], [4, '2,5 km'], [8, '1 km']] };
+	const MASS_W = { ms: 10.8, rg: 10.26 };
+
+	const karte = (el) => {
+		const opt = JSON.parse(el.dataset.swKarte || '{}');
+		const D = JSON.parse(el.querySelector('[data-k-daten]').textContent);
+		const $ = (s) => el.querySelector(s);
+		const box = $('[data-k-box]'), gk = $('[data-k-gk]'), lblEl = $('[data-k-lbl]'), pktEl = $('[data-k-pkt]'), vor = $('[data-k-vor]'), pan = $('[data-k-pan]'), fl = $('[data-k-fl]');
+		let nur = null; // Set von Ort-IDs (Filter der Orte-Seite)
+		const hervor = D.orte.find((o) => o.id === opt.hervor);
+		const st = { sicht: hervor && !hervor.ms ? 'rg' : 'ms', skulp: !!opt.skulpturen, wahl: hervor ? hervor.id : null, swahl: null, v: { ms: null, rg: null } };
+		if (hervor) st.v[st.sicht] = { z: 2, cx: hervor[st.sicht][0], cy: hervor[st.sicht][1] };
+		const ZL = () => (st.sicht === 'ms' ? [1, 2, 4] : [1, 2, 4, 8]);
+		const sichtbar = () => D.orte.filter((o) => o[st.sicht] && (!nur || nur.has(o.id)));
+		const ansicht = () => st.v[st.sicht] || { z: 1, cx: 50, cy: 50 };
+		const P = (q, v) => [((q[0] - v.cx) * v.z + 50), ((q[1] - v.cy) * v.z + 50)];
+		const setV = (n) => { st.v[st.sicht] = n.z === 1 ? null : { z: n.z, cx: Math.min(100, Math.max(0, n.cx)), cy: Math.min(100, Math.max(0, n.cy)) }; zeichne(); };
+		const flieg = (q) => setV({ z: Math.max(ansicht().z, 2), cx: q[0], cy: q[1] });
+
+		const panel = () => {
+			const o = st.wahl ? D.orte.find((x) => x.id === st.wahl) : null;
+			const w = st.swahl ? D.werke.find((x) => x.id === st.swahl) : null;
+			if (!o && !w) { pan.hidden = true; return; }
+			pan.hidden = false;
+			pan.innerHTML = o
+				? `<span class="lbl grau">${esc([o.t, o.st].filter(Boolean).join(' · '))}</span><span class="k4-pan-t">${esc(o.n)}</span><span class="grau">${esc(o.adr)}</span>${o.a ? `<span class="lbl k4-pan-a"><span class="punkt"></span>Ausstellung läuft</span><span>${esc(o.a)}</span>` : ''}<a href="${esc(o.url)}" class="lbl pf k4-pan-l">Zum Ort</a><button type="button" class="k4-pan-x" aria-label="Schließen">×</button>`
+				: `<span class="lbl grau">Skulptur Projekte ${esc(w.j)}${w.weg ? ' · nicht mehr vorhanden' : ''}</span><span class="k4-pan-t">${esc(w.n)}</span><span class="grau">${esc(w.k)}</span>${w.ort ? `<span class="grau">${esc(w.ort)}</span>` : ''}<button type="button" class="k4-pan-x" aria-label="Schließen">×</button>`;
+			pan.querySelector('.k4-pan-x').addEventListener('click', () => { st.wahl = null; st.swahl = null; zeichne(); });
+		};
+
+		const zeichne = () => {
+			const v = ansicht(), s = st.sicht, zl = ZL(), zi = zl.indexOf(v.z);
+			gk.src = D.gk[s];
+			Object.assign(gk.style, { left: ((-52 - v.cx) * v.z + 50) + '%', top: ((-51.22 - v.cy) * v.z + 50) + '%', width: (204 * v.z) + '%', height: (202.3 * v.z) + '%' });
+			lblEl.innerHTML = (D.lbl[s] || []).filter((b) => b.k !== 'mark' || v.z >= 2).map((b) => {
+				const q = P([b.x, b.y], v), t = LBL[b.k] || LBL.stadt;
+				return `<span class="k4-lbl" style="left:${q[0]}%;top:${q[1]}%;font-size:${t[0]}px;font-weight:${t[1]};letter-spacing:${t[2]}px;font-style:${t[3]};color:${t[4]};text-transform:${t[5]}">${esc(b.n)}</span>`;
+			}).join('');
+			let h = sichtbar().map((o) => {
+				const q = P(o[s], v), gross = o.id === st.wahl, gelb = !!o.a || gross;
+				const d = gross ? 26 : (gelb ? 18 : 13);
+				return `<button type="button" class="k4-punkt${o.a ? ' lebt' : ''}" data-o="${o.id}" aria-label="${esc(o.n + (o.t ? ', ' + o.t : '') + (o.a ? ', Ausstellung läuft' : ''))}" style="left:${q[0]}%;top:${q[1]}%;z-index:${gross ? 3 : (gelb ? 2 : 1)}"><span style="width:${d}px;height:${d}px;background:${gelb ? '#ffef72' : '#000'};border:${gelb ? '2px solid #000' : '0'}"></span></button>`;
+			}).join('');
+			if (s === 'ms' && st.skulp) {
+				h += D.werke.map((w) => {
+					const q = P(w.ms, v), an = w.id === st.swahl, d = an ? 16 : 11;
+					return `<button type="button" class="k4-punkt" data-w="${w.id}" aria-label="${esc(w.n + ', ' + w.k + ' ' + w.j)}" style="left:${q[0]}%;top:${q[1]}%;z-index:${an ? 4 : 1}"><span style="width:${d}px;height:${d}px;border-radius:0;background:${an ? '#ffef72' : '#fff'};border:${w.weg ? '1.5px dashed #8a8a8a' : '2px solid #000'};transform:rotate(45deg)"></span></button>`;
+				}).join('');
+			}
+			pktEl.innerHTML = h;
+			const m = MASS[s].find((x) => x[0] === v.z) || MASS[s][0];
+			$('[data-k-mass] span').textContent = m[1];
+			$('[data-k-mass] i').style.width = MASS_W[s] + 'cqw';
+			$('[data-k-rein]').style.opacity = zi < zl.length - 1 ? 1 : 0.35;
+			$('[data-k-raus]').style.opacity = zi > 0 ? 1 : 0.35;
+			el.querySelectorAll('[data-k-sicht]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.kSicht === s ? 'true' : 'false'));
+			const sk = $('[data-k-skulp]');
+			sk.hidden = s !== 'ms';
+			sk.setAttribute('aria-pressed', st.skulp ? 'true' : 'false');
+			$('[data-k-leg-s]').hidden = !(s === 'ms' && st.skulp);
+			fl.style.cursor = v.z > 1 ? 'grab' : 'default';
+			vor.hidden = true;
+			panel();
+		};
+
+		// Klicks und Vorschau.
+		pktEl.addEventListener('click', (e) => {
+			const b = e.target.closest('.k4-punkt'); if (!b) return;
+			if (b.dataset.o) { const o = D.orte.find((x) => x.id === Number(b.dataset.o)); st.wahl = o.id; st.swahl = null; flieg(o[st.sicht]); }
+			if (b.dataset.w) { const w = D.werke.find((x) => x.id === Number(b.dataset.w)); st.swahl = w.id; st.wahl = null; flieg(w.ms); }
+		});
+		const zeigVor = (b) => {
+			const v = ansicht();
+			let html = '', q = null;
+			if (b.dataset.o) { const o = D.orte.find((x) => x.id === Number(b.dataset.o)); q = P(o[st.sicht], v); html = `${o.b ? `<span class="k4-vor-b" style="background-image:url('${esc(o.b)}')"></span>` : ''}<span class="k4-vor-t"><span class="lbl grau">${esc([o.t, o.st].filter(Boolean).join(' · '))}</span><span class="k4-vor-n">${esc(o.n)}</span>${o.a ? `<span class="k4-vor-a">${esc(o.a)}</span>` : ''}</span>`; }
+			if (b.dataset.w) { const w = D.werke.find((x) => x.id === Number(b.dataset.w)); q = P(w.ms, v); html = `<span class="k4-vor-t"><span class="lbl grau">Skulptur Projekte ${esc(w.j)}${w.weg ? ' · nicht mehr vorhanden' : ''}</span><span class="k4-vor-n">${esc(w.n)}</span><span class="k4-vor-a">${esc(w.k)}</span></span>`; }
+			if (!q) return;
+			vor.innerHTML = html; vor.hidden = false;
+			vor.classList.toggle('unten', q[1] < 42);
+			vor.style.left = q[0] + '%'; vor.style.top = q[1] + '%';
+		};
+		pktEl.addEventListener('pointerover', (e) => { const b = e.target.closest('.k4-punkt'); if (b && e.pointerType === 'mouse') zeigVor(b); });
+		pktEl.addEventListener('pointerout', (e) => { if (e.target.closest('.k4-punkt')) vor.hidden = true; });
+		pktEl.addEventListener('focusin', (e) => { const b = e.target.closest('.k4-punkt'); if (b) zeigVor(b); });
+		pktEl.addEventListener('focusout', () => { vor.hidden = true; });
+
+		// Bedienung.
+		el.querySelectorAll('[data-k-sicht]').forEach((b) => b.addEventListener('click', () => { st.sicht = b.dataset.kSicht; zeichne(); }));
+		$('[data-k-skulp]').addEventListener('click', () => { st.skulp = !st.skulp; st.swahl = null; zeichne(); });
+		$('[data-k-rein]').addEventListener('click', () => { const v = ansicht(), zl = ZL(), i = zl.indexOf(v.z); if (i < zl.length - 1) setV({ z: zl[i + 1], cx: v.cx, cy: v.cy }); });
+		$('[data-k-raus]').addEventListener('click', () => { const v = ansicht(), zl = ZL(), i = zl.indexOf(v.z); if (i > 0) setV({ z: zl[i - 1], cx: v.cx, cy: v.cy }); });
+
+		// Ziehen (ohne Neuzeichnen der Punkte während der Bewegung: Box verschieben, am Ende übernehmen).
+		let zug = null;
+		fl.addEventListener('pointerdown', (e) => {
+			if (e.target.closest('button') || (e.pointerType === 'mouse' && e.button !== 0)) return;
+			const v = ansicht(); if (v.z === 1) return;
+			const r = box.getBoundingClientRect();
+			zug = { x: e.clientX, y: e.clientY, v, w: r.width, h: r.height, los: false, id: e.pointerId };
+		});
+		fl.addEventListener('pointermove', (e) => {
+			if (!zug || e.pointerId !== zug.id) return;
+			const dx = e.clientX - zug.x, dy = e.clientY - zug.y;
+			if (!zug.los && Math.abs(dx) + Math.abs(dy) < 4) return;
+			if (!zug.los) { zug.los = true; el.classList.add('k4-ohne'); fl.setPointerCapture(e.pointerId); fl.style.cursor = 'grabbing'; }
+			zug.dx = dx; zug.dy = dy;
+			box.style.transform = `translate(${dx}px, ${dy}px)`;
+		});
+		const ende = () => {
+			if (!zug) return;
+			const z = zug; zug = null;
+			box.style.transform = '';
+			if (z.los) {
+				st.v[st.sicht] = { z: z.v.z, cx: Math.min(100, Math.max(0, z.v.cx - (z.dx || 0) / z.w * 100 / z.v.z)), cy: Math.min(100, Math.max(0, z.v.cy - (z.dy || 0) / z.h * 100 / z.v.z)) };
+				zeichne();
+				requestAnimationFrame(() => el.classList.remove('k4-ohne'));
+			}
+		};
+		fl.addEventListener('pointerup', ende);
+		fl.addEventListener('pointercancel', ende);
+
+		// Filter von außen (Orte-Seite).
+		if (opt.filter) {
+			document.addEventListener('sw-karte-nur', (e) => {
+				nur = e.detail ? new Set(e.detail) : null;
+				const l = sichtbar();
+				if (nur && l.length === 0 && st.sicht === 'ms') { const r = D.orte.filter((o) => o.rg && nur.has(o.id)); if (r.length) { st.sicht = 'rg'; } }
+				if (st.wahl && nur && !nur.has(st.wahl)) st.wahl = null;
+				zeichne();
+			});
+		}
+		zeichne();
+	};
+
+	document.querySelectorAll('[data-sw-karte]').forEach(karte);
+})();
