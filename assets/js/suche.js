@@ -101,7 +101,7 @@
 
 	const bauen = () => {
 		el = document.createElement('div');
-		el.className = 'k4s'; el.hidden = true;
+		el.className = 'k4 k4s'; el.hidden = true;
 		el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Schnellsuche');
 		el.innerHTML = `<div class="k4s-box"><div class="k4s-kopf"><svg width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.5"/><path d="M11.5 11.5 16 16"/></svg><input class="k4s-feld" type="search" placeholder="Künstlerin, Haus, Werk oder Stadt" aria-label="Suchbegriff" autocomplete="off" spellcheck="false"><button type="button" class="k4s-esc lbl">Esc</button></div><div class="k4s-liste" role="listbox"></div><div class="k4s-fuss lbl grau"><span><kbd>↑</kbd><kbd>↓</kbd> wählen</span><span><kbd>↵</kbd> öffnen</span><span><kbd>esc</kbd> schließen</span><span class="k4s-kurz"><kbd>${mac ? '⌘K' : 'Strg K'}</kbd> öffnet die Suche überall</span></div></div>`;
 		document.body.appendChild(el);
