@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SEHENSWERT_VERSION', '0.8.0' );
+define( 'SEHENSWERT_VERSION', '0.9.0' );
 
 require_once __DIR__ . '/inc/daten.php';
 require_once __DIR__ . '/inc/helfer.php';
@@ -33,6 +33,10 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( is_singular( 'post' ) ) {
 		wp_enqueue_style( 'sehenswert-artikel', $uri . '/assets/css/artikel.css', array( 'sehenswert' ), SEHENSWERT_VERSION );
 	}
+	if ( get_query_var( 'sw_skulptur' ) ) {
+		wp_enqueue_style( 'sehenswert-einzel', $uri . '/assets/css/einzel.css', array( 'sehenswert' ), SEHENSWERT_VERSION );
+		wp_enqueue_style( 'sehenswert-skulptur', $uri . '/assets/css/skulptur.css', array( 'sehenswert' ), SEHENSWERT_VERSION );
+	}
 	if ( get_query_var( 'sw_magazin' ) ) {
 		wp_enqueue_style( 'sehenswert-magazin', $uri . '/assets/css/magazin.css', array( 'sehenswert' ), SEHENSWERT_VERSION );
 	}
@@ -49,17 +53,22 @@ add_action( 'wp_enqueue_scripts', function () {
 add_action( 'init', function () {
 	add_rewrite_rule( '^kalender/?$', 'index.php?post_type=k4_event', 'top' );
 	add_rewrite_rule( '^magazin/?$', 'index.php?sw_magazin=1', 'top' );
-	if ( '2' !== get_option( 'sw_rewrite_kalender' ) ) {
+	add_rewrite_rule( '^skulptur-projekte-2027/?$', 'index.php?sw_skulptur=1', 'top' );
+	if ( '3' !== get_option( 'sw_rewrite_kalender' ) ) {
 		flush_rewrite_rules( false );
-		update_option( 'sw_rewrite_kalender', '2' );
+		update_option( 'sw_rewrite_kalender', '3' );
 	}
 } );
 
 add_filter( 'query_vars', function ( $v ) {
 	$v[] = 'sw_magazin';
+	$v[] = 'sw_skulptur';
 	return $v;
 } );
 add_filter( 'template_include', function ( $t ) {
+	if ( get_query_var( 'sw_skulptur' ) ) {
+		return get_theme_file_path( 'skulptur.php' );
+	}
 	return get_query_var( 'sw_magazin' ) ? get_theme_file_path( 'magazin.php' ) : $t;
 } );
 

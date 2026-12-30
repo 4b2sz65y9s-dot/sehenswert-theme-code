@@ -1,0 +1,21 @@
+/* Skulptur (aus Skulptur.dc.html) */
+.jahre{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.jahr{display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding:22px 20px 24px;border:0;border-right:1px solid var(--linie);background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:background .3s}
+.jahr:last-child{border-right:0}
+.jahr:hover{background:rgba(0,0,0,.04)}
+.jahr[aria-pressed="true"]{background:var(--ink);color:#fff}
+.jahr[aria-pressed="true"] .grau{color:#bdbdbd}
+.lek{display:grid;grid-template-columns:120px minmax(0,1fr) 220px;gap:40px;padding:34px 0;border-top:1px solid var(--linie)}
+.lek a.t-l:hover .t{background-size:100% 34%}
+.tag{display:inline-block;font-size:14px;padding:3px 9px;border-radius:999px;background:var(--papier);margin:0 6px 6px 0}
+.ev{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:28px;align-items:baseline;padding:24px 0;border-top:1px solid var(--linie)}
+@media (max-width:1000px){.jahre{grid-template-columns:repeat(4,minmax(0,1fr))}.lek{grid-template-columns:minmax(0,1fr);gap:10px}.sp-held,.sp-zwei{grid-template-columns:minmax(0,1fr) !important}.h1m{font-size:60px !important}.ev{grid-template-columns:minmax(0,1fr)}}
+/* Gruppen wie Orte */
+.gruppe{display:grid;grid-template-columns:160px minmax(0,1fr);gap:40px;padding:28px 0 36px;border-top:1px solid var(--ink)}
+.orte3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:48px}
+.ortz{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:16px 0;border-bottom:1px solid var(--linie)}
+.ortz:hover .t{background-size:100% 34%}
+@media (max-width:1100px){.orte3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.orte3{grid-template-columns:minmax(0,1fr)}.gruppe{grid-template-columns:minmax(0,1fr);gap:8px}.h1m{font-size:56px !important}.kopf-o{grid-template-columns:minmax(0,1fr) !important}}
+.lek[hidden],[data-sw-leer][hidden],[data-sw-mehr-box][hidden]{display:none !important}
+.gruppe{grid-template-columns:120px minmax(0,1fr)}

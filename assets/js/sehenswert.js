@@ -197,6 +197,31 @@
 		if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.swLink).then(() => { b.textContent = '✓'; setTimeout(() => { b.textContent = '↗'; }, 1600); });
 	}));
 
+	// Skulptur: Lektüre nach Ausgabe, Textsorte und Sprache.
+	const sk = document.querySelector('[data-sw-skulptur]');
+	if (sk) {
+		const st = { jahr: '', sorte: '', spr: '', alle: false };
+		const zeige = () => {
+			let n = 0, i = 0;
+			const gefiltert = st.jahr || st.sorte || st.spr;
+			sk.querySelectorAll('.lek').forEach((a) => {
+				const ok = (!st.jahr || a.dataset.jahre.split(' ').includes(st.jahr)) && (!st.sorte || a.dataset.sorte === st.sorte) && (!st.spr || a.dataset.spr === st.spr);
+				if (ok) n++;
+				a.hidden = !ok || (!st.alle && !gefiltert && i++ >= 12);
+			});
+			sk.querySelector('[data-sw-anz]').textContent = n;
+			sk.querySelector('[data-sw-leer]').hidden = n > 0;
+			sk.querySelector('[data-sw-mehr-box]').hidden = st.alle || !!gefiltert || n <= 12;
+			sk.querySelectorAll('[data-sw-jahr]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.swJahr === st.jahr ? 'true' : 'false'));
+			sk.querySelectorAll('[data-sw-sorte]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.swSorte === st.sorte ? 'true' : 'false'));
+			sk.querySelectorAll('[data-sw-spr]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.swSpr === st.spr ? 'true' : 'false'));
+		};
+		sk.querySelectorAll('[data-sw-jahr]').forEach((b) => b.addEventListener('click', () => { st.jahr = b.dataset.swJahr; zeige(); }));
+		sk.querySelectorAll('[data-sw-sorte]').forEach((b) => b.addEventListener('click', () => { st.sorte = b.dataset.swSorte; zeige(); }));
+		sk.querySelectorAll('[data-sw-spr]').forEach((b) => b.addEventListener('click', () => { st.spr = st.spr === b.dataset.swSpr ? '' : b.dataset.swSpr; zeige(); }));
+		sk.querySelector('[data-sw-mehr]').addEventListener('click', () => { st.alle = true; zeige(); });
+	}
+
 	// Newsletter: Anmeldung ist noch nicht freigeschaltet.
 	const nl = document.querySelector('[data-sw-newsletter]');
 	if (nl) nl.addEventListener('submit', (e) => {
