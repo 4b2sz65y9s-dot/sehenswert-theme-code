@@ -118,6 +118,35 @@
 		const alle = kal.querySelector('[data-sw-alle]'); if (alle) alle.addEventListener('click', () => { st.tag = ''; st.typ = ''; zeige(); });
 	}
 
+	// Orte: Art, Region, laufende Ausstellung, Suche.
+	const ol = document.querySelector('[data-sw-orte]');
+	if (ol) {
+		const st = { typ: '', region: '', lauf: false, q: '' };
+		const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+		const zeige = () => {
+			let n = 0;
+			ol.querySelectorAll('.gruppe').forEach((g) => {
+				let m = 0;
+				g.querySelectorAll('.ortz').forEach((a) => {
+					const ok = (!st.typ || a.dataset.typ === st.typ) && (!st.region || a.dataset.region === st.region) && (!st.lauf || a.dataset.lauf === '1') && (!st.q || a.dataset.such.includes(st.q));
+					a.hidden = !ok; if (ok) m++;
+				});
+				g.hidden = m === 0; n += m;
+			});
+			ol.querySelector('[data-sw-anz]').textContent = n;
+			ol.querySelector('[data-sw-leer]').hidden = n > 0;
+			ol.querySelector('[data-sw-reset]').hidden = !(st.typ || st.region || st.lauf || st.q);
+			ol.querySelectorAll('[data-sw-typ]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.swTyp === st.typ ? 'true' : 'false'));
+			ol.querySelectorAll('[data-sw-region]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.swRegion === st.region ? 'true' : 'false'));
+			ol.querySelector('[data-sw-lauf]').setAttribute('aria-pressed', st.lauf ? 'true' : 'false');
+		};
+		ol.querySelectorAll('[data-sw-typ]').forEach((b) => b.addEventListener('click', () => { st.typ = b.dataset.swTyp; zeige(); }));
+		ol.querySelectorAll('[data-sw-region]').forEach((b) => b.addEventListener('click', () => { st.region = st.region === b.dataset.swRegion ? '' : b.dataset.swRegion; zeige(); }));
+		ol.querySelector('[data-sw-lauf]').addEventListener('click', () => { st.lauf = !st.lauf; zeige(); });
+		const q = ol.querySelector('[data-sw-q]'); q.addEventListener('input', () => { st.q = norm(q.value.trim()); zeige(); });
+		ol.querySelector('[data-sw-reset] button').addEventListener('click', () => { st.typ = ''; st.region = ''; st.lauf = false; st.q = ''; q.value = ''; zeige(); });
+	}
+
 	// Newsletter: Anmeldung ist noch nicht freigeschaltet.
 	const nl = document.querySelector('[data-sw-newsletter]');
 	if (nl) nl.addEventListener('submit', (e) => {
