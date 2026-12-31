@@ -14,7 +14,7 @@ $sw_spalten = array(
 	<div>
 		<p class="lbl grau" style="margin: 0 0 22px">Newsletter · jeden Donnerstag</p>
 		<p style="margin: 0; font-size: clamp(34px, 3.4vw, 52px); line-height: 1.04; letter-spacing: -0.02em; max-width: 760px">Was sich am Wochenende lohnt. Ausstellungen, Eröffnungen, ein Text zum Lesen.</p>
-		<form data-sw-newsletter novalidate style="margin-top: 44px; max-width: 620px">
+		<form data-sw-newsletter<?php echo sw_nl_bereit() ? ' data-sw-nl-live' : ''; ?> novalidate style="margin-top: 44px; max-width: 620px">
 			<div style="display: flex; align-items: flex-end; gap: 16px">
 				<label style="flex: 1"><span class="lbl grau" style="display: block; margin-bottom: 6px">E-Mail-Adresse</span><input class="feld" type="email" name="email" required placeholder="name@beispiel.de" autocomplete="email"></label>
 				<button type="submit" class="kn voll">Anmelden</button>

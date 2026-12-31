@@ -285,13 +285,31 @@
 		kw.querySelectorAll('[data-sw-f]').forEach((b) => b.addEventListener('click', () => { f = b.dataset.swF; zeig(); }));
 	});
 
-	// Newsletter: Anmeldung ist noch nicht freigeschaltet.
+	// Newsletter: Anmeldung über den eigenen Server (Brevo, Double-Opt-in). Ohne Schlüssel auf dem Server bleibt sie im Wartezustand.
 	const nl = document.querySelector('[data-sw-newsletter]');
-	if (nl) nl.addEventListener('submit', (e) => {
-		e.preventDefault();
+	if (nl) {
+		const t0 = Date.now();
 		const s = nl.querySelector('[data-sw-nl-status]');
-		if (s) { s.textContent = 'Die Anmeldung startet mit dem Launch von SEHENSWERT.'; s.hidden = false; }
-	});
+		const knopf = nl.querySelector('button[type="submit"]');
+		const sag = (txt) => { if (s) { s.textContent = txt; s.hidden = false; } };
+		nl.addEventListener('submit', (e) => {
+			e.preventDefault();
+			if (!nl.hasAttribute('data-sw-nl-live')) { sag('Die Anmeldung startet mit dem Launch von SEHENSWERT.'); return; }
+			const mail = nl.querySelector('[name="email"]');
+			if (!mail.value || !mail.checkValidity()) { sag('Bitte prüfe die E-Mail-Adresse.'); mail.focus(); return; }
+			knopf.disabled = true; sag('Einen Moment …');
+			fetch('/wp-json/sehenswert/v1/newsletter', {
+				method: 'POST', headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ email: mail.value.trim(), app: nl.querySelector('[name="app"]').checked, website: nl.querySelector('[name="website"]').value, dauer: Date.now() - t0 })
+			}).then((r) => r.json().then((d) => ({ ok: r.ok, d })))
+				.then(({ ok, d }) => {
+					if (ok) { sag('Fast geschafft: Wir haben dir eine Mail geschickt. Bitte bestätige darin deine Anmeldung.'); nl.reset(); }
+					else { sag(d && d.message ? d.message : 'Das hat nicht geklappt. Bitte versuch es später noch einmal.'); }
+				})
+				.catch(() => sag('Keine Verbindung. Bitte versuch es später noch einmal.'))
+				.finally(() => { knopf.disabled = false; });
+		});
+	}
 	// Artikel-Video: stumm in Schleife, spielt nur im Blick; bei "Bewegung reduzieren" erst auf Klick.
 	document.querySelectorAll('[data-sw-video]').forEach((v) => {
 		const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
