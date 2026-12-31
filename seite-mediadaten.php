@@ -1,7 +1,7 @@
 <?php
 /**
  * Mediadaten (nach Mediadaten.dc.html), erreichbar unter /mediadaten/.
- * Ohne Preise und Reichweiten, bis Dirk sie festlegt; Anzeigen sind noch nicht live.
+ * Einführungspreise (Dirk 31.12.2026) bis 30.6.2027, danach nach Zugriffszahlen neu. Reichweite folgt nach Start.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -14,12 +14,12 @@ $zahlen  = array(
 	array( 0, 'Reichweite', 'Besuche und Newsletter nennen wir nach dem Start' ),
 );
 $formate = array(
-	array( 'Bühne', 'Startseite', 'Ein großes Bild zwischen den Rubriken der Startseite, mit Titel, Haus und Laufzeit. Der größte und ruhigste Platz der Seite.', '1 Woche', 'Ein Partner pro Woche', 'Bild quer ab 2400 px, Titel, Text bis 120 Zeichen, Link' ),
-	array( 'Quadrat', 'Startseite', 'Eine Bildanzeige im Quadrat unter der Art Map. Passt für das Motiv, das Häuser und Galerien ohnehin für Instagram gestaltet haben.', '2 Wochen', 'Ein Motiv zur Zeit', 'Bild 1:1 ab 1080 px, Link' ),
-	array( 'Empfohlene Ausstellung', 'Ausstellungen', 'Eure Ausstellung steht als zweite Kachel in der Ausstellungsübersicht, gekennzeichnet mit „Empfohlen vom Haus“. Auch beim Filtern nach Region.', '4 Wochen', 'Höchstens zwei Häuser gleichzeitig', 'Kommt aus unserem Kalender, kein eigenes Material nötig' ),
-	array( 'Kalender-Seitenleiste', 'Kalender', 'Eine Karte mit Bild in der Seitenleiste des Kalenders, direkt neben den Terminen der Woche.', '4 Wochen', 'Ein Partner zur Zeit', 'Bild 3:2, Titel, Link' ),
-	array( 'Partner Schwerpunkt', 'Skulptur Projekte 2027', 'Eine Partnerzeile mit Logo unter dem Kopf des Schwerpunkts Skulptur Projekte. Sponsoring für die ganze Saison.', 'Bis 3. Oktober 2027', 'Exklusiv, eine Marke', 'Logo als SVG, ein Satz' ),
-	array( 'Newsletter', 'Jeden Donnerstag', 'Ein Absatz mit Bild im Newsletter „Was sich am Wochenende lohnt“.', '1 Ausgabe', 'Eine Anzeige pro Ausgabe', 'Bild, Titel, 300 Zeichen, Link' ),
+	array( 'Bühne', 'Startseite', 'Ein großes Bild zwischen den Rubriken der Startseite, mit Titel, Haus und Laufzeit. Der größte und ruhigste Platz der Seite.', '1 Woche', 'Ein Partner pro Woche', 'Bild quer ab 2400 px, Titel, Text bis 120 Zeichen, Link', '150 €', 'pro Woche' ),
+	array( 'Quadrat', 'Startseite', 'Eine Bildanzeige im Quadrat unter der Art Map. Passt für das Motiv, das Häuser und Galerien ohnehin für Instagram gestaltet haben.', '2 Wochen', 'Ein Motiv zur Zeit', 'Bild 1:1 ab 1080 px, Link', '90 €', 'für 2 Wochen' ),
+	array( 'Empfohlene Ausstellung', 'Ausstellungen', 'Eure Ausstellung steht als zweite Kachel in der Ausstellungsübersicht, gekennzeichnet mit „Empfohlen vom Haus“. Auch beim Filtern nach Region.', '4 Wochen', 'Höchstens zwei Häuser gleichzeitig', 'Kommt aus unserem Kalender, kein eigenes Material nötig', '80 €', 'für 4 Wochen' ),
+	array( 'Kalender-Seitenleiste', 'Kalender', 'Eine Karte mit Bild in der Seitenleiste des Kalenders, direkt neben den Terminen der Woche.', '4 Wochen', 'Ein Partner zur Zeit', 'Bild 3:2, Titel, Link', '60 €', 'für 4 Wochen' ),
+	array( 'Partner Schwerpunkt', 'Skulptur Projekte 2027', 'Eine Partnerzeile mit Logo unter dem Kopf des Schwerpunkts Skulptur Projekte. Sponsoring für die ganze Saison.', 'Bis 3. Oktober 2027', 'Exklusiv, eine Marke', 'Logo als SVG, ein Satz', '1.500 €', 'für die Saison' ),
+	array( 'Newsletter', 'Jeden Donnerstag', 'Ein Absatz mit Bild im Newsletter „Was sich am Wochenende lohnt“.', '1 Ausgabe', 'Eine Anzeige pro Ausgabe', 'Bild, Titel, 300 Zeichen, Link', '50 €', 'pro Ausgabe' ),
 );
 $regeln  = array(
 	'Immer gekennzeichnet.' => 'Jede Anzeige trägt sichtbar das Wort „Anzeige“ und den Namen des Auftraggebers.',
@@ -58,7 +58,7 @@ $regeln  = array(
 	<section class="in-abschnitt">
 		<div>
 			<h2>Sechs Plätze, keine Banner</h2>
-			<p class="grau" style="margin: 18px 0 0; font-size: 15px; line-height: 1.5">Preise nennen wir auf Anfrage. Buchbar ab dem Start von SEHENSWERT.</p>
+			<p class="grau" style="margin: 18px 0 0; font-size: 15px; line-height: 1.5">Einführungspreise bis 30. Juni 2027. Danach legen wir die Preise anhand der echten Zugriffszahlen neu fest. Kulturhäuser und Vereine erhalten 20 % Nachlass. Nach jeder Laufzeit bekommt ihr Aufrufe und Klicks eurer Anzeige als kurzen Bericht.</p>
 		</div>
 		<div class="md-raster">
 			<?php foreach ( $formate as $i => $f ) : ?>
@@ -67,6 +67,7 @@ $regeln  = array(
 				<h3 style="margin: 0; font-weight: 400; font-size: 28px; line-height: 1.1; letter-spacing: -.02em"><?php echo esc_html( $f[0] ); ?></h3>
 				<p style="margin: 0; font-size: 16px; line-height: 1.5"><?php echo esc_html( $f[2] ); ?></p>
 				<dl class="md-tab"><dt>Laufzeit</dt><dd><?php echo esc_html( $f[3] ); ?></dd><dt>Exklusiv</dt><dd><?php echo esc_html( $f[4] ); ?></dd><dt>Material</dt><dd><?php echo esc_html( $f[5] ); ?></dd></dl>
+				<p class="md-preis"><span class="sw num"><?php echo esc_html( $f[6] ); ?></span> <span class="grau"><?php echo esc_html( $f[7] ); ?></span></p>
 			</div>
 			<?php endforeach; ?>
 		</div>
