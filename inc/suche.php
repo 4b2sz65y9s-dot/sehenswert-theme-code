@@ -66,6 +66,45 @@ function sw_suchindex() {
 		);
 	}
 
+	if ( function_exists( 'sw_kue_index' ) ) {
+		foreach ( get_posts( array( 'post_type' => 'k4_kuenstler', 'post_status' => 'publish', 'numberposts' => -1 ) ) as $p ) {
+			$d = sw_kue_daten( $p->ID );
+			if ( $d['leer'] ) {
+				continue;
+			}
+			$n_a  = count( $d['aktuell'] ) + count( $d['frueher'] );
+			$info = array();
+			if ( $n_a ) {
+				$info[] = $n_a . ( 1 === $n_a ? ' Ausstellung' : ' Ausstellungen' );
+			}
+			if ( $d['werke'] ) {
+				$info[] = count( $d['werke'] ) . ( 1 === count( $d['werke'] ) ? ' Werk im Stadtraum' : ' Werke im Stadtraum' );
+			}
+			if ( $d['lekt'] && count( $info ) < 2 ) {
+				$info[] = count( $d['lekt'] ) . ( 1 === count( $d['lekt'] ) ? ' Text' : ' Texte' );
+			}
+			$bild = '';
+			foreach ( $d['aktuell'] as $a ) {
+				if ( has_post_thumbnail( $a['id'] ) ) {
+					$bild = (string) get_the_post_thumbnail_url( $a['id'], 'thumbnail' );
+					break;
+				}
+			}
+			if ( ! $bild && $d['werke'] && has_post_thumbnail( $d['werke'][0] ) ) {
+				$bild = (string) get_the_post_thumbnail_url( $d['werke'][0], 'thumbnail' );
+			}
+			$L[] = array(
+				'y' => 'k',
+				't' => sw_klar( $p->post_title ),
+				'x' => '',
+				'i' => ( $d['jetzt'] ? 'Gerade zu sehen · ' : '' ) . implode( ' · ', $info ),
+				'b' => $bild,
+				'u' => get_permalink( $p ),
+				'g' => $d['jetzt'] ? 3 : 1,
+			);
+		}
+	}
+
 	foreach ( $orte as $id => $o ) {
 		$n   = $lauf[ $id ] ?? 0;
 		$L[] = array(
@@ -160,6 +199,7 @@ add_action( 'deleted_post', 'sw_suchindex_leeren' );
 /** Index verwerfen, wenn sich Inhalte ändern. */
 function sw_suchindex_leeren() {
 	delete_transient( 'sw_suchindex' );
+	delete_transient( 'sw_kue_index' );
 }
 
 add_action( 'rest_api_init', 'sw_suche_route' );

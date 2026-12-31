@@ -224,6 +224,31 @@
 		sk.querySelector('[data-sw-mehr]').addEventListener('click', () => { st.alle = true; zeige(); });
 	}
 
+	// Künstler*innen A–Z: Suche und Filter.
+	document.querySelectorAll('[data-sw-kue]').forEach((kw) => {
+		const q = kw.querySelector('[data-sw-q]');
+		let f = '';
+		const norm = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+		const zeig = () => {
+			const s = norm(q.value);
+			let n = 0;
+			kw.querySelectorAll('.kn-gruppe').forEach((g) => {
+				let m = 0;
+				g.querySelectorAll('.kn-z').forEach((a) => {
+					const ok = (!f || a.dataset.f.split(' ').includes(f)) && (!s || a.dataset.such.includes(s));
+					a.hidden = !ok; if (ok) m++;
+				});
+				g.hidden = m === 0; n += m;
+			});
+			kw.querySelector('[data-sw-anz]').textContent = n;
+			kw.querySelector('[data-sw-leer]').hidden = n > 0;
+			const band = kw.querySelector('[data-sw-band]'); if (band) band.hidden = !!(f || s);
+			kw.querySelectorAll('[data-sw-f]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.swF === f ? 'true' : 'false'));
+		};
+		q.addEventListener('input', zeig);
+		kw.querySelectorAll('[data-sw-f]').forEach((b) => b.addEventListener('click', () => { f = b.dataset.swF; zeig(); }));
+	});
+
 	// Newsletter: Anmeldung ist noch nicht freigeschaltet.
 	const nl = document.querySelector('[data-sw-newsletter]');
 	if (nl) nl.addEventListener('submit', (e) => {

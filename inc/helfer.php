@@ -191,7 +191,8 @@ function sw_kuenstler( $id ) {
 	if ( ! $out ) {
 		$namen = (string) get_post_meta( $id, 'kuenstler_namen', true );
 		foreach ( array_filter( array_map( 'trim', explode( ',', $namen ) ) ) as $n ) {
-			$out[] = array( 'n' => preg_replace( '/\s*\(.*\)\s*$/', '', $n ), 'link' => '' );
+			$kid   = function_exists( 'sw_kue_id' ) ? sw_kue_id( $n ) : null;
+			$out[] = array( 'n' => preg_replace( '/\s*\(.*\)\s*$/', '', $n ), 'link' => $kid ? get_permalink( $kid ) : '' );
 		}
 	}
 	return $out;

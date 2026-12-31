@@ -6,10 +6,10 @@
 	const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 	const norm = (s) => String(s || '').toLowerCase().replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[„“”"'’]/g, '');
 	const normMap = (s) => { let n = ''; const map = []; [...String(s || '')].forEach((ch, i) => { for (const c of norm(ch)) { n += c; map.push(i); } }); return { n, map }; };
-	const TYP = { a: 'Ausstellungen', o: 'Orte', w: 'Kunstwerke', e: 'Termine', t: 'Texte' };
-	const REIHE = ['a', 'o', 'w', 'e', 't'];
-	const BONUS = { a: 2, o: 1, w: -1, t: -1 };
-	const FORM = { o: 'rund', w: 'raute' };
+	const TYP = { a: 'Ausstellungen', k: 'Künstler*innen', o: 'Orte', w: 'Kunstwerke', e: 'Termine', t: 'Texte' };
+	const REIHE = ['a', 'k', 'o', 'w', 'e', 't'];
+	const BONUS = { a: 2, k: 1, o: 1, w: -1, t: -1 };
+	const FORM = { k: 'rund', o: 'rund', w: 'raute' };
 	const zuletzt = () => { try { return JSON.parse(localStorage.getItem('k4suchen') || '[]'); } catch (e) { return []; } };
 	const zuletztDazu = (q) => { try { localStorage.setItem('k4suchen', JSON.stringify([q, ...zuletzt().filter((x) => x.toLowerCase() !== q.toLowerCase())].slice(0, 5))); } catch (e) {} };
 	const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
@@ -48,6 +48,7 @@
 			const wege = [
 				['Kalender: heute und diese Woche', (ZAHL.termine || 0) + ' kommende Termine', 'kalender/', '◷'],
 				['Alle Ausstellungen', 'Was gerade läuft und was bald endet', 'ausstellungen/', '◫'],
+				['Künstler*innen von A bis Z', 'Wer gerade wo ausstellt', 'kuenstler/', '✱'],
 				['Alle Orte auf der Karte', (ZAHL.orte || 0) + ' Häuser, Galerien und Projekträume', 'orte/#karte', '◎'],
 				['Skulptur Projekte 2027', 'Werke im Stadtraum, Lektüre, Termine', 'skulptur-projekte-2027/', '◇'],
 				['Magazin', 'Kritiken, Empfehlungen, Rundgänge', 'magazin/', '¶'],

@@ -1,0 +1,30 @@
+/* Künstler*innen (nach Person.dc.html und Kuenstler.dc.html) */
+.ps-raster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px}
+.ps-ak{display:flex;flex-direction:column;gap:8px}
+.ps-ak .bild{aspect-ratio:4/3;background:var(--papier);overflow:hidden;display:block;position:relative}
+.ps-ak .bild img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ease)}
+.ps-ak:hover .bild img{transform:scale(1.03)}
+.ps-ini{position:absolute;right:14px;bottom:2px;font:400 110px/1 'K4 Nob','Instrument Serif',serif;color:#d9d7cf}
+.ps-zeile{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--linie)}
+.ps-zwei{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:112px;align-items:start}
+.ps-werke{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.ps-werk{display:flex;flex-direction:column;gap:6px}
+.ps-werk .bild{aspect-ratio:1/1;background:var(--papier);overflow:hidden;position:relative}
+.ps-werk .bild img{width:100%;height:100%;object-fit:cover;display:block}
+.ps-portrait{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;background:var(--papier);padding:40px;border:1px dashed #c9c7bf}
+@media (max-width:900px){.ps-raster,.ps-werke,.ps-zwei,.ps-portrait{grid-template-columns:minmax(0,1fr);gap:28px}.ps-zeile{grid-template-columns:minmax(0,1fr);gap:4px}.ps-portrait{padding:24px}}
+.kn-kopf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:72px;align-items:end}
+.kn-band{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 28px}
+.kn-jk{display:flex;flex-direction:column;gap:8px}
+.kn-jk .bild{aspect-ratio:4/5;background:var(--papier);overflow:hidden;display:block;position:relative}
+.kn-jk .bild img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ease)}
+.kn-jk:hover .bild img{transform:scale(1.03)}
+.kn-jk .kn-ini{position:absolute;right:14px;bottom:4px;font:400 120px/1 'K4 Nob','Instrument Serif',serif;color:#d9d7cf}
+.kn-gruppe{display:grid;grid-template-columns:160px minmax(0,1fr);gap:40px;padding:28px 0 36px;border-top:1px solid var(--ink)}
+.kn-drei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:48px}
+.kn-z{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:15px 0;border-bottom:1px solid var(--linie)}
+.kn-z .t{background-image:linear-gradient(#FFEF72,#FFEF72);background-repeat:no-repeat;background-position:0 88%;background-size:0 34%;transition:background-size .5s var(--ease)}
+.kn-z:hover .t{background-size:100% 34%}
+@media (max-width:1100px){.kn-drei{grid-template-columns:repeat(2,minmax(0,1fr))}.kn-band{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.kn-kopf{grid-template-columns:minmax(0,1fr);gap:28px}.kn-drei{grid-template-columns:minmax(0,1fr)}.kn-gruppe{grid-template-columns:minmax(0,1fr);gap:8px}}
+.kn-z[hidden],.kn-gruppe[hidden]{display:none}
