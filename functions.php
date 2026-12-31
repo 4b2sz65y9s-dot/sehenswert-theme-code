@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SEHENSWERT_VERSION', '0.15.0' );
+define( 'SEHENSWERT_VERSION', '0.16.0' );
 
 require_once __DIR__ . '/inc/daten.php';
 require_once __DIR__ . '/inc/helfer.php';
@@ -13,6 +13,7 @@ require_once __DIR__ . '/inc/karte.php';
 require_once __DIR__ . '/inc/suche.php';
 require_once __DIR__ . '/inc/kuenstler.php';
 require_once __DIR__ . '/inc/kunst.php';
+require_once __DIR__ . '/inc/haeuser.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -44,7 +45,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( get_query_var( 'sw_magazin' ) ) {
 		wp_enqueue_style( 'sehenswert-magazin', $uri . '/assets/css/magazin.css', array( 'sehenswert' ), SEHENSWERT_VERSION );
 	}
-	if ( get_query_var( 'sw_info' ) ) {
+	if ( get_query_var( 'sw_info' ) || get_query_var( 'sw_seite' ) ) {
 		wp_enqueue_style( 'sehenswert-info', $uri . '/assets/css/info.css', array( 'sehenswert' ), SEHENSWERT_VERSION );
 	}
 	if ( is_page() && ! is_front_page() ) {
@@ -74,9 +75,10 @@ add_action( 'init', function () {
 	add_rewrite_rule( '^magazin/?$', 'index.php?sw_magazin=1', 'top' );
 	add_rewrite_rule( '^skulptur-projekte-2027/?$', 'index.php?sw_skulptur=1', 'top' );
 	add_rewrite_rule( '^so-funktionierts/?$', 'index.php?sw_info=1', 'top' );
-	if ( '4' !== get_option( 'sw_rewrite_kalender' ) ) {
+	add_rewrite_rule( '^(ueber-uns|fuer-haeuser|mediadaten)/?$', 'index.php?sw_seite=$matches[1]', 'top' );
+	if ( '5' !== get_option( 'sw_rewrite_kalender' ) ) {
 		flush_rewrite_rules( false );
-		update_option( 'sw_rewrite_kalender', '4' );
+		update_option( 'sw_rewrite_kalender', '5' );
 	}
 } );
 
@@ -84,6 +86,7 @@ add_filter( 'query_vars', function ( $v ) {
 	$v[] = 'sw_magazin';
 	$v[] = 'sw_skulptur';
 	$v[] = 'sw_info';
+	$v[] = 'sw_seite';
 	return $v;
 } );
 add_filter( 'template_include', function ( $t ) {
@@ -92,6 +95,10 @@ add_filter( 'template_include', function ( $t ) {
 	}
 	if ( get_query_var( 'sw_info' ) ) {
 		return get_theme_file_path( 'info.php' );
+	}
+	$seiten = array( 'ueber-uns' => 'seite-ueber-uns.php', 'fuer-haeuser' => 'seite-haeuser.php', 'mediadaten' => 'seite-mediadaten.php' );
+	if ( isset( $seiten[ get_query_var( 'sw_seite' ) ] ) ) {
+		return get_theme_file_path( $seiten[ get_query_var( 'sw_seite' ) ] );
 	}
 	return get_query_var( 'sw_magazin' ) ? get_theme_file_path( 'magazin.php' ) : $t;
 } );
@@ -110,6 +117,10 @@ add_filter( 'document_title_parts', 'sw_titel_virtuell' );
 add_filter( 'wpseo_title', 'sw_titel_virtuell_yoast' );
 /** Titel je virtueller Seite. */
 function sw_titel_virtuell_name() {
+	$seiten = array( 'ueber-uns' => 'Über uns', 'fuer-haeuser' => 'Für Häuser', 'mediadaten' => 'Mediadaten' );
+	if ( isset( $seiten[ get_query_var( 'sw_seite' ) ] ) ) {
+		return $seiten[ get_query_var( 'sw_seite' ) ];
+	}
 	if ( get_query_var( 'sw_info' ) ) {
 		return 'So funktioniert SEHENSWERT';
 	}

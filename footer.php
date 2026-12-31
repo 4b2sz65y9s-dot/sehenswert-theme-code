@@ -5,7 +5,7 @@ $sw_spalten = array(
 	'Magazin'     => array( 'Alle Texte' => '/magazin/', 'Kritikenspiegel' => '/magazin/?rubrik=kritikenspiegel', 'Kritiken' => '/magazin/?rubrik=kritik', 'Art Paper' => '/art-paper/' ),
 	'Entdecken'   => array( 'Kalender' => '/kalender/', 'Orte' => '/orte/', 'Künstler*innen' => '/kuenstler/', 'Art Map' => '/orte/#karte', 'Heute offen' => '/orte/?offen=1', 'Wohin am Wochenende' => '/wohin-am-wochenende/' ),
 	'Übersichten' => array( 'Ausstellungen in Münster' => '/ausstellungen/muenster/', 'Museen in Münster' => '/orte/museen-muenster/', 'Galerien in Münster' => '/orte/galerien-muenster/', 'Ausstellungen in Osnabrück' => '/ausstellungen/osnabrueck/', 'Museen in Osnabrück' => '/orte/museen-osnabrueck/', 'Museen im Münsterland' => '/orte/museen-muensterland/' ),
-	'SEHENSWERT'  => array( 'So funktioniert’s' => '/so-funktionierts/', 'Über uns' => '/ueber-uns/', 'Mediadaten' => '/mediadaten/', 'Für Häuser' => '/fuer-haeuser/', 'Förderer' => '/foerderer/', 'Kontakt' => 'mailto:redaktion@sehenswert.art' ),
+	'SEHENSWERT'  => array( 'So funktioniert’s' => '/so-funktionierts/', 'Über uns' => '/ueber-uns/', 'Mediadaten' => '/mediadaten/', 'Für Häuser' => '/fuer-haeuser/', 'Kontakt' => 'mailto:redaktion@sehenswert.art' ),
 );
 ?>
 </main>
