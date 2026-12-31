@@ -58,13 +58,22 @@ foreach ( get_posts( array( 'post_type' => 'k4_kuenstler', 'post_status' => 'pub
 				'bild' => sw_bild( get_post_thumbnail_id( $x['id'] ), 'medium_large' ),
 				'wo'   => html_entity_decode( get_the_title( $x['id'] ), ENT_QUOTES, 'UTF-8' ) . ( $o ? ' · ' . $o['n'] : '' ),
 				'ende' => $x['lz']['bis'],
+				'aid'  => $x['id'],
 			);
 		}
 	}
 }
 usort( $liste, 'sw_kue_alpha' );
 usort( $band, 'sw_kue_band_sort' );
-$band   = array_slice( $band, 0, 8 );
+$schon = array();
+$band2 = array();
+foreach ( $band as $b ) {
+	if ( empty( $schon[ $b['aid'] ] ) ) {
+		$schon[ $b['aid'] ] = true;
+		$band2[]           = $b;
+	}
+}
+$band = array_slice( $band2, 0, 8 );
 $gruppe = array();
 foreach ( $liste as $e ) {
 	$b = mb_strtoupper( mb_substr( remove_accents( $e['sort'] ), 0, 1 ) );
