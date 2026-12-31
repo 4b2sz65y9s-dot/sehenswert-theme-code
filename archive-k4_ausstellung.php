@@ -36,7 +36,11 @@ foreach ( $ids as $aid ) {
 		$n['bald']++;
 	}
 	$kue = sw_kuenstler( $aid );
+	$gat = sw_kunst_von( $aid, 'k4_gattung' );
+	$epo = sw_kunst_von( $aid, 'k4_epoche' );
 	$karten[] = array(
+		'gat'    => $gat,
+		'epo'    => $epo,
 		'id'     => $aid,
 		'titel'  => get_the_title( $aid ),
 		'link'   => get_permalink( $aid ),
@@ -57,6 +61,16 @@ usort( $karten, function ( $a, $b ) {
 	}
 	return 'laufend' === $a['zeit'] ? strcmp( $a['lz']['bis'] ?: '99999999', $b['lz']['bis'] ?: '99999999' ) : strcmp( $a['lz']['von'], $b['lz']['von'] );
 } );
+$kunst = sw_kunst_listen();
+$kn    = array( 'k4_gattung' => array(), 'k4_epoche' => array() );
+foreach ( $karten as $k ) {
+	foreach ( $k['gat'] as $g ) {
+		$kn['k4_gattung'][ $g ] = ( $kn['k4_gattung'][ $g ] ?? 0 ) + 1;
+	}
+	foreach ( $k['epo'] as $e ) {
+		$kn['k4_epoche'][ $e ] = ( $kn['k4_epoche'][ $e ] ?? 0 ) + 1;
+	}
+}
 $reg_reihe = array_values( array_intersect( array( 'Münster', 'Münsterland', 'Osnabrück', 'Großstädte' ), array_keys( $regionen ) ) );
 foreach ( array_keys( $regionen ) as $r ) {
 	if ( ! in_array( $r, $reg_reihe, true ) ) {
@@ -91,6 +105,23 @@ foreach ( array_keys( $regionen ) as $r ) {
 		</div>
 	</div>
 
+	<?php if ( $kn['k4_gattung'] || $kn['k4_epoche'] ) : ?>
+	<div class="wrap as-art" style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px 16px; align-items: baseline; padding-bottom: 28px">
+		<span class="lbl grau">Gattung</span>
+		<div role="group" aria-label="Gattung" style="display: flex; flex-wrap: wrap; gap: 8px">
+			<?php foreach ( $kunst['k4_gattung'] as $slug => $name ) : if ( empty( $kn['k4_gattung'][ $slug ] ) ) { continue; } ?>
+			<button type="button" class="chip" aria-pressed="false" data-sw-gat="<?php echo esc_attr( $slug ); ?>"><?php echo esc_html( $name ); ?> <span class="num grau" style="margin-left: 4px"><?php echo (int) $kn['k4_gattung'][ $slug ]; ?></span></button>
+			<?php endforeach; ?>
+		</div>
+		<span class="lbl grau">Epoche</span>
+		<div role="group" aria-label="Epoche" style="display: flex; flex-wrap: wrap; gap: 8px">
+			<?php foreach ( $kunst['k4_epoche'] as $slug => $name ) : if ( empty( $kn['k4_epoche'][ $slug ] ) ) { continue; } ?>
+			<button type="button" class="chip" aria-pressed="false" data-sw-epo="<?php echo esc_attr( $slug ); ?>" title="<?php echo esc_attr( sw_epoche_zeit( $slug ) ); ?>"><?php echo esc_html( $name ); ?> <span class="num grau" style="margin-left: 4px"><?php echo (int) $kn['k4_epoche'][ $slug ]; ?></span></button>
+			<?php endforeach; ?>
+		</div>
+	</div>
+	<?php endif; ?>
+
 	<div class="wrap lbl grau" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--ink); margin-bottom: 56px">
 		<span aria-live="polite"><span class="num" style="color: var(--ink)" data-sw-anzahl><?php echo count( $karten ); ?></span> Ausstellungen <button type="button" data-sw-reset hidden style="all: unset; cursor: pointer; color: var(--ink); text-decoration: underline; text-underline-offset: 3px">· Filter zurücksetzen</button></span>
 		<span class="as-sort" role="group" aria-label="Sortierung">Sortieren:
@@ -105,10 +136,10 @@ foreach ( array_keys( $regionen ) as $r ) {
 			<?php foreach ( $karten as $i => $k ) :
 				$lz = $k['lz'];
 				?>
-				<a href="<?php echo esc_url( $k['link'] ); ?>" class="as-karte" data-zeit="<?php echo esc_attr( $k['zeit'] ); ?>" data-bald="<?php echo $k['bald'] ? '1' : ''; ?>" data-region="<?php echo esc_attr( $k['region'] ); ?>" data-such="<?php echo esc_attr( $k['such'] ); ?>" data-ende="<?php echo esc_attr( $lz['bis'] ?: '99999999' ); ?>" data-beginn="<?php echo esc_attr( $lz['von'] ); ?>" data-titel="<?php echo esc_attr( mb_strtolower( $k['titel'] ) ); ?>" data-reihe="<?php echo (int) $i; ?>">
+				<a href="<?php echo esc_url( $k['link'] ); ?>" class="as-karte" data-zeit="<?php echo esc_attr( $k['zeit'] ); ?>" data-bald="<?php echo $k['bald'] ? '1' : ''; ?>" data-region="<?php echo esc_attr( $k['region'] ); ?>" data-gat="<?php echo esc_attr( implode( ' ', $k['gat'] ) ); ?>" data-epo="<?php echo esc_attr( implode( ' ', $k['epo'] ) ); ?>" data-such="<?php echo esc_attr( $k['such'] ); ?>" data-ende="<?php echo esc_attr( $lz['bis'] ?: '99999999' ); ?>" data-beginn="<?php echo esc_attr( $lz['von'] ); ?>" data-titel="<?php echo esc_attr( mb_strtolower( $k['titel'] ) ); ?>" data-reihe="<?php echo (int) $i; ?>">
 					<span class="bild"><?php if ( $k['bild'] ) : ?><img src="<?php echo esc_url( $k['bild']['url'] ); ?>" alt="" loading="lazy"><?php else : ?><span class="ersatz"><span class="lbl"><?php echo esc_html( $k['ort'] ? $k['ort']['stadt'] : '' ); ?></span><span class="sw" style="align-self: flex-end"><?php echo sw_nob( mb_strtoupper( mb_substr( $k['ort'] && $k['ort']['stadt'] ? $k['ort']['stadt'] : $k['titel'], 0, 1 ) ) ); // phpcs:ignore ?></span></span><?php endif; ?></span>
 					<?php if ( $k['bild'] && $k['bild']['nachweis'] ) : ?><span class="grau" style="font-size: 13px; line-height: 1.35"><?php echo esc_html( $k['bild']['nachweis'] ); ?></span><?php endif; ?>
-					<span class="lbl grau" style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span><?php echo esc_html( $k['ort'] ? $k['ort']['stadt'] : '' ); ?></span><span class="as-rest<?php echo $k['bald'] ? ' bald' : ''; ?>"><?php echo esc_html( $lz['rest'] ); ?></span></span>
+					<span class="lbl grau" style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span><?php echo esc_html( ( $k['ort'] ? $k['ort']['stadt'] : '' ) . ( $k['gat'] && isset( $kunst['k4_gattung'][ $k['gat'][0] ] ) ? ' · ' . $kunst['k4_gattung'][ $k['gat'][0] ] : '' ) ); ?></span><span class="as-rest<?php echo $k['bald'] ? ' bald' : ''; ?>"><?php echo esc_html( $lz['rest'] ); ?></span></span>
 					<span style="font-size: 26px; line-height: 1.1; letter-spacing: -0.015em"><span class="t"><?php echo esc_html( $k['titel'] ); ?></span></span>
 					<?php if ( $k['kue'] ) : ?><span class="grau" style="font-size: 15px; line-height: 1.4"><?php echo esc_html( $k['kue'] ); ?></span><?php endif; ?>
 					<span style="font-size: 15px"><?php echo esc_html( $k['ort'] ? $k['ort']['n'] : '' ); ?></span>

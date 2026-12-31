@@ -5,13 +5,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SEHENSWERT_VERSION', '0.14.0' );
+define( 'SEHENSWERT_VERSION', '0.15.0' );
 
 require_once __DIR__ . '/inc/daten.php';
 require_once __DIR__ . '/inc/helfer.php';
 require_once __DIR__ . '/inc/karte.php';
 require_once __DIR__ . '/inc/suche.php';
 require_once __DIR__ . '/inc/kuenstler.php';
+require_once __DIR__ . '/inc/kunst.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
