@@ -40,3 +40,4 @@
 .text .initial::first-letter{font-family:inherit}
 .h1m{hyphens:auto}
 .art-kopf{padding-bottom:56px}.art-kopf figcaption{color:var(--grau)}
+.lesen table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
