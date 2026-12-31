@@ -39,6 +39,7 @@ $sw_spalten = array(
 	<img src="<?php echo esc_url( $sw_img . 'logo-lang.svg' ); ?>" alt="" aria-hidden="true" class="neg-logo" style="display: block; width: 100%; height: auto; max-height: 340px; object-fit: contain; object-position: left bottom">
 	<div class="lbl grau" style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--linie)">
 		<span>SEHENSWERT · Magazin für Kunst in Münster, Münsterland und Osnabrück</span>
+		<a href="https://www.nolte-hammer.de" data-sw-agentur>Initiiert und gestaltet von nolte/hammer</a>
 		<span style="display: flex; gap: 24px"><a href="<?php echo esc_url( home_url( '/impressum/' ) ); ?>">Impressum</a><a href="<?php echo esc_url( home_url( '/datenschutz/' ) ); ?>">Datenschutz</a><span class="num">© <?php echo esc_html( wp_date( 'Y' ) ); ?></span></span>
 	</div>
 </div>

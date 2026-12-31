@@ -101,6 +101,13 @@ $rub = array(
 			<p>Keine Werbe-Cookies, keine Werbenetzwerke. Die Karte und die Schrift Nobleman liegen auf unserem eigenen Server, die Besucherstatistik läuft ohne Cookies. Alles Weitere steht in der <a href="<?php echo esc_url( home_url( '/datenschutz/' ) ); ?>" style="text-decoration: underline; text-underline-offset: 3px">Datenschutzerklärung</a>.</p>
 		</div>
 	</section>
+
+	<section class="in-abschnitt">
+		<h2>Wer dahinter steht</h2>
+		<div class="in-text">
+			<p>SEHENSWERT ist eine Initiative der Agentur <a href="https://www.nolte-hammer.de" style="text-decoration: underline; text-underline-offset: 3px">nolte/hammer</a> aus Altenberge, die auch die Gestaltung verantwortet. Anzeigen und Aufträge der Agentur haben keinen Einfluss darauf, welche Ausstellungen wir zeigen und was wir darüber schreiben.</p>
+		</div>
+	</section>
 </div>
 <?php
 get_footer();

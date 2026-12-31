@@ -25,7 +25,7 @@ $regeln  = array(
 	'Immer gekennzeichnet.' => 'Jede Anzeige trägt sichtbar das Wort „Anzeige“ und den Namen des Auftraggebers.',
 	'Eine pro Ansicht.'     => 'Nie zwei Anzeigen gleichzeitig auf dem Bildschirm, nie mitten in einem Text.',
 	'Ohne Tracking.'        => 'Keine Werbenetzwerke, keine Cookies von Dritten. Aufrufe und Klicks berichten wir selbst.',
-	'Redaktion bleibt frei.' => 'Eine Anzeige kauft keinen Text und keine Kritik.',
+	'Redaktion bleibt frei.' => 'Eine Anzeige kauft keinen Text und keine Kritik. Das gilt auch für Aufträge der Agentur nolte/hammer, die SEHENSWERT herausgibt.',
 );
 ?>
 <section class="wrap" style="padding-top: 96px; padding-bottom: 56px">
@@ -79,6 +79,13 @@ $regeln  = array(
 			<?php foreach ( $regeln as $t => $x ) : ?>
 			<div><b><?php echo esc_html( $t ); ?></b><p><?php echo esc_html( $x ); ?></p></div>
 			<?php endforeach; ?>
+		</div>
+	</section>
+
+	<section class="in-abschnitt">
+		<h2>Art Paper</h2>
+		<div class="in-text">
+			<p>Geplant ist SEHENSWERT auch gedruckt: als Art Paper, mindestens zweimal im Jahr, zum Mitnehmen in Museen, Galerien und Cafés. Herausgabe und Gestaltung liegen bei der Agentur <a href="https://www.nolte-hammer.de" style="text-decoration: underline; text-underline-offset: 3px">nolte/hammer</a>. Anzeigen im Art Paper auf Anfrage.</p>
 		</div>
 	</section>
 
