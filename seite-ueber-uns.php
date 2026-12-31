@@ -26,13 +26,11 @@ $n_orte = (int) wp_count_posts( 'k4_ort' )->publish;
 	<section class="in-abschnitt">
 		<h2>Kunst muss man nicht verstehen</h2>
 		<div class="in-text">
-			<p>Ich bin Dirk Nolte, Designer aus Altenberge. SEHENSWERT habe ich mit dem Designteam meiner Agentur <a href="https://www.nolte-hammer.de" style="text-decoration: underline; text-underline-offset: 3px">nolte/hammer</a> entwickelt, weil mir genau das gefehlt hat.</p>
-			<p>Von 1997 bis 1999 habe ich in New York Computer Art studiert. Am stärksten beeindruckt hat mich dort Matthew Barney mit „Cremaster 5“, 1997 in der Galerie Barbara Gladstone. Das wirkt bis heute nach. Ich fahre immer noch regelmäßig hin und mache dort meinen Kunsturlaub: Museen, Galerien, von einer Ausstellung in die nächste.</p>
-			<p>Wieder zu Hause, wurde es mühsam. Was läuft gerade in Münster? Was in Osnabrück, was im nächsten Dorf? Wer das wissen wollte, musste sich durch viele Websites klicken. Das war Arbeit und hat keinen Spaß gemacht. Und trotzdem habe ich von mancher Ausstellung erst erfahren, als sie schon vorbei war.</p>
-			<p>Die Idee, das zu ändern, hatte ich schon lange. Heute hilft uns KI, die Programme so vieler Häuser im Blick zu behalten. Deshalb schafft das auch ein kleines Team.</p>
-			<p>Mir geht es aber um mehr als einen Kalender. Die Kunstszene spricht oft mit sich selbst, und von außen wirkt das schnell elitär. Viele trauen sich deshalb gar nicht erst hinein. Das möchte ich aufbrechen. Man muss Kunst nicht „verstehen“, um sie zu erleben, sie zu genießen oder einfach Spaß daran zu haben.</p>
-			<p>Zur Idee gehörte von Anfang an auch etwas Gedrucktes. Ein Art Paper ist in Planung, mit frischem Blick auf die Kunst im Münsterland.</p>
-			<p><b>Dirk Nolte</b>, Gründer und Herausgeber<br><a href="<?php echo esc_url( home_url( '/impressum/' ) ); ?>" style="text-decoration: underline; text-underline-offset: 3px">Impressum</a></p>
+			<p>Münster, das Münsterland und Osnabrück haben eine dichte und vielfältige Kunstszene. Einen Überblick über das aktuelle Geschehen zu bekommen, war bislang jedoch mühsam: Programme und Termine sind über viele einzelne Websites verstreut, und manche Ausstellung ist beendet, bevor man von ihr erfährt. SEHENSWERT führt diese Informationen an einem Ort zusammen und ordnet sie redaktionell ein.</p>
+			<p>Dahinter steht eine Überzeugung: Kunst braucht kein Vorwissen. Die Szene bewegt sich häufig in ihren eigenen Kreisen und wirkt von außen schnell elitär und unzugänglich. SEHENSWERT möchte diese Schwelle senken und mehr Menschen den Zugang zur Kunst erleichtern. Man muss sie nicht „verstehen“, um sie zu erfahren und zu genießen.</p>
+			<p>Initiator ist der Designer Dirk Nolte. Er studierte von 1997 bis 1999 Computer Art in New York, wo ihn Matthew Barneys „Cremaster 5“ in der Galerie Barbara Gladstone nachhaltig prägte. Bis heute besucht er regelmäßig die Museen und Galerien der Stadt. Die Idee zu SEHENSWERT begleitete ihn über viele Jahre. Umgesetzt hat er sie mit dem Designteam seiner Agentur <a href="https://www.nolte-hammer.de" style="text-decoration: underline; text-underline-offset: 3px">nolte/hammer</a> in Altenberge. Erst der Einsatz von KI bei der Recherche macht ein Angebot dieser Größe für ein kleines Team möglich.</p>
+			<p>Von Beginn an war auch eine gedruckte Publikation Teil des Konzepts. Das Art Paper ist in Planung und soll der Kunst im Münsterland eine neue, zeitgemäße Bühne geben.</p>
+			<p>Die Angaben nach dem Gesetz stehen im <a href="<?php echo esc_url( home_url( '/impressum/' ) ); ?>" style="text-decoration: underline; text-underline-offset: 3px">Impressum</a>.</p>
 		</div>
 	</section>
 
