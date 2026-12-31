@@ -28,7 +28,9 @@ function sw_kue_index() {
 	}
 	$quellen = array( 'k4_ausstellung' => 'a', 'k4_event' => 'e', 'k4_werk' => 'w', 'k4_lektuere' => 'l' );
 	foreach ( $quellen as $typ => $k ) {
-		foreach ( get_posts( array( 'post_type' => $typ, 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids' ) ) as $pid ) {
+		$pids = get_posts( array( 'post_type' => $typ, 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids' ) );
+		update_meta_cache( 'post', $pids ); // alle Felder in einer Abfrage statt einzeln
+		foreach ( $pids as $pid ) {
 			$treffer = array();
 			$ids     = get_post_meta( $pid, 'kuenstler', true );
 			if ( is_array( $ids ) ) {
@@ -61,6 +63,7 @@ add_action( 'deleted_post', 'sw_kue_index_leeren' );
 /** Index verwerfen, wenn sich Inhalte ändern. */
 function sw_kue_index_leeren() {
 	delete_transient( 'sw_kue_index' );
+	delete_transient( 'sw_kue_uebersicht' );
 }
 
 /** Seite zu einem Namen (oder null). */

@@ -7,85 +7,95 @@ defined( 'ABSPATH' ) || exit;
 
 get_header();
 
-$liste = array();
-$band  = array();
-foreach ( get_posts( array( 'post_type' => 'k4_kuenstler', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC' ) ) as $p ) {
-	$d = sw_kue_daten( $p->ID );
-	if ( $d['leer'] && '' === trim( $p->post_content ) ) {
-		continue;
-	}
-	$n    = html_entity_decode( $p->post_title, ENT_QUOTES, 'UTF-8' );
-	$n_a  = count( $d['aktuell'] ) + count( $d['frueher'] );
-	$info = array();
-	if ( $d['jetzt'] ) {
-		$info[] = 'gerade zu sehen';
-	} elseif ( $n_a ) {
-		$info[] = $n_a . ( 1 === $n_a ? ' Ausstellung' : ' Ausstellungen' );
-	}
-	if ( $d['werke'] ) {
-		$info[] = count( $d['werke'] ) . ( 1 === count( $d['werke'] ) ? ' Werk im Stadtraum' : ' Werke im Stadtraum' );
-	}
-	if ( $d['lekt'] && count( $info ) < 2 ) {
-		$info[] = count( $d['lekt'] ) . ( 1 === count( $d['lekt'] ) ? ' Text' : ' Texte' );
-	}
-	// Sortiert nach Nachnamen (letztes Wort), Anzeige mit vollem Namen.
-	$teile = preg_split( '/\s+/', $n );
-	$sort  = remove_accents( mb_strtolower( end( $teile ) . ' ' . $n, 'UTF-8' ) );
-	$e     = array(
-		'id'    => $p->ID,
-		'n'     => $n,
-		'url'   => get_permalink( $p ),
-		'info'  => implode( ' · ', $info ),
-		'jetzt' => $d['jetzt'] > 0,
-		'werk'  => (bool) $d['werke'],
-		'aus'   => $n_a > 0,
-		'lekt'  => (bool) $d['lekt'],
-		'sort'  => $sort,
-		'such'  => sw_kue_norm( $n ),
-	);
-	$liste[] = $e;
-	if ( $d['jetzt'] ) {
-		$x = null;
-		foreach ( $d['aktuell'] as $a ) {
-			if ( $a['lz']['laeuft'] && has_post_thumbnail( $a['id'] ) && '1' !== (string) get_post_meta( $a['id'], 'bild_ersatz', true ) ) {
-				$x = $a;
-				break;
+// Die Übersicht rechnet einmal pro Tag (oder nach jeder Änderung an Inhalten) und liegt dann fertig im Zwischenspeicher.
+$sw_kc = get_transient( 'sw_kue_uebersicht' );
+if ( is_array( $sw_kc ) && ( $sw_kc['tag'] ?? '' ) === sw_heute() ) {
+	$liste = $sw_kc['liste'];
+	$band  = $sw_kc['band'];
+	$gruppe = $sw_kc['gruppe'];
+	$z     = $sw_kc['z'];
+} else {
+	$liste = array();
+	$band  = array();
+	foreach ( get_posts( array( 'post_type' => 'k4_kuenstler', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC' ) ) as $p ) {
+		$d = sw_kue_daten( $p->ID );
+		if ( $d['leer'] && '' === trim( $p->post_content ) ) {
+			continue;
+		}
+		$n    = html_entity_decode( $p->post_title, ENT_QUOTES, 'UTF-8' );
+		$n_a  = count( $d['aktuell'] ) + count( $d['frueher'] );
+		$info = array();
+		if ( $d['jetzt'] ) {
+			$info[] = 'gerade zu sehen';
+		} elseif ( $n_a ) {
+			$info[] = $n_a . ( 1 === $n_a ? ' Ausstellung' : ' Ausstellungen' );
+		}
+		if ( $d['werke'] ) {
+			$info[] = count( $d['werke'] ) . ( 1 === count( $d['werke'] ) ? ' Werk im Stadtraum' : ' Werke im Stadtraum' );
+		}
+		if ( $d['lekt'] && count( $info ) < 2 ) {
+			$info[] = count( $d['lekt'] ) . ( 1 === count( $d['lekt'] ) ? ' Text' : ' Texte' );
+		}
+		// Sortiert nach Nachnamen (letztes Wort), Anzeige mit vollem Namen.
+		$teile = preg_split( '/\s+/', $n );
+		$sort  = remove_accents( mb_strtolower( end( $teile ) . ' ' . $n, 'UTF-8' ) );
+		$e     = array(
+			'id'    => $p->ID,
+			'n'     => $n,
+			'url'   => get_permalink( $p ),
+			'info'  => implode( ' · ', $info ),
+			'jetzt' => $d['jetzt'] > 0,
+			'werk'  => (bool) $d['werke'],
+			'aus'   => $n_a > 0,
+			'lekt'  => (bool) $d['lekt'],
+			'sort'  => $sort,
+			'such'  => sw_kue_norm( $n ),
+		);
+		$liste[] = $e;
+		if ( $d['jetzt'] ) {
+			$x = null;
+			foreach ( $d['aktuell'] as $a ) {
+				if ( $a['lz']['laeuft'] && has_post_thumbnail( $a['id'] ) && '1' !== (string) get_post_meta( $a['id'], 'bild_ersatz', true ) ) {
+					$x = $a;
+					break;
+				}
+			}
+			if ( $x ) {
+				$o      = sw_ort( (int) get_post_meta( $x['id'], 'ort', true ) );
+				$band[] = $e + array(
+					'bild' => sw_bild( get_post_thumbnail_id( $x['id'] ), 'medium_large' ),
+					'wo'   => html_entity_decode( get_the_title( $x['id'] ), ENT_QUOTES, 'UTF-8' ) . ( $o ? ' · ' . $o['n'] : '' ),
+					'ende' => $x['lz']['bis'],
+					'aid'  => $x['id'],
+				);
 			}
 		}
-		if ( $x ) {
-			$o      = sw_ort( (int) get_post_meta( $x['id'], 'ort', true ) );
-			$band[] = $e + array(
-				'bild' => sw_bild( get_post_thumbnail_id( $x['id'] ), 'medium_large' ),
-				'wo'   => html_entity_decode( get_the_title( $x['id'] ), ENT_QUOTES, 'UTF-8' ) . ( $o ? ' · ' . $o['n'] : '' ),
-				'ende' => $x['lz']['bis'],
-				'aid'  => $x['id'],
-			);
+	}
+	usort( $liste, 'sw_kue_alpha' );
+	usort( $band, 'sw_kue_band_sort' );
+	$schon = array();
+	$band2 = array();
+	foreach ( $band as $b ) {
+		if ( empty( $schon[ $b['aid'] ] ) ) {
+			$schon[ $b['aid'] ] = true;
+			$band2[]           = $b;
 		}
 	}
-}
-usort( $liste, 'sw_kue_alpha' );
-usort( $band, 'sw_kue_band_sort' );
-$schon = array();
-$band2 = array();
-foreach ( $band as $b ) {
-	if ( empty( $schon[ $b['aid'] ] ) ) {
-		$schon[ $b['aid'] ] = true;
-		$band2[]           = $b;
+	$band = array_slice( $band2, 0, 8 );
+	$gruppe = array();
+	foreach ( $liste as $e ) {
+		$b = mb_strtoupper( mb_substr( remove_accents( $e['sort'] ), 0, 1 ) );
+		$b = preg_match( '/[A-Z]/', $b ) ? $b : '#';
+		$gruppe[ $b ][] = $e;
 	}
+	$z = array(
+		'jetzt' => count( array_filter( array_column( $liste, 'jetzt' ) ) ),
+		'werk'  => count( array_filter( array_column( $liste, 'werk' ) ) ),
+		'aus'   => count( array_filter( array_column( $liste, 'aus' ) ) ),
+		'lekt'  => count( array_filter( array_column( $liste, 'lekt' ) ) ),
+	);
+	set_transient( 'sw_kue_uebersicht', array( 'tag' => sw_heute(), 'liste' => $liste, 'band' => $band, 'gruppe' => $gruppe, 'z' => $z ), 12 * HOUR_IN_SECONDS );
 }
-$band = array_slice( $band2, 0, 8 );
-$gruppe = array();
-foreach ( $liste as $e ) {
-	$b = mb_strtoupper( mb_substr( remove_accents( $e['sort'] ), 0, 1 ) );
-	$b = preg_match( '/[A-Z]/', $b ) ? $b : '#';
-	$gruppe[ $b ][] = $e;
-}
-$z = array(
-	'jetzt' => count( array_filter( array_column( $liste, 'jetzt' ) ) ),
-	'werk'  => count( array_filter( array_column( $liste, 'werk' ) ) ),
-	'aus'   => count( array_filter( array_column( $liste, 'aus' ) ) ),
-	'lekt'  => count( array_filter( array_column( $liste, 'lekt' ) ) ),
-);
 ?>
 <div data-sw-kue>
 <?php $sw_kp = sw_kopf_an( 'kuenstler' ) && sw_kopf_kuenstler( $liste ); ?>
