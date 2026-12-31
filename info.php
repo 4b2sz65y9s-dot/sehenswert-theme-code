@@ -52,7 +52,7 @@ $rub = array(
 	<div class="in-vier">
 		<?php foreach ( $vier as $v ) : ?>
 		<a href="<?php echo esc_url( home_url( $v[3] ) ); ?>">
-			<span class="sw num" style="font-size: 64px; line-height: 1"><?php echo (int) $v[0]; ?></span>
+			<span class="sw num" style="font-size: 64px; line-height: 1"><?php echo $v[0] ? (int) $v[0] : sw_nob( 'Bald' ); // phpcs:ignore ?></span>
 			<span class="t" style="font-size: 22px; line-height: 1.2"><?php echo esc_html( $v[1] ); ?></span>
 			<span class="grau" style="font-size: 15px; line-height: 1.5"><?php echo esc_html( $v[2] ); ?></span>
 		</a>
