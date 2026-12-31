@@ -12,6 +12,12 @@ defined( 'ABSPATH' ) || exit;
 const SW_NL_LISTE    = 3;          // Brevo-Liste „Newsletter SEHENSWERT“
 const SW_NL_VORLAGE  = 1;          // Bestätigungsmail (Double-Opt-in)
 const SW_NL_APP_ATTR = 'APP_INFO'; // boolesches Attribut fürs App-Häkchen
+const SW_PLUS_VORLAGE = 5;         // Bestätigungsmail Warteliste Plus (Double-Opt-in)
+
+/** Brevo-Liste „Warteliste SEHENSWERT Plus“ (Option sw_plus_liste, 0 = noch nicht angelegt). */
+function sw_plus_liste() {
+	return (int) get_option( 'sw_plus_liste', 0 );
+}
 
 /** API-Schlüssel (nur serverseitig). */
 function sw_nl_schluessel() {
@@ -38,6 +44,7 @@ function sw_nl_anmelden( WP_REST_Request $req ) {
 	$p     = $req->get_json_params();
 	$email = sanitize_email( isset( $p['email'] ) ? $p['email'] : '' );
 	$app   = ! empty( $p['app'] );
+	$plus  = isset( $p['ziel'] ) && 'plus' === $p['ziel'];
 
 	// Bot-Schutz: verstecktes Feld leer, nicht schneller als 2 Sekunden. Bots bekommen trotzdem "ok".
 	if ( ! empty( $p['website'] ) || ( isset( $p['dauer'] ) && intval( $p['dauer'] ) < 2000 ) ) {
@@ -54,10 +61,15 @@ function sw_nl_anmelden( WP_REST_Request $req ) {
 	}
 	set_transient( $ip_key, $zahl + 1, HOUR_IN_SECONDS );
 
-	if ( ! sw_nl_bereit() ) {
+	if ( ! sw_nl_bereit() || ( $plus && ! sw_plus_liste() ) ) {
 		return new WP_REST_Response( array( 'message' => 'Die Anmeldung ist gerade nicht möglich.' ), 503 );
 	}
-	$body = array(
+	$body = $plus ? array(
+		'email'          => $email,
+		'includeListIds' => array( sw_plus_liste() ),
+		'templateId'     => SW_PLUS_VORLAGE,
+		'redirectionUrl' => home_url( '/plus/?dabei=1' ),
+	) : array(
 		'email'          => $email,
 		'includeListIds' => array( SW_NL_LISTE ),
 		'templateId'     => SW_NL_VORLAGE,

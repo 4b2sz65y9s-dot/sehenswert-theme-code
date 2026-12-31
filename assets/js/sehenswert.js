@@ -286,30 +286,30 @@
 	});
 
 	// Newsletter: Anmeldung über den eigenen Server (Brevo, Double-Opt-in). Ohne Schlüssel auf dem Server bleibt sie im Wartezustand.
-	const nl = document.querySelector('[data-sw-newsletter]');
-	if (nl) {
+	document.querySelectorAll('[data-sw-newsletter]').forEach((nl) => {
 		const t0 = Date.now();
 		const s = nl.querySelector('[data-sw-nl-status]');
 		const knopf = nl.querySelector('button[type="submit"]');
 		const sag = (txt) => { if (s) { s.textContent = txt; s.hidden = false; } };
 		nl.addEventListener('submit', (e) => {
 			e.preventDefault();
-			if (!nl.hasAttribute('data-sw-nl-live')) { sag('Die Anmeldung startet mit dem Launch von SEHENSWERT.'); return; }
+			const plus = nl.getAttribute('data-sw-ziel') === 'plus';
+			if (!nl.hasAttribute('data-sw-nl-live')) { sag(plus ? 'Die Warteliste öffnet in Kürze.' : 'Die Anmeldung startet mit dem Launch von SEHENSWERT.'); return; }
 			const mail = nl.querySelector('[name="email"]');
 			if (!mail.value || !mail.checkValidity()) { sag('Bitte prüfe die E-Mail-Adresse.'); mail.focus(); return; }
 			knopf.disabled = true; sag('Einen Moment …');
 			fetch('/wp-json/sehenswert/v1/newsletter', {
 				method: 'POST', headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ email: mail.value.trim(), app: nl.querySelector('[name="app"]').checked, website: nl.querySelector('[name="website"]').value, dauer: Date.now() - t0 })
+				body: JSON.stringify({ email: mail.value.trim(), ziel: plus ? 'plus' : 'newsletter', app: !!(nl.querySelector('[name="app"]') || {}).checked, website: nl.querySelector('[name="website"]').value, dauer: Date.now() - t0 })
 			}).then((r) => r.json().then((d) => ({ ok: r.ok, d })))
 				.then(({ ok, d }) => {
-					if (ok) { nl.reset(); nl.classList.add('nl-fertig'); sag('Fast geschafft! Wir haben dir eine Mail geschickt. Bitte klick darin auf „Anmeldung bestätigen“, erst dann bist du dabei.'); }
+					if (ok) { nl.reset(); nl.classList.add('nl-fertig'); sag(plus ? 'Fast geschafft! Bitte klick in der Mail, die wir dir gerade geschickt haben, auf „Platz bestätigen“.' : 'Fast geschafft! Wir haben dir eine Mail geschickt. Bitte klick darin auf „Anmeldung bestätigen“, erst dann bist du dabei.'); }
 					else { sag(d && d.message ? d.message : 'Das hat nicht geklappt. Bitte versuch es später noch einmal.'); }
 				})
 				.catch(() => sag('Keine Verbindung. Bitte versuch es später noch einmal.'))
 				.finally(() => { knopf.disabled = false; });
 		});
-	}
+	});
 	// Artikel-Video: stumm in Schleife, spielt nur im Blick; bei "Bewegung reduzieren" erst auf Klick.
 	document.querySelectorAll('[data-sw-video]').forEach((v) => {
 		const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
