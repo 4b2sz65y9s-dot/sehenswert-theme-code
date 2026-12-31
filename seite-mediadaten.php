@@ -58,7 +58,7 @@ $regeln  = array(
 	<section class="in-abschnitt">
 		<div>
 			<h2>Sechs Plätze, keine Banner</h2>
-			<p class="grau" style="margin: 18px 0 0; font-size: 15px; line-height: 1.5">Einführungspreise bis 30. Juni 2027. Danach legen wir die Preise anhand der echten Zugriffszahlen neu fest. Kulturhäuser und Vereine erhalten 20 % Nachlass. Nach jeder Laufzeit bekommt ihr Aufrufe und Klicks eurer Anzeige als kurzen Bericht.</p>
+			<p class="grau" style="margin: 18px 0 0; font-size: 15px; line-height: 1.5">Einführungspreise bis 30. Juni 2027. Danach legen wir die Preise anhand der echten Zugriffszahlen neu fest. Alle Preise zuzüglich gesetzlicher Mehrwertsteuer. Kulturhäuser und Vereine erhalten 20 % Nachlass. Nach jeder Laufzeit bekommt ihr Aufrufe und Klicks eurer Anzeige als kurzen Bericht.</p>
 		</div>
 		<div class="md-raster">
 			<?php foreach ( $formate as $i => $f ) : ?>
