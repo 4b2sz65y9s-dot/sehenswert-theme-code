@@ -50,13 +50,13 @@ foreach ( get_posts( array( 'post_type' => 'k4_ort', 'post_status' => 'publish',
 usort( $orte, function ( $a, $b ) {
 	return $a['d'] <=> $b['d'];
 } );
-// Städte mit mindestens drei Häusern als Ausgangspunkt (Mitte der Häuser), Münster fest.
+// Städte mit mindestens zwei Häusern als Ausgangspunkt (Mitte der Häuser), Münster fest.
 $wahl = array( 'Münster' => $ms );
 uasort( $staedte, function ( $a, $b ) {
 	return count( $b ) <=> count( $a );
 } );
 foreach ( $staedte as $name => $pk ) {
-	if ( 'Münster' === $name || count( $pk ) < 3 || count( $wahl ) >= 9 ) {
+	if ( 'Münster' === $name || count( $pk ) < 2 || count( $wahl ) >= 9 ) {
 		continue;
 	}
 	$wahl[ $name ] = array( array_sum( array_column( $pk, 0 ) ) / count( $pk ), array_sum( array_column( $pk, 1 ) ) / count( $pk ) );

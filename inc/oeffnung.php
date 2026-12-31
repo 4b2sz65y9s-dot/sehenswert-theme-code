@@ -68,7 +68,7 @@ function sw_oeff_zeiten( $s ) {
 /** Wochenplan aus dem Text, oder null wenn unsicher. */
 function sw_oeff_plan( $txt ) {
 	$t = trim( (string) $txt );
-	if ( '' === $t || preg_match( '/während|ausstellungstag|nur mit|anfrage|keine allgemeinen|siehe|^wie |abweichend|stand unbekannt|märz|april|okt|nov\.|feb|winterpause|kernzeit/iu', $t ) ) {
+	if ( '' === $t || preg_match( '/während|ausstellungstag|nur mit|anfrage|keine allgemeinen|siehe|^wie |abweichend|stand unbekannt|märz|april|okt|nov\.|feb|winterpause|kernzeit|büro/iu', $t ) ) {
 		return null;
 	}
 	$t    = preg_replace( '/\([^)]*\)/u', ' ', $t );
