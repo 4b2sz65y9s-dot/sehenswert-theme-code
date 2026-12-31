@@ -130,6 +130,12 @@ function sw_bild( $att_id, $groesse = 'large' ) {
 	);
 }
 
+/** Ist ein Bild hochkant? */
+function sw_bild_hoch( $att_id ) {
+	$m = wp_get_attachment_metadata( (int) $att_id );
+	return ! empty( $m['width'] ) && ! empty( $m['height'] ) && $m['height'] > $m['width'];
+}
+
 /** Daten eines Ortes. */
 function sw_ort( $id ) {
 	$id = (int) $id;
