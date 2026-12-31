@@ -13,7 +13,8 @@ while ( have_posts() ) :
 	$t   = sw_text( get_the_ID() );
 	$lay = array( 'Kritik' => 'geteilt', 'Empfehlung' => 'vollbild', 'Rundgang' => 'panorama' );
 	$lay = $lay[ $t['rubrik'] ] ?? 'mitte';
-	$b   = $t['bild'];
+	$b   = $t['bild_artikel'];
+	$video = sw_artikel_video( get_the_ID() );
 
 	// Text: Info-Zeile oben (fett) entfällt, erster echter Absatz bekommt die Initiale.
 	$text = apply_filters( 'the_content', $t['text'] );
@@ -114,6 +115,20 @@ while ( have_posts() ) :
 			<div></div>
 		</div>
 
+		<?php if ( $video ) :
+			$vposter = (string) get_post_meta( get_the_ID(), 'k4_video_poster', true );
+			$vtext   = (string) get_post_meta( get_the_ID(), 'k4_video_text', true );
+			$vnach   = (string) get_post_meta( get_the_ID(), 'k4_video_nachweis', true );
+			?>
+		<section class="wrap" style="padding-bottom: 96px">
+			<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 28px; padding-top: 18px; border-top: 1px solid var(--ink)"><p class="lbl" style="margin: 0">Im Raum</p><p class="lbl grau" style="margin: 0">Video, ohne Ton</p></div>
+			<figure class="art-video" style="margin: 0; display: flex; flex-direction: column; align-items: center; background: #e9e7e1; padding: 40px 0">
+				<video data-sw-video src="<?php echo esc_url( $video ); ?>"<?php echo $vposter ? ' poster="' . esc_url( $vposter ) . '"' : ''; ?> muted loop playsinline preload="metadata" style="display: block; max-height: min(80vh, 820px); max-width: 100%; height: auto; cursor: pointer" aria-label="<?php echo esc_attr( $vtext ? $vtext : 'Video aus der Ausstellung' ); ?>"></video>
+			</figure>
+			<figcaption style="display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; font-size: 15px"><span><?php echo esc_html( $vtext ); ?></span><span class="grau" style="text-align: right"><?php echo esc_html( $vnach ); ?></span></figcaption>
+		</section>
+		<?php endif; ?>
+
 		<?php if ( $strecke ) :
 			$hoch = array_shift( $strecke );
 			?>
@@ -172,7 +187,7 @@ while ( have_posts() ) :
 				<?php foreach ( $weiter as $w ) :
 					$wt = sw_text( $w );
 					?>
-					<a href="<?php echo esc_url( $wt['url'] ); ?>" style="display: flex; flex-direction: column; gap: 14px"><span class="bild" style="aspect-ratio: 3 / 2"><?php if ( $wt['bild'] ) : ?><img src="<?php echo esc_url( $wt['bild']['url'] ); ?>" alt="" loading="lazy"><?php endif; ?></span><span class="lbl grau" style="margin-top: 4px"><?php echo esc_html( $wt['rubrik'] ); ?></span><span style="font-size: 28px; line-height: 1.08; letter-spacing: -0.015em"><span class="t"><?php echo esc_html( $wt['titel'] ); ?></span></span></a>
+					<a href="<?php echo esc_url( $wt['url'] ); ?>" style="display: flex; flex-direction: column; gap: 14px"><span class="bild" style="aspect-ratio: 3 / 2"><?php if ( $wt['bild'] ) : ?><img src="<?php echo esc_url( $wt['bild']['url'] ); ?>" alt="" loading="lazy"><?php else : echo sw_ersatz( $wt['titel'], $wt['rubrik'] ); endif; // phpcs:ignore ?></span><span class="lbl grau" style="margin-top: 4px"><?php echo esc_html( $wt['rubrik'] ); ?></span><span style="font-size: 28px; line-height: 1.08; letter-spacing: -0.015em"><span class="t"><?php echo esc_html( $wt['titel'] ); ?></span></span></a>
 				<?php endforeach; ?>
 			</div>
 		</div>

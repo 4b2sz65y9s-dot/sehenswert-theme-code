@@ -136,6 +136,33 @@ function sw_bild_hoch( $att_id ) {
 	return ! empty( $m['width'] ) && ! empty( $m['height'] ) && $m['height'] > $m['width'];
 }
 
+/**
+ * Bild für Anrisse außerhalb des Artikels. Meta k4_bild_nur_artikel=1:
+ * Bild nur im Artikel selbst (Bildzitat), außerhalb typografischer Ersatz.
+ */
+function sw_teaser_bild( $post_id, $groesse = 'large' ) {
+	if ( '1' === (string) get_post_meta( (int) $post_id, 'k4_bild_nur_artikel', true ) ) {
+		return null;
+	}
+	return sw_bild( get_post_thumbnail_id( (int) $post_id ), $groesse );
+}
+
+/** Kein Vorschaubild für soziale Netze, wenn das Bild nur im Artikel stehen darf. */
+function sw_og_bild_filter( $url ) {
+	if ( is_singular( 'post' ) && '1' === (string) get_post_meta( get_queried_object_id(), 'k4_bild_nur_artikel', true ) ) {
+		return '';
+	}
+	return $url;
+}
+add_filter( 'wpseo_opengraph_image', 'sw_og_bild_filter' );
+add_filter( 'wpseo_twitter_image', 'sw_og_bild_filter' );
+
+/** Video im Artikel (Meta k4_video_url, MP4, stumm, Schleife). */
+function sw_artikel_video( $post_id ) {
+	$u = trim( (string) get_post_meta( (int) $post_id, 'k4_video_url', true ) );
+	return $u ? esc_url_raw( $u ) : '';
+}
+
 /** Daten eines Ortes. */
 function sw_ort( $id ) {
 	$id = (int) $id;
@@ -373,7 +400,8 @@ function sw_text( $p ) {
 		'kurz'    => wp_date( 'j.n.Y', get_post_timestamp( $p ) ),
 		'monat'   => wp_date( 'F Y', get_post_timestamp( $p ) ),
 		'teaser'  => $p->post_excerpt ? $p->post_excerpt : wp_trim_words( wp_strip_all_tags( $text ), 30, ' …' ),
-		'bild'    => sw_bild( get_post_thumbnail_id( $p ) ),
+		'bild'    => sw_teaser_bild( $p->ID ),
+		'bild_artikel' => sw_bild( get_post_thumbnail_id( $p ) ),
 		'ort'     => $ort,
 		'wo'      => $ort ? $ort['n'] . ' · ' . $ort['stadt'] : '',
 		'aid'     => $aid,

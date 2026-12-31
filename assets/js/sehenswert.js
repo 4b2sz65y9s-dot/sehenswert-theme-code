@@ -292,4 +292,14 @@
 		const s = nl.querySelector('[data-sw-nl-status]');
 		if (s) { s.textContent = 'Die Anmeldung startet mit dem Launch von SEHENSWERT.'; s.hidden = false; }
 	});
+	// Artikel-Video: stumm in Schleife, spielt nur im Blick; bei "Bewegung reduzieren" erst auf Klick.
+	document.querySelectorAll('[data-sw-video]').forEach((v) => {
+		const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		let manuell = false;
+		v.addEventListener('click', () => { manuell = true; if (v.paused) { v.play().catch(() => {}); } else { v.pause(); } });
+		if (ruhig) { v.controls = true; return; }
+		if ('IntersectionObserver' in window) {
+			new IntersectionObserver((es) => es.forEach((e) => { if (manuell) return; if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); } }), { threshold: 0.4 }).observe(v);
+		}
+	});
 })();

@@ -16,7 +16,7 @@ $laufende = sw_laufende_ids();
 $buehne = array();
 $texte  = get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 4 ) );
 foreach ( $texte as $p ) {
-	$b   = sw_bild( get_post_thumbnail_id( $p ) );
+	$b   = sw_teaser_bild( $p->ID );
 	$kat = get_the_category( $p->ID );
 	$buehne[] = array(
 		'rubrik' => $kat ? $kat[0]->name : 'Magazin',
@@ -214,11 +214,11 @@ $tage_sp = sw_tage_bis_skulptur();
 	<div style="margin-bottom: 48px"><p class="lbl grau" style="margin: 0 0 14px">Magazin</p><h2 class="sw" style="margin: 0; font-weight: 400; font-size: 68px; line-height: 1; letter-spacing: 0"><?php echo sw_nob( 'Erzählt' ); // phpcs:ignore ?></h2><a href="<?php echo esc_url( home_url( '/magazin/' ) ); ?>" class="lbl pf" style="margin-top: 18px">Zum Magazin</a></div>
 	<div class="raster3">
 		<?php foreach ( $texte as $p ) :
-			$b   = sw_bild( get_post_thumbnail_id( $p ) );
+			$b   = sw_teaser_bild( $p->ID );
 			$kat = get_the_category( $p->ID );
 			?>
 			<a href="<?php echo esc_url( get_permalink( $p ) ); ?>" style="display: flex; flex-direction: column; gap: 14px">
-				<span class="bild" style="aspect-ratio: 4 / 5"><?php if ( $b ) : ?><img src="<?php echo esc_url( $b['url'] ); ?>" alt="" loading="lazy"><?php endif; ?></span>
+				<span class="bild" style="aspect-ratio: 4 / 5"><?php if ( $b ) : ?><img src="<?php echo esc_url( $b['url'] ); ?>" alt="" loading="lazy"><?php else : echo sw_ersatz( get_the_title( $p ), $kat ? $kat[0]->name : 'Magazin' ); endif; // phpcs:ignore ?></span>
 				<?php if ( $b && $b['nachweis'] ) : ?><span class="grau" style="font-size: 14px; margin-top: -4px"><?php echo esc_html( $b['nachweis'] ); ?></span><?php endif; ?>
 				<span class="lbl grau" style="margin-top: 2px"><?php echo esc_html( $kat ? $kat[0]->name : '' ); ?></span>
 				<span style="font-size: 28px; line-height: 1.08; letter-spacing: -0.015em"><span class="t"><?php echo esc_html( get_the_title( $p ) ); ?></span></span>
