@@ -14,7 +14,7 @@ License: 	The WebFont(s) listed in this document must follow the YouWorkForThem
 			All details above must always remain unaltered and visible in your CSS.
 */
 @font-face{font-family:'K4 Nob';src:url(../../fonts/nobleman.woff2) format('woff2');font-weight:400;font-display:swap}
-:root{--ink:#0b0b0b;--grau:#6b6b6b;--linie:rgba(0,0,0,.13);--gelb:#ffef72;--papier:#f5f4f0;--rand:clamp(20px,5vw,80px);--ease:cubic-bezier(.2,.7,.1,1)}
+:root{--grund:#fff;--ink:#0b0b0b;--grau:#6b6b6b;--linie:rgba(0,0,0,.13);--gelb:#ffef72;--papier:#f5f4f0;--rand:clamp(20px,5vw,80px);--ease:cubic-bezier(.2,.7,.1,1)}
 body{margin:0;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 .k4{font-family:'neue-haas-grotesk-display',system-ui,sans-serif;color:var(--ink);background:#fff;font-kerning:normal}
 .k4 a{color:inherit;text-decoration:none}
@@ -60,14 +60,14 @@ a:hover .t{background-size:100% 34%}
 .pf::after{content:'→';font-family:'neue-haas-grotesk-display',sans-serif;transition:transform .45s var(--ease)}
 a:hover .pf::after,a.pf:hover::after{transform:translateX(5px)}
 .kn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 15px/1 'neue-haas-grotesk-display',sans-serif;letter-spacing:.01em;cursor:pointer;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s}
-.kn:hover{background:var(--ink);color:#fff}
-.kn.voll{background:var(--ink);color:#fff}
+.kn:hover{background:var(--ink);color:var(--grund)}
+.kn.voll{background:var(--ink);color:var(--grund)}
 .kn.voll:hover{background:var(--gelb);color:var(--ink)}
 .kn.gelb{background:var(--gelb);border-color:var(--gelb)}
-.kn.gelb:hover{background:var(--ink);border-color:var(--ink);color:#fff}
-.chip{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--linie);background:#fff;color:var(--ink);font:400 15px/1 'neue-haas-grotesk-display',sans-serif;cursor:pointer;transition:border-color .3s,background .3s,color .3s}
+.kn.gelb:hover{background:var(--ink);border-color:var(--ink);color:var(--grund)}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--linie);background:var(--grund);color:var(--ink);font:400 15px/1 'neue-haas-grotesk-display',sans-serif;cursor:pointer;transition:border-color .3s,background .3s,color .3s}
 .chip:hover{border-color:var(--ink)}
-.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--grund)}
 .punkt{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gelb);box-shadow:0 0 0 1px var(--ink)}
 .feld{width:100%;min-height:52px;border:0;border-bottom:1px solid var(--ink);background:transparent;font:400 20px/1.2 'neue-haas-grotesk-display',sans-serif;color:var(--ink);padding:0;outline:none;border-radius:0}
 .feld::placeholder{color:#9a9a9a}
@@ -137,3 +137,17 @@ main h2{animation:k4rv linear both;animation-timeline:view();animation-range:ent
 .ortszeile{display:block;font:600 12px/1.3 'neue-haas-grotesk-display',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#6e6d68;margin:0 0 14px}
 @media (max-width:900px){.fakt{grid-template-columns:repeat(2,minmax(0,1fr))}.fakt>div{padding-bottom:14px}}
 .ps-link{color:inherit;text-decoration:underline;text-decoration-color:#c9c7bf;text-decoration-thickness:1px;text-underline-offset:.18em;transition:text-decoration-color .3s}.ps-link:hover{text-decoration-color:#FFEF72;text-decoration-thickness:.35em;text-underline-offset:-.05em;text-decoration-skip-ink:none}
+
+/* Negativ: weiß auf schwarz (Fuß, Magazin, Artikelkopf). Gelb bleibt Auszeichnung. */
+.neg{--grund:#0b0b0b;--ink:#f3f2ee;--grau:#9d9b94;--linie:rgba(255,255,255,.16);--papier:#1a1a18;background:var(--grund);color:var(--ink)}
+.neg .bild,.neg .moment{background:#1c1c1a !important}
+.neg .kn.gelb,.neg .kn.voll:hover,.neg .kn.gelb:hover{color:#0b0b0b}
+.neg .kn.gelb:hover{background:var(--ink);border-color:var(--ink)}
+.neg [style*="background: var(--gelb)"]{color:#0b0b0b}
+.neg .t{background-position:0 100%;background-size:0 2px}
+.neg a:hover .t,.neg .t:hover,.neg .mg-zeile:hover .t,.neg .mg-rub button:hover .t,.neg .mg-rub button[aria-pressed="true"] .t{background-size:100% 2px}
+.neg .ps-link{text-decoration-color:rgba(255,255,255,.35)}
+.neg .ps-link:hover{color:#0b0b0b;background:var(--gelb);text-decoration:none}
+.neg ::selection{background:var(--gelb);color:#0b0b0b}
+.neg .neg-logo{filter:invert(1)}
+.neg .feld::placeholder{color:#6f6e69}

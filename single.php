@@ -49,6 +49,7 @@ while ( have_posts() ) :
 	?>
 	<div class="fortschritt" aria-hidden="true"></div>
 	<article>
+	<div class="neg art-kopf">
 	<?php if ( 'mitte' === $lay ) : ?>
 		<header class="wrap" style="max-width: 1280px; padding-top: 96px; padding-bottom: 64px; text-align: center">
 			<p class="lbl ein" style="margin: 0; display: inline-flex; gap: 14px; align-items: center"><?php echo $rubrik; // phpcs:ignore ?></p>
@@ -74,6 +75,7 @@ while ( have_posts() ) :
 		</header>
 		<?php if ( 'panorama' === $lay && $b ) : ?><figure style="margin: 0"><div class="bild" style="aspect-ratio: 21 / 9"><img src="<?php echo esc_url( $b['url'] ); ?>" alt=""></div><figcaption class="wrap grau moment-cap"><?php echo $bildcap; // phpcs:ignore ?></figcaption></figure><?php endif; ?>
 	<?php endif; ?>
+	</div>
 
 		<div class="wrap lesen" style="display: grid; grid-template-columns: 300px minmax(0, 720px) 1fr; gap: 96px; padding-top: 112px; padding-bottom: 128px; align-items: start">
 			<aside class="info" style="position: sticky; top: 32px">

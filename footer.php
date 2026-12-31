@@ -9,7 +9,7 @@ $sw_spalten = array(
 );
 ?>
 </main>
-<footer class="k4" id="newsletter" style="border-top: 1px solid var(--ink)">
+<footer class="k4 neg" id="newsletter" style="border-top: 1px solid var(--linie)">
 <div class="wrap fuss-raster" style="display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 120px; padding-top: 104px; padding-bottom: 88px">
 	<div>
 		<p class="lbl grau" style="margin: 0 0 22px">Newsletter · jeden Donnerstag</p>
@@ -20,7 +20,7 @@ $sw_spalten = array(
 				<button type="submit" class="kn voll">Anmelden</button>
 			</div>
 			<label class="nl-falle" aria-hidden="true">Bitte leer lassen<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-			<label style="display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; font-size: 15px; line-height: 1.45; cursor: pointer"><input type="checkbox" name="app" style="flex: none; width: 20px; height: 20px; margin: 0; accent-color: #0b0b0b"><span>Sagt mir auch Bescheid, wenn die SEHENSWERT-App kommt.</span></label>
+			<label style="display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; font-size: 15px; line-height: 1.45; cursor: pointer"><input type="checkbox" name="app" style="flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--gelb)"><span>Sagt mir auch Bescheid, wenn die SEHENSWERT-App kommt.</span></label>
 			<p class="grau" style="margin: 14px 0 0; font-size: 15px; line-height: 1.5">Kostenlos und jederzeit abbestellbar. Du bekommst zuerst eine Mail, in der du deine Anmeldung bestätigst. Der Versand läuft über Brevo. Wir zählen, wie oft eine Mail geöffnet und angeklickt wird, aber nicht, von wem. Mehr dazu im <a href="<?php echo esc_url( home_url( '/datenschutz/' ) ); ?>" style="color: var(--ink); text-decoration: underline">Datenschutz</a>.</p>
 			<p role="status" data-sw-nl-status class="grau" style="margin: 14px 0 0; font-size: 15px" hidden></p>
 		</form>
@@ -36,7 +36,7 @@ $sw_spalten = array(
 	</div>
 </div>
 <div class="wrap" style="padding-bottom: 28px">
-	<img src="<?php echo esc_url( $sw_img . 'logo-lang.svg' ); ?>" alt="" aria-hidden="true" style="display: block; width: 100%; height: auto; max-height: 340px; object-fit: contain; object-position: left bottom">
+	<img src="<?php echo esc_url( $sw_img . 'logo-lang.svg' ); ?>" alt="" aria-hidden="true" class="neg-logo" style="display: block; width: 100%; height: auto; max-height: 340px; object-fit: contain; object-position: left bottom">
 	<div class="lbl grau" style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--linie)">
 		<span>SEHENSWERT · Magazin für Kunst in Münster, Münsterland und Osnabrück</span>
 		<span style="display: flex; gap: 24px"><a href="<?php echo esc_url( home_url( '/impressum/' ) ); ?>">Impressum</a><a href="<?php echo esc_url( home_url( '/datenschutz/' ) ); ?>">Datenschutz</a><span class="num">© <?php echo esc_html( wp_date( 'Y' ) ); ?></span></span>

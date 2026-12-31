@@ -35,7 +35,7 @@ if ( ! $auf && $texte ) {
 $texte = array_values( $texte );
 $alle  = $auf ? array_merge( array( $auf ), $texte ) : array();
 ?>
-<div data-sw-magazin>
+<div data-sw-magazin class="neg">
 <section class="wrap mg-kopf" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: end; padding-top: 72px; padding-bottom: 56px">
 	<div>
 		<p class="lbl grau ein" style="margin: 0 0 22px">Kritik, Empfehlungen und Rundgänge zur Kunst in Münster, im Münsterland und in Osnabrück</p>
