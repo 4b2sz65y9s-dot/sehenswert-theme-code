@@ -102,7 +102,13 @@ function sw_laufzeit( $id ) {
 		$prozent = max( 2, min( 100, (int) round( sw_tage( $von, $heute ) / $g * 100 ) ) );
 	}
 
-	return compact( 'von', 'bis', 'kommt', 'vorbei', 'laeuft', 'zeitraum', 'rest', 'prozent' );
+	$dauer = '1' === (string) get_post_meta( $id, 'dauerausstellung', true ) && ! $von && ! $bis;
+	if ( $dauer ) {
+		$zeitraum = 'Dauerausstellung';
+		$rest     = 'Dauerausstellung';
+	}
+
+	return compact( 'von', 'bis', 'kommt', 'vorbei', 'laeuft', 'zeitraum', 'rest', 'prozent', 'dauer' );
 }
 
 /** Bild eines Anhangs mit Nachweis. */

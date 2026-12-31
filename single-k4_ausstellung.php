@@ -96,10 +96,12 @@ while ( have_posts() ) :
 		</figure>
 	<?php endif; ?>
 
+	<?php if ( empty( $lz['dauer'] ) ) : ?>
 	<section class="wrap" style="padding-top: 72px">
 		<div style="display: flex; justify-content: space-between; gap: 16px" class="lbl"><span><?php echo esc_html( $lz['von'] ? sw_datum_kurz( $lz['von'] ) : 'Ohne Startdatum' ); ?></span><span class="grau"><?php echo $lz['laeuft'] ? 'Heute' : ( $lz['kommt'] ? 'Noch nicht eröffnet' : '' ); ?></span><span><?php echo esc_html( $lz['bis'] ? sw_datum_kurz( $lz['bis'] ) : 'Ohne Enddatum' ); ?></span></div>
 		<div class="au-zeit"><span style="width: <?php echo (int) $lz['prozent']; ?>%"></span><?php if ( $lz['laeuft'] && $lz['von'] && $lz['bis'] ) : ?><i style="left: <?php echo (int) $lz['prozent']; ?>%" title="Heute"></i><?php endif; ?></div>
 	</section>
+	<?php endif; ?>
 
 	<section class="wrap au-body" style="padding-top: 96px; padding-bottom: 128px">
 		<div>
