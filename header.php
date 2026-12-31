@@ -7,20 +7,17 @@ $sw_menue   = array(
 	'Was läuft'      => array(
 		array( 'Ausstellungen', '/ausstellungen/', $sw_laufend . ' laufen gerade' ),
 		array( 'Kalender', '/kalender/', 'Eröffnungen, Führungen, Gespräche' ),
-		array( 'Mein Wochenende', '/wochenende/', 'Route für einen freien Tag planen' ),
-		array( 'In der Nähe', '/orte/#karte', 'Was um dich herum offen ist' ),
+		array( 'Gemerkt', '/gemerkt/', 'Deine Merkliste' ),
 	),
 	'Orte und Kunst' => array(
 		array( 'Orte', '/orte/', 'Museen, Kunstvereine, Galerien' ),
-		array( 'Art Map', '/orte/#karte', 'Alles auf einer Karte' ),
+		array( 'Art Map', '/orte/#art-map', 'Alles auf einer Karte' ),
 		array( 'Künstler*innen', '/kuenstler/', 'Wer wo ausstellt' ),
-		array( 'Skulpturen im Stadtraum', '/skulptur-projekte-2027/stadtraum/', 'Was von den Skulptur Projekten geblieben ist' ),
+		array( 'Skulpturen im Stadtraum', '/skulptur-projekte-2027/#stadtraum', 'Was von den Skulptur Projekten geblieben ist' ),
 	),
 	'Lesen'          => array(
 		array( 'Magazin', '/magazin/', 'Alle Texte, neueste zuerst' ),
-		array( 'Kritikenspiegel', '/magazin/?rubrik=kritikenspiegel', 'Was die Kritik sagt, verglichen' ),
-		array( 'Kritiken und Empfehlungen', '/magazin/?rubrik=kritik', 'Ein Urteil, mit Gründen' ),
-		array( 'Rundgänge und Vorschau', '/magazin/?rubrik=rundgang', 'Raum für Raum, und was kommt' ),
+		array( 'So funktioniert’s', '/so-funktionierts/', 'Woher die Angaben kommen' ),
 	),
 	'Nach Region'    => array(
 		array( 'Ausstellungen in Münster', '/ausstellungen/muenster/', '' ),
@@ -43,7 +40,7 @@ $sw_menue   = array(
 <header class="k4 kopf">
 <div class="wrap lbl grau" style="display: flex; justify-content: space-between; gap: 24px; padding-top: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--linie)">
 	<span style="display: flex; gap: 22px"><span class="num"><?php echo esc_html( wp_date( 'l, j. F Y' ) ); ?></span><span class="dienst-r" style="color: #000">Magazin für Kunst in Münster, Münsterland und Osnabrück</span></span>
-	<span class="dienst-r" style="display: flex; gap: 28px"><a href="#newsletter">Newsletter</a><a href="<?php echo esc_url( home_url( '/art-paper/' ) ); ?>">Art Paper</a><a href="<?php echo esc_url( home_url( '/mediadaten/' ) ); ?>">Mediadaten</a></span>
+	<span class="dienst-r" style="display: flex; gap: 28px"><a href="#newsletter">Newsletter</a><a href="<?php echo esc_url( home_url( '/mediadaten/' ) ); ?>">Mediadaten</a></span>
 </div>
 <div class="wrap" style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding-top: 26px; padding-bottom: 26px">
 	<a href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="SEHENSWERT Startseite" style="justify-self: start; line-height: 0"><picture><source media="(max-width: 700px)" srcset="<?php echo esc_url( $sw_img . 'logo-kurz.svg' ); ?>"><img src="<?php echo esc_url( $sw_img . 'logo-lang.svg' ); ?>" alt="SEHENSWERT" style="width: 320px; max-width: 100%; height: auto"></picture></a>
@@ -71,7 +68,7 @@ $sw_menue   = array(
 		<?php endforeach; ?>
 		<a href="<?php echo esc_url( home_url( '/skulptur-projekte-2027/' ) ); ?>" class="k4m-sp k4m-sk"><p class="lbl"><span class="punkt" style="box-shadow: 0 0 0 1px #000"></span> Schwerpunkt</p><span class="k4m-sk-t">Skulptur Projekte Münster 2027</span><span class="k4m-i">13. Juni bis 3. Oktober 2027 · noch <?php echo (int) $sw_tage; ?> Tage. Lektüre, Termine, Werke im Stadtraum.</span><span class="lbl pf" style="margin-top: auto">Zum Schwerpunkt</span></a>
 	</div>
-	<div class="k4m-fuss lbl grau"><a href="<?php echo esc_url( home_url( '/gemerkt/' ) ); ?>">Merkliste</a><a href="<?php echo esc_url( home_url( '/gemerkt/#warteliste' ) ); ?>">SEHENSWERT Plus</a><a href="<?php echo esc_url( home_url( '/so-funktionierts/' ) ); ?>">So funktioniert’s</a><a href="#newsletter">Newsletter</a><a href="<?php echo esc_url( home_url( '/art-paper/' ) ); ?>">Art Paper</a><a href="<?php echo esc_url( home_url( '/mediadaten/' ) ); ?>">Mediadaten</a><a href="mailto:redaktion@sehenswert.art">Kontakt</a></div>
+	<div class="k4m-fuss lbl grau"><a href="<?php echo esc_url( home_url( '/gemerkt/' ) ); ?>">Merkliste</a><a href="<?php echo esc_url( home_url( '/so-funktionierts/' ) ); ?>">So funktioniert’s</a><a href="#newsletter">Newsletter</a><a href="<?php echo esc_url( home_url( '/mediadaten/' ) ); ?>">Mediadaten</a><a href="mailto:redaktion@sehenswert.art">Kontakt</a></div>
 </div>
 </header>
 <main id="inhalt" class="k4">

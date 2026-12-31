@@ -155,7 +155,7 @@ $spr_name = array( 'de' => 'Deutsch', 'en' => 'Englisch' );
 </section>
 
 <?php if ( $w_gr ) : ?>
-<section class="wrap" style="padding-bottom: 144px">
+<section class="wrap" id="stadtraum" style="scroll-margin-top: 24px; padding-bottom: 144px">
 	<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 28px">
 		<div><p class="lbl grau" style="margin: 0 0 14px">Stadtraum</p><h2 style="margin: 0; font-weight: 400; font-size: 64px; line-height: 1; letter-spacing: -0.03em">Im Stadtraum geblieben</h2></div>
 		<p class="grau" style="margin: 0; max-width: 420px; font-size: 15px; line-height: 1.5"><span class="num"><?php echo count( $werke ); ?></span> Arbeiten aus fünfzig Jahren stehen noch. Raute auf der Karte: steht noch, gestrichelt: stand einmal dort. Die Standorte für 2027 tragen wir ein, sobald sie öffentlich sind.</p>

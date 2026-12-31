@@ -52,6 +52,34 @@
 	});
 	zaehler();
 
+	// Seite „Gemerkt“: Liste aus dem Browser mit Angaben der Seite.
+	const gm = document.querySelector('[data-sw-gemerkt]');
+	if (gm) {
+		const D = JSON.parse(gm.querySelector('[data-sw-gemerkt-daten]').textContent || '{}');
+		const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+		const male = () => {
+			const l = lies(); let n = 0, alt = 0;
+			gm.querySelectorAll('[data-sw-gm-gruppe]').forEach((g) => {
+				const t = g.dataset.swGmGruppe;
+				const z = l.filter((m) => m.t === t).map((m) => [m, D[t + ':' + m.id]]);
+				alt += z.filter(([, d]) => !d).length;
+				const da = z.filter(([, d]) => d);
+				g.hidden = !da.length; n += da.length;
+				g.querySelector('[data-sw-gm-liste]').innerHTML = da.map(([m, d]) => '<div style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;border-bottom:1px solid var(--linie)"><a href="' + esc(d.u) + '" style="font-size:21px;line-height:1.25"><span class="t">' + esc(d.t) + '</span><span class="grau" style="display:block;font-size:15px;margin-top:4px">' + esc(d.i) + (d.r ? ' · ' + esc(d.r) : '') + '</span></a><button type="button" class="kn" data-sw-gm-weg="' + t + ':' + m.id + '">Entfernen</button></div>').join('');
+			});
+			gm.querySelector('[data-sw-gm-leer]').hidden = n > 0;
+			const a = gm.querySelector('[data-sw-gm-alt]');
+			a.hidden = !alt; a.textContent = alt === 1 ? 'Ein gemerkter Eintrag ist vorbei oder nicht mehr online.' : alt + ' gemerkte Einträge sind vorbei oder nicht mehr online.';
+		};
+		gm.addEventListener('click', (e) => {
+			const b = e.target.closest('[data-sw-gm-weg]'); if (!b) return;
+			const [t, id] = b.dataset.swGmWeg.split(':');
+			try { localStorage.setItem('k4merk', JSON.stringify(lies().filter((m) => !(m.t === t && String(m.id) === id)))); } catch (x) {}
+			male(); zaehler();
+		});
+		male();
+	}
+
 	// Kalender-Menü („In meinen Kalender“, „Letzten Tag eintragen“).
 	document.querySelectorAll('[data-sw-kal]').forEach((w) => {
 		const b = w.querySelector('button');
@@ -98,6 +126,8 @@
 		const qf = au.querySelector('[data-sw-q]');
 		if (qf) qf.addEventListener('input', () => { st.q = qf.value; zeige(); });
 		au.querySelector('[data-sw-reset]').addEventListener('click', () => { st.zeit = 'alle'; st.region = ''; st.gat = ''; st.epo = ''; st.q = ''; if (qf) qf.value = ''; zeige(); });
+		const upa = new URLSearchParams(location.search).get('region');
+		if (upa) { const ch = au.querySelector('[data-sw-region][data-slug="' + CSS.escape(upa) + '"]'); if (ch) { st.region = ch.dataset.swRegion; zeige(); } }
 	}
 
 	// Kalender: Tag und Art filtern.
@@ -151,6 +181,8 @@
 		ol.querySelector('[data-sw-lauf]').addEventListener('click', () => { st.lauf = !st.lauf; zeige(); });
 		const q = ol.querySelector('[data-sw-q]'); q.addEventListener('input', () => { st.q = norm(q.value.trim()); zeige(); });
 		ol.querySelector('[data-sw-reset] button').addEventListener('click', () => { st.typ = ''; st.region = ''; st.lauf = false; st.q = ''; q.value = ''; zeige(); });
+		const up = new URLSearchParams(location.search);
+		if (up.has('lauf') || up.has('typ') || up.has('region')) { st.lauf = up.has('lauf'); st.typ = up.get('typ') || ''; st.region = up.get('region') || ''; document.addEventListener('DOMContentLoaded', () => setTimeout(zeige, 0)); }
 	}
 
 	// Startseite: Bühne wechselt alle 8 Sekunden (beim ersten Besuch erst nach „Abspielen“).

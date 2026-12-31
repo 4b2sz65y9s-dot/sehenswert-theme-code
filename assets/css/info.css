@@ -29,3 +29,8 @@
 .eb-code{margin:0;background:#111;color:#f3f2ec;padding:20px 22px;font:13px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all}
 .eb-wahl{font:inherit;font-size:15px;padding:8px 12px;border:1px solid var(--linie);border-radius:6px;background:#fff;max-width:100%}
 @media (max-width:900px){.md-raster,.eb-buehne{grid-template-columns:minmax(0,1fr);gap:32px}}
+/* Einstiegsseiten */
+.es-zeile{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2fr) minmax(0,1.4fr);gap:28px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--linie)}
+.es-weiter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--ink)}
+.es-weiter a{padding:22px 0;border-bottom:1px solid var(--linie);font-size:22px;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:12px;color:var(--ink);text-decoration:none}
+@media (max-width:900px){.es-zeile{grid-template-columns:minmax(0,1fr);gap:6px}.es-weiter{grid-template-columns:minmax(0,1fr)}}

@@ -100,7 +100,7 @@ foreach ( array_keys( $regionen ) as $r ) {
 		<div role="group" aria-label="Region" style="display: flex; flex-wrap: wrap; gap: 8px">
 			<button type="button" class="chip" aria-pressed="true" data-sw-region="">Überall</button>
 			<?php foreach ( $reg_reihe as $r ) : ?>
-				<button type="button" class="chip" aria-pressed="false" data-sw-region="<?php echo esc_attr( $r ); ?>"><?php echo esc_html( $r ); ?></button>
+				<button type="button" class="chip" aria-pressed="false" data-sw-region="<?php echo esc_attr( $r ); ?>" data-slug="<?php echo esc_attr( sanitize_title( $r ) ); ?>"><?php echo esc_html( $r ); ?></button>
 			<?php endforeach; ?>
 		</div>
 	</div>

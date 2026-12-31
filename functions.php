@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SEHENSWERT_VERSION', '0.16.0' );
+define( 'SEHENSWERT_VERSION', '0.17.0' );
 
 require_once __DIR__ . '/inc/daten.php';
 require_once __DIR__ . '/inc/helfer.php';
@@ -14,6 +14,7 @@ require_once __DIR__ . '/inc/suche.php';
 require_once __DIR__ . '/inc/kuenstler.php';
 require_once __DIR__ . '/inc/kunst.php';
 require_once __DIR__ . '/inc/haeuser.php';
+require_once __DIR__ . '/inc/einstieg.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -45,7 +46,10 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( get_query_var( 'sw_magazin' ) ) {
 		wp_enqueue_style( 'sehenswert-magazin', $uri . '/assets/css/magazin.css', array( 'sehenswert' ), SEHENSWERT_VERSION );
 	}
-	if ( get_query_var( 'sw_info' ) || get_query_var( 'sw_seite' ) ) {
+	if ( get_query_var( 'sw_einstieg' ) ) {
+		wp_enqueue_style( 'sehenswert-uebersicht', $uri . '/assets/css/uebersicht.css', array( 'sehenswert' ), SEHENSWERT_VERSION );
+	}
+	if ( get_query_var( 'sw_info' ) || get_query_var( 'sw_seite' ) || get_query_var( 'sw_einstieg' ) ) {
 		wp_enqueue_style( 'sehenswert-info', $uri . '/assets/css/info.css', array( 'sehenswert' ), SEHENSWERT_VERSION );
 	}
 	if ( is_page() && ! is_front_page() ) {
@@ -75,10 +79,10 @@ add_action( 'init', function () {
 	add_rewrite_rule( '^magazin/?$', 'index.php?sw_magazin=1', 'top' );
 	add_rewrite_rule( '^skulptur-projekte-2027/?$', 'index.php?sw_skulptur=1', 'top' );
 	add_rewrite_rule( '^so-funktionierts/?$', 'index.php?sw_info=1', 'top' );
-	add_rewrite_rule( '^(ueber-uns|fuer-haeuser|mediadaten)/?$', 'index.php?sw_seite=$matches[1]', 'top' );
-	if ( '5' !== get_option( 'sw_rewrite_kalender' ) ) {
+	add_rewrite_rule( '^(ueber-uns|fuer-haeuser|mediadaten|gemerkt)/?$', 'index.php?sw_seite=$matches[1]', 'top' );
+	if ( '7' !== get_option( 'sw_rewrite_kalender' ) ) {
 		flush_rewrite_rules( false );
-		update_option( 'sw_rewrite_kalender', '5' );
+		update_option( 'sw_rewrite_kalender', '7' );
 	}
 } );
 
@@ -87,6 +91,7 @@ add_filter( 'query_vars', function ( $v ) {
 	$v[] = 'sw_skulptur';
 	$v[] = 'sw_info';
 	$v[] = 'sw_seite';
+	$v[] = 'sw_einstieg';
 	return $v;
 } );
 add_filter( 'template_include', function ( $t ) {
@@ -96,7 +101,10 @@ add_filter( 'template_include', function ( $t ) {
 	if ( get_query_var( 'sw_info' ) ) {
 		return get_theme_file_path( 'info.php' );
 	}
-	$seiten = array( 'ueber-uns' => 'seite-ueber-uns.php', 'fuer-haeuser' => 'seite-haeuser.php', 'mediadaten' => 'seite-mediadaten.php' );
+	if ( isset( sw_einstiege()[ get_query_var( 'sw_einstieg' ) ] ) ) {
+		return get_theme_file_path( 'seite-einstieg.php' );
+	}
+	$seiten = array( 'ueber-uns' => 'seite-ueber-uns.php', 'fuer-haeuser' => 'seite-haeuser.php', 'mediadaten' => 'seite-mediadaten.php', 'gemerkt' => 'seite-gemerkt.php' );
 	if ( isset( $seiten[ get_query_var( 'sw_seite' ) ] ) ) {
 		return get_theme_file_path( $seiten[ get_query_var( 'sw_seite' ) ] );
 	}
@@ -117,7 +125,11 @@ add_filter( 'document_title_parts', 'sw_titel_virtuell' );
 add_filter( 'wpseo_title', 'sw_titel_virtuell_yoast' );
 /** Titel je virtueller Seite. */
 function sw_titel_virtuell_name() {
-	$seiten = array( 'ueber-uns' => 'Über uns', 'fuer-haeuser' => 'Für Häuser', 'mediadaten' => 'Mediadaten' );
+	$e = sw_einstiege();
+	if ( isset( $e[ get_query_var( 'sw_einstieg' ) ] ) ) {
+		return $e[ get_query_var( 'sw_einstieg' ) ]['name'];
+	}
+	$seiten = array( 'ueber-uns' => 'Über uns', 'fuer-haeuser' => 'Für Häuser', 'mediadaten' => 'Mediadaten', 'gemerkt' => 'Gemerkt' );
 	if ( isset( $seiten[ get_query_var( 'sw_seite' ) ] ) ) {
 		return $seiten[ get_query_var( 'sw_seite' ) ];
 	}

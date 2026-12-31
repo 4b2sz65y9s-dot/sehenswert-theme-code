@@ -11,9 +11,10 @@
 		const D = JSON.parse(el.querySelector('[data-k-daten]').textContent);
 		const $ = (s) => el.querySelector(s);
 		const box = $('[data-k-box]'), gk = $('[data-k-gk]'), lblEl = $('[data-k-lbl]'), pktEl = $('[data-k-pkt]'), vor = $('[data-k-vor]'), pan = $('[data-k-pan]'), fl = $('[data-k-fl]');
-		let nur = null; // Set von Ort-IDs (Filter der Orte-Seite)
+		let nur = opt.nur && opt.nur.length ? new Set(opt.nur) : null; // Set von Ort-IDs (Filter der Orte-Seite oder Einstieg)
 		const hervor = D.orte.find((o) => o.id === opt.hervor);
 		const st = { sicht: hervor && !hervor.ms ? 'rg' : 'ms', skulp: !!opt.skulpturen, wahl: hervor ? hervor.id : null, swahl: null, v: { ms: null, rg: null } };
+		if (nur && !hervor && !D.orte.some((o) => o.ms && nur.has(o.id))) st.sicht = 'rg';
 		if (hervor) st.v[st.sicht] = { z: 2, cx: hervor[st.sicht][0], cy: hervor[st.sicht][1] };
 		const ZL = () => (st.sicht === 'ms' ? [1, 2, 4] : [1, 2, 4, 8]);
 		const sichtbar = () => D.orte.filter((o) => o[st.sicht] && (!nur || nur.has(o.id)));

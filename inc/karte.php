@@ -97,10 +97,10 @@ function sw_karte_daten() {
  * $args: hoehe (px), skulpturen (bool, an), hervor (Ort-ID), filter (bool: hört auf Ereignis sw-karte-nur).
  */
 function sw_karte( $args = array() ) {
-	$args = wp_parse_args( $args, array( 'hoehe' => 680, 'skulpturen' => false, 'hervor' => 0, 'filter' => false, 'id' => 'karte' ) );
+	$args = wp_parse_args( $args, array( 'hoehe' => 680, 'skulpturen' => false, 'hervor' => 0, 'filter' => false, 'id' => 'karte', 'nur' => array() ) );
 	wp_enqueue_style( 'sehenswert-karte', get_theme_file_uri( 'assets/css/karte.css' ), array( 'sehenswert' ), SEHENSWERT_VERSION );
 	wp_enqueue_script( 'sehenswert-karte', get_theme_file_uri( 'assets/js/karte.js' ), array(), SEHENSWERT_VERSION, true );
-	$opt = array( 'skulpturen' => (bool) $args['skulpturen'], 'hervor' => (int) $args['hervor'], 'filter' => (bool) $args['filter'] );
+	$opt = array( 'skulpturen' => (bool) $args['skulpturen'], 'hervor' => (int) $args['hervor'], 'filter' => (bool) $args['filter'], 'nur' => array_map( 'intval', (array) $args['nur'] ) );
 	?>
 	<div class="k4-karte" id="<?php echo esc_attr( $args['id'] ); ?>" style="height: <?php echo (int) $args['hoehe']; ?>px" data-sw-karte='<?php echo esc_attr( wp_json_encode( $opt ) ); ?>'>
 		<div class="k4-kl">
