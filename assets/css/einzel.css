@@ -68,3 +68,4 @@
 .au-karte.ohne-bild,.te-karte.ohne-bild{grid-template-columns:minmax(0,1fr)}
 .ohne-bild > div:first-child{border-right:0 !important}
 @media (max-width:1000px){.au-aktion,.au-knoepfe{align-items:flex-start;justify-content:flex-start}.au-text-lang p{font-size:20px}.ort-k{grid-template-columns:minmax(0,1fr)}.ort-k > div:first-child{border-right:0;border-bottom:1px solid var(--linie)}.ort-ausst{grid-template-columns:minmax(0,1fr)}.au-karte-bild{min-height:260px}}
+@media (max-width:900px){.au-presse{grid-template-columns:minmax(0,1fr) !important}.au-mag{grid-template-columns:minmax(0,1fr) !important;padding:22px !important}}

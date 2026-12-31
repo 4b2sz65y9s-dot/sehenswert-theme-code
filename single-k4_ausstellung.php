@@ -36,6 +36,11 @@ while ( have_posts() ) :
 		$kal = sw_kalender( 'ausstellung-' . $id . '-ende', 'Letzter Tag: ' . get_the_title(), $tag, $tag->modify( '+1 day' ), true, $ort ? $ort['n'] . ', ' . $ort['adr'] : '', wp_strip_all_tags( sw_kuenstler_html( $kue, 6 ) ) . ' · ' . $lz['zeitraum'], get_permalink(), 3 );
 	}
 
+	$mag    = get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 3, 'meta_query' => array( array( 'key' => 'bezug_ausstellungen', 'value' => '"' . $id . '"', 'compare' => 'LIKE' ) ) ) );
+	$presse = get_posts( array( 'post_type' => 'k4_lektuere', 'post_status' => 'publish', 'numberposts' => -1, 'meta_query' => array( array( 'key' => 'bereich', 'value' => 'presseschau' ), array( 'key' => 'bezug_ausstellungen', 'value' => '"' . $id . '"', 'compare' => 'LIKE' ) ) ) );
+	usort( $presse, function ( $x, $y ) {
+		return strcmp( (string) get_post_meta( $y->ID, 'datum', true ), (string) get_post_meta( $x->ID, 'datum', true ) );
+	} );
 	$buecher = json_decode( (string) get_post_meta( $id, 'buecher', true ), true );
 	$buecher = is_array( $buecher ) ? $buecher : array();
 	?>
@@ -112,6 +117,37 @@ while ( have_posts() ) :
 			<?php endif; ?>
 		</dl>
 	</section>
+
+	<?php if ( $mag || $presse ) : ?>
+		<section class="wrap" style="padding-bottom: 128px">
+			<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding-top: 28px; border-top: 1px solid var(--ink); margin-bottom: 36px">
+				<div><p class="lbl grau" style="margin: 0 0 14px">Presse und Magazin</p><h2 class="sw" style="margin: 0; font-size: 48px; line-height: 1"><?php echo sw_nob( 'Was die Kritik schreibt' ); // phpcs:ignore ?></h2></div>
+				<?php if ( $presse ) : ?><p class="grau" style="margin: 0; max-width: 420px; font-size: 15px; line-height: 1.5"><?php echo count( $presse ); ?> <?php echo 1 === count( $presse ) ? 'Text' : 'Texte'; ?> über diese Ausstellung gelesen und in eigenen Worten zusammengefasst.</p><?php endif; ?>
+			</div>
+			<?php foreach ( $mag as $m ) : $mt = sw_text( $m ); ?>
+			<a href="<?php echo esc_url( $mt['url'] ); ?>" class="au-mag" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; padding: 28px 32px; margin-bottom: 36px; background: var(--papier)">
+				<span><span class="lbl" style="background: var(--gelb); padding: 5px 9px"><?php echo esc_html( $mt['rubrik'] ); ?></span><span style="display: block; margin-top: 18px; font-size: 34px; line-height: 1.05; letter-spacing: -0.02em"><span class="t"><?php echo esc_html( $mt['titel'] ); ?></span></span><span style="display: block; margin-top: 12px; font-size: 17px; line-height: 1.5; max-width: 720px"><?php echo esc_html( $mt['teaser'] ); ?></span></span>
+				<span class="kn voll">Im Magazin lesen</span>
+			</a>
+			<?php endforeach; ?>
+			<?php if ( $presse ) : ?>
+			<div class="au-presse" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px">
+				<?php foreach ( array_slice( $presse, 0, 6 ) as $s ) :
+					$au = (string) get_post_meta( $s->ID, 'autor', true );
+					$dt = sw_dt( (string) get_post_meta( $s->ID, 'datum', true ) );
+					?>
+				<article style="padding: 22px 0 26px; border-top: 1px solid var(--ink)">
+					<p class="lbl" style="margin: 0"><?php echo esc_html( get_post_meta( $s->ID, 'medium', true ) ); ?></p>
+					<p class="grau" style="margin: 6px 0 0; font-size: 15px"><?php echo esc_html( trim( $au . ( $dt ? ' · ' . wp_date( 'j. M Y', $dt->getTimestamp() ) : '' ), ' ·' ) ); ?></p>
+					<p style="margin: 14px 0 0; font-size: 15px; line-height: 1.5"><?php echo esc_html( wp_trim_words( wp_strip_all_tags( $s->post_content ), 45, ' …' ) ); ?></p>
+					<?php if ( get_post_meta( $s->ID, 'url', true ) ) : ?><a href="<?php echo esc_url( get_post_meta( $s->ID, 'url', true ) ); ?>" target="_blank" rel="noopener" class="lbl pf" style="display: inline-flex; margin-top: 14px">Zum Text ↗</a><?php endif; ?>
+				</article>
+				<?php endforeach; ?>
+			</div>
+			<?php if ( count( $presse ) > 6 ) : ?><p class="grau" style="margin: 20px 0 0; font-size: 15px">Und <?php echo count( $presse ) - 6; ?> weitere<?php echo $mag ? ', alle verglichen im Magazin.' : '.'; ?></p><?php endif; ?>
+			<?php endif; ?>
+		</section>
+	<?php endif; ?>
 
 	<?php if ( $buecher ) : ?>
 		<section class="wrap" style="padding-bottom: 128px">

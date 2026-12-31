@@ -388,3 +388,8 @@ function sw_stimmen( $aid ) {
 		return '' !== (string) get_post_meta( $x->ID, 'haltung', true );
 	} ) );
 }
+
+/** Gesetzte Fläche statt Foto (Text ohne freigegebenes Bild). */
+function sw_ersatz( $titel, $lbl = '' ) {
+	return '<span class="ersatz"><span class="lbl">' . esc_html( $lbl ) . '</span><span class="sw" style="align-self: flex-end">' . sw_nob( mb_strtoupper( mb_substr( wp_strip_all_tags( $titel ), 0, 1 ) ) ) . '</span></span>';
+}

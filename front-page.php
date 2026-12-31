@@ -144,7 +144,7 @@ $tage_sp = sw_tage_bis_skulptur();
 					</div>
 				</div>
 				<figure class="held-bild" style="margin: 0">
-					<a href="<?php echo esc_url( $h['url'] ); ?>" class="bild held-film" style="aspect-ratio: 5 / 4; position: relative" tabindex="-1"><?php if ( $h['bild'] ) : ?><img src="<?php echo esc_url( $h['bild']['url'] ); ?>" alt="" style="object-position: 50% 30%"<?php echo $i ? ' loading="lazy"' : ''; ?>><?php endif; ?></a>
+					<a href="<?php echo esc_url( $h['url'] ); ?>" class="bild held-film" style="aspect-ratio: 5 / 4; position: relative" tabindex="-1"><?php if ( $h['bild'] ) : ?><img src="<?php echo esc_url( $h['bild']['url'] ); ?>" alt="" style="object-position: 50% 30%"<?php echo $i ? ' loading="lazy"' : ''; ?>><?php else : echo sw_ersatz( $h['titel'], $h['rubrik'] ); endif; // phpcs:ignore ?></a>
 					<figcaption class="grau" style="display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; font-size: 15px"><span><?php echo esc_html( $h['titel'] ); ?></span><span style="text-align: right"><?php echo esc_html( $h['bild']['nachweis'] ?? '' ); ?></span></figcaption>
 				</figure>
 			</div>
