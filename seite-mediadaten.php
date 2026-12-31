@@ -85,7 +85,7 @@ $regeln  = array(
 	<section class="in-abschnitt">
 		<h2>Art Paper</h2>
 		<div class="in-text">
-			<p>Geplant ist SEHENSWERT auch gedruckt: als Art Paper, mindestens zweimal im Jahr, zum Mitnehmen in Museen, Galerien und Cafés. Herausgabe und Gestaltung liegen bei der Agentur <a href="https://www.nolte-hammer.de" style="text-decoration: underline; text-underline-offset: 3px">nolte/hammer</a>. Anzeigen im Art Paper auf Anfrage.</p>
+			<p>Geplant ist SEHENSWERT auch gedruckt: als Art Paper, zweimal im Jahr, zum Mitnehmen in Museen, Galerien und Cafés. Herausgabe und Gestaltung liegen bei der Agentur <a href="https://www.nolte-hammer.de" style="text-decoration: underline; text-underline-offset: 3px">nolte/hammer</a>. Anzeigen im Art Paper auf Anfrage.</p>
 		</div>
 	</section>
 
