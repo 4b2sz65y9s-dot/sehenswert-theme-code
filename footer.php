@@ -19,10 +19,10 @@ $sw_spalten = array(
 				<label style="flex: 1"><span class="lbl grau" style="display: block; margin-bottom: 6px">E-Mail-Adresse</span><input class="feld" type="email" name="email" required placeholder="name@beispiel.de" autocomplete="email"></label>
 				<button type="submit" class="kn voll">Anmelden</button>
 			</div>
+			<p role="status" aria-live="polite" data-sw-nl-status class="nl-status" hidden></p>
 			<label class="nl-falle" aria-hidden="true">Bitte leer lassen<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
 			<label style="display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; font-size: 15px; line-height: 1.45; cursor: pointer"><input type="checkbox" name="app" style="flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--gelb)"><span>Sagt mir auch Bescheid, wenn die SEHENSWERT-App kommt.</span></label>
 			<p class="grau" style="margin: 14px 0 0; font-size: 15px; line-height: 1.5">Kostenlos und jederzeit abbestellbar. Du bekommst zuerst eine Mail, in der du deine Anmeldung bestätigst. Der Versand läuft über Brevo. Wir zählen, wie oft eine Mail geöffnet und angeklickt wird, aber nicht, von wem. Mehr dazu im <a href="<?php echo esc_url( home_url( '/datenschutz/' ) ); ?>" style="color: var(--ink); text-decoration: underline">Datenschutz</a>.</p>
-			<p role="status" data-sw-nl-status class="grau" style="margin: 14px 0 0; font-size: 15px" hidden></p>
 		</form>
 	</div>
 	<div class="spalten" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; font-size: 15px">

@@ -2,3 +2,7 @@
 .spalten a:hover{color:var(--grau)}
 @media (max-width:900px){.fuss-raster{grid-template-columns:minmax(0,1fr) !important;gap:56px !important}.spalten{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
 .nl-falle{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.nl-status{margin:16px 0 0;font-size:17px;line-height:1.45;color:var(--ink);border-left:2px solid var(--gelb);padding:2px 0 2px 14px}
+.nl-fertig>*:not(.nl-status){display:none}
+.nl-fertig .nl-status{margin-top:0;font-size:clamp(22px,2vw,28px);line-height:1.3;padding:6px 0 6px 20px}

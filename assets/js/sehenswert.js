@@ -303,7 +303,7 @@
 				body: JSON.stringify({ email: mail.value.trim(), app: nl.querySelector('[name="app"]').checked, website: nl.querySelector('[name="website"]').value, dauer: Date.now() - t0 })
 			}).then((r) => r.json().then((d) => ({ ok: r.ok, d })))
 				.then(({ ok, d }) => {
-					if (ok) { sag('Fast geschafft: Wir haben dir eine Mail geschickt. Bitte bestätige darin deine Anmeldung.'); nl.reset(); }
+					if (ok) { nl.reset(); nl.classList.add('nl-fertig'); sag('Fast geschafft! Wir haben dir eine Mail geschickt. Bitte klick darin auf „Anmeldung bestätigen“, erst dann bist du dabei.'); }
 					else { sag(d && d.message ? d.message : 'Das hat nicht geklappt. Bitte versuch es später noch einmal.'); }
 				})
 				.catch(() => sag('Keine Verbindung. Bitte versuch es später noch einmal.'))
