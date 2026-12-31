@@ -79,11 +79,14 @@ foreach ( array_keys( $regionen ) as $r ) {
 }
 ?>
 <div data-sw-ausst>
-	<section class="wrap as-kopf" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 64px; align-items: end; padding-top: 80px; padding-bottom: 56px">
+	<?php $sw_kp = sw_kopf_an( 'ausstellungen' ) && sw_kopf_ausstellungen( $karten, $n ); ?>
+	<section class="wrap as-kopf" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 64px; align-items: end; padding-top: <?php echo $sw_kp ? 40 : 80; ?>px; padding-bottom: 56px">
 		<div>
+			<?php if ( ! $sw_kp ) : ?>
 			<p class="lbl grau ein" style="margin: 0 0 20px">Kunst in Münster, Münsterland und Osnabrück · <span class="num"><?php echo (int) $n['laufend']; ?></span> laufen gerade · <span class="num"><?php echo (int) $n['bald']; ?></span> enden in den nächsten zwei Wochen · <span class="num"><?php echo (int) $n['kommt']; ?></span> kommen noch</p>
 			<h1 class="sw h1m ein2" style="margin: 0; font-size: clamp(64px, 7.4vw, 124px); line-height: .9"><?php echo sw_nob( 'Ausstellungen' ); // phpcs:ignore ?></h1>
-			<p class="ein3" style="margin: 26px 0 0; max-width: 600px; font-size: 20px; line-height: 1.5">Was gerade in Münster, im Münsterland und in Osnabrück zu sehen ist, dazu die großen Schauen, für die sich eine Bahnfahrt lohnt.</p>
+			<?php endif; ?>
+			<p class="ein3" style="margin: <?php echo $sw_kp ? 0 : 26; ?>px 0 0; max-width: 600px; font-size: 20px; line-height: 1.5">Was gerade in Münster, im Münsterland und in Osnabrück zu sehen ist, dazu die großen Schauen, für die sich eine Bahnfahrt lohnt.</p>
 		</div>
 		<div class="ein3">
 			<label><span class="lbl grau" style="display: block; margin-bottom: 6px">Ausstellung suchen</span><input class="feld" type="search" data-sw-q placeholder="Titel, Künstlerin, Haus oder Stadt"></label>

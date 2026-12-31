@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SEHENSWERT_VERSION', '0.23.1' );
+define( 'SEHENSWERT_VERSION', '0.24.0' );
 
 require_once __DIR__ . '/inc/daten.php';
 require_once __DIR__ . '/inc/helfer.php';
@@ -17,6 +17,7 @@ require_once __DIR__ . '/inc/haeuser.php';
 require_once __DIR__ . '/inc/einstieg.php';
 require_once __DIR__ . '/inc/oeffnung.php';
 require_once __DIR__ . '/inc/schema.php';
+require_once __DIR__ . '/inc/koepfe.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -65,6 +66,9 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 	if ( is_singular( 'k4_kuenstler' ) || is_post_type_archive( 'k4_kuenstler' ) ) {
 		wp_enqueue_style( 'sehenswert-kuenstler', $uri . '/assets/css/kuenstler.css', array( 'sehenswert' ), SEHENSWERT_VERSION );
+	}
+	if ( is_post_type_archive( array( 'k4_ausstellung', 'k4_event', 'k4_ort', 'k4_kuenstler' ) ) ) {
+		wp_enqueue_style( 'sehenswert-koepfe', $uri . '/assets/css/koepfe.css', array( 'sehenswert' ), SEHENSWERT_VERSION );
 	}
 	if ( is_post_type_archive( array( 'k4_ausstellung', 'k4_event', 'k4_ort' ) ) ) {
 		wp_enqueue_style( 'sehenswert-uebersicht', $uri . '/assets/css/uebersicht.css', array( 'sehenswert' ), SEHENSWERT_VERSION );

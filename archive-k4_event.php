@@ -64,7 +64,11 @@ $tag_titel = function ( $ymd ) use ( $heute ) {
 	return $t;
 };
 ?>
-<div class="wrap" data-sw-kalender style="padding-top: 80px; padding-bottom: 152px">
+<?php $sw_kp = sw_kopf_an( 'kalender' ); ?>
+<div data-sw-kalender>
+<?php if ( $sw_kp ) { sw_kopf_kalender( $tage, $heute ); } ?>
+<div class="wrap" style="padding-top: <?php echo $sw_kp ? 0 : 80; ?>px; padding-bottom: 152px">
+	<?php if ( ! $sw_kp ) : ?>
 	<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
 		<div>
 			<p class="lbl grau ein" style="margin: 0 0 20px">Münster · Münsterland · Osnabrück</p>
@@ -72,8 +76,9 @@ $tag_titel = function ( $ymd ) use ( $heute ) {
 			<p class="ein3" style="margin: 26px 0 0; max-width: 560px; font-size: 20px; line-height: 1.5">Eröffnungen, Führungen, Vorträge und Gespräche in Münster, im Münsterland und in Osnabrück.</p>
 		</div>
 	</div>
+	<?php endif; ?>
 
-	<div style="margin-top: 64px">
+	<div style="margin-top: <?php echo $sw_kp ? 0 : 64; ?>px">
 		<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px">
 			<span class="lbl">Die nächsten Tage mit Terminen</span>
 			<button type="button" class="lbl pf" data-sw-alle style="border: 0; background: none; cursor: pointer; padding: 0; color: var(--ink)">Alle kommenden Termine</button>
@@ -144,6 +149,7 @@ $tag_titel = function ( $ymd ) use ( $heute ) {
 			<?php endif; ?>
 		</aside>
 	</div>
+</div>
 </div>
 <?php
 get_footer();

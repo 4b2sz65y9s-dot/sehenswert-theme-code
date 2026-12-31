@@ -50,11 +50,14 @@ $reg_reihe = array_values( array_intersect( array( 'Münster', 'Münsterland', '
 $gesamt    = count( $posten );
 ?>
 <div data-sw-orte>
-<section class="wrap kopf-o" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 64px; align-items: end; padding-top: 80px; padding-bottom: 56px">
+<?php $sw_kp = sw_kopf_an( 'orte' ); if ( $sw_kp ) { sw_kopf_orte( $gesamt ); } ?>
+<section class="wrap kopf-o" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 64px; align-items: end; padding-top: <?php echo $sw_kp ? 48 : 80; ?>px; padding-bottom: 56px">
 	<div>
+		<?php if ( ! $sw_kp ) : ?>
 		<p class="lbl grau ein" style="margin: 0 0 20px">Münster · Münsterland · Osnabrück · <span class="num"><?php echo (int) $gesamt; ?></span> Orte</p>
 		<h1 class="sw h1m ein2" style="margin: 0; font-size: clamp(64px, 7.4vw, 124px); line-height: .9"><?php echo sw_nob( 'Orte' ); // phpcs:ignore ?></h1>
-		<p class="ein3" style="margin: 26px 0 0; max-width: 560px; font-size: 20px; line-height: 1.5">Museen, Galerien, Projekträume und Kunstvereine in Münster, im Münsterland und in Osnabrück.</p>
+		<?php endif; ?>
+		<p class="ein3" style="margin: <?php echo $sw_kp ? 0 : 26; ?>px 0 0; max-width: 560px; font-size: 20px; line-height: 1.5">Museen, Galerien, Projekträume und Kunstvereine in Münster, im Münsterland und in Osnabrück.</p>
 	</div>
 	<div class="ein3">
 		<label><span class="lbl grau" style="display: block; margin-bottom: 6px">Ort suchen</span><input class="feld" type="search" data-sw-q placeholder="Name, Stadt oder Art, zum Beispiel Galerie"></label>
@@ -76,11 +79,13 @@ $gesamt    = count( $posten );
 </div>
 <div class="wrap lbl grau" style="padding-bottom: 14px; display: flex; justify-content: space-between; gap: 16px"><span aria-live="polite">Karte und Liste zeigen <span class="num" style="color: var(--ink)" data-sw-anz><?php echo (int) $gesamt; ?></span> von <span class="num"><?php echo (int) $gesamt; ?></span> Orten<span data-sw-reset hidden> · <button type="button" style="all: unset; cursor: pointer; color: var(--ink); text-decoration: underline; text-underline-offset: 3px">Filter zurücksetzen</button></span></span><a href="#liste" style="color: var(--ink)">Zur Liste ↓</a></div>
 
+<?php if ( ! $sw_kp ) : ?>
 <section id="karte" style="border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink)">
 	<?php sw_karte( array( 'hoehe' => 760, 'filter' => true, 'id' => 'art-map' ) ); ?>
 </section>
+<?php endif; ?>
 
-<section id="liste" class="wrap" style="padding-top: 128px; padding-bottom: 152px">
+<section id="liste" class="wrap" style="padding-top: <?php echo $sw_kp ? 56 : 128; ?>px; padding-bottom: 152px">
 	<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 36px">
 		<h2 class="sw" style="margin: 0; font-size: 68px; line-height: 1"><?php echo sw_nob( 'Von A bis Z' ); // phpcs:ignore ?></h2>
 	</div>

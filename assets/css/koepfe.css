@@ -1,0 +1,49 @@
+/* Eigene Köpfe der Rubrik-Übersichten (inc/koepfe.php) */
+
+/* Ausstellungen: Bildband */
+.kp-band{position:relative;height:clamp(440px,64vh,700px);overflow:hidden;background:#0b0b0b}
+.kp-band-reihe{display:flex;gap:4px;height:100%}
+.kp-band-k{position:relative;flex-basis:0;min-width:0;overflow:hidden;display:block;transition:flex-grow .7s var(--ease)}
+.kp-band-k img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s var(--ease),filter .6s}
+.kp-band-k:hover img{transform:scale(1.04)}
+.kp-band-k::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%);pointer-events:none}
+.kp-band-t{position:absolute;left:18px;right:18px;top:18px;z-index:2;color:#fff;font-size:17px;line-height:1.25;display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateY(-6px);transition:opacity .4s,transform .4s var(--ease)}
+.kp-band-k:hover .kp-band-t,.kp-band-k:focus-visible .kp-band-t{opacity:1;transform:none}
+.kp-band-titel{position:absolute;left:0;right:0;bottom:0;z-index:3;color:#fff;padding-bottom:36px;pointer-events:none}
+.kp-nachweis{margin:0;padding-top:10px;font-size:13px;line-height:1.45}
+@media (hover:hover) and (min-width:900px){.kp-band-reihe:hover .kp-band-k:hover{flex-grow:5 !important}}
+@media (max-width:900px){
+	.kp-band{height:auto;background:transparent}
+	.kp-band-reihe{height:62vh;max-height:520px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+	.kp-band-reihe::-webkit-scrollbar{display:none}
+	.kp-band-k{flex:0 0 78% !important;scroll-snap-align:start}
+	.kp-band-t{opacity:1;transform:none;top:auto;bottom:16px}
+	.kp-band-titel{position:static;color:var(--ink);padding-top:28px;padding-bottom:0}
+}
+
+/* Kalender: Datum groß */
+.kp-datum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:72px;align-items:end;padding-top:64px;padding-bottom:64px}
+.kp-datum-zahl{display:flex;align-items:flex-end;gap:28px}
+.kp-tag{font-size:clamp(150px,22vw,340px);line-height:.74;letter-spacing:-0.07em;font-weight:400;margin-left:-.04em}
+.kp-datum-wort{display:flex;flex-direction:column;gap:4px;font-size:clamp(26px,2.6vw,40px);line-height:1.05;letter-spacing:-0.02em;padding-bottom:.2em}
+.kp-datum-h1{margin:28px 0 0;font-weight:400;font-size:clamp(44px,4.4vw,72px);line-height:.95}
+.kp-datum-r{border-top:1px solid var(--ink)}
+.kp-datum-e{display:flex;flex-direction:column;gap:6px;padding:16px 0 18px;border-bottom:1px solid var(--linie)}
+.kp-datum-e:hover .t{background-size:100% 34%}
+@media (max-width:900px){.kp-datum{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:40px;padding-bottom:48px}.kp-datum-zahl{gap:16px}}
+
+/* Orte: Karte als Kopf */
+.kp-karte{position:relative;border-bottom:1px solid var(--ink)}
+.kp-karte-titel{position:absolute;left:var(--rand);bottom:28px;z-index:9;background:#fff;padding:22px 28px 20px;box-shadow:0 18px 40px -24px rgba(0,0,0,.35);pointer-events:none}
+@media (max-width:900px){.kp-karte-titel{position:static;box-shadow:none;padding:28px var(--rand) 0}}
+
+/* Künstler*innen: Namenswand */
+.kp-namen{padding-top:64px;padding-bottom:40px}
+.kp-namen-kopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px 32px;padding-bottom:28px;border-bottom:1px solid var(--ink);margin-bottom:32px}
+.kp-namen-wand{margin:0;font-size:clamp(28px,3.3vw,54px);line-height:1.14;letter-spacing:-0.025em}
+.kp-namen-wand a{white-space:nowrap}
+.kp-namen-wand a:hover .t{background-size:100% 34%}
+.kp-namen-tr{color:var(--linie);margin:0 .32em;font-weight:300}
+.kp-namen-mehr{all:unset;cursor:pointer;color:var(--grau);margin-left:.32em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
+.kp-namen-mehr:hover{color:var(--ink)}
+@media (max-width:700px){.kp-namen-wand a{white-space:normal}}

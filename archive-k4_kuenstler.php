@@ -88,12 +88,15 @@ $z = array(
 );
 ?>
 <div data-sw-kue>
-<header class="wrap" style="padding-top: 88px; padding-bottom: 56px">
+<?php $sw_kp = sw_kopf_an( 'kuenstler' ) && sw_kopf_kuenstler( $liste ); ?>
+<header class="wrap" style="padding-top: <?php echo $sw_kp ? 24 : 88; ?>px; padding-bottom: 56px">
 	<div class="kn-kopf">
 		<div>
+			<?php if ( ! $sw_kp ) : ?>
 			<p class="lbl grau" style="margin: 0 0 18px">Münster · Münsterland · Osnabrück · <?php echo (int) count( $liste ); ?> Namen</p>
 			<h1 class="sw ein" style="margin: 0; font-size: clamp(48px, 6.6vw, 112px); line-height: .92"><?php echo sw_nob( 'Künstler*innen' ); // phpcs:ignore ?></h1>
-			<p class="ein2" style="margin: 28px 0 0; font-size: 21px; line-height: 1.5; max-width: 680px">Wer gerade wo ausstellt, welche Werke in der Stadt stehen und was über sie geschrieben wurde. Jede Seite füllt sich von selbst aus Ausstellungen, Werken und Texten bei SEHENSWERT.</p>
+			<?php endif; ?>
+			<p class="ein2" style="margin: <?php echo $sw_kp ? 0 : 28; ?>px 0 0; font-size: 21px; line-height: 1.5; max-width: 680px">Wer gerade wo ausstellt, welche Werke in der Stadt stehen und was über sie geschrieben wurde. Jede Seite füllt sich von selbst aus Ausstellungen, Werken und Texten bei SEHENSWERT.</p>
 		</div>
 		<div class="ein3">
 			<label class="lbl grau" for="kn-such" style="display: block; margin-bottom: 6px">Name suchen</label>
