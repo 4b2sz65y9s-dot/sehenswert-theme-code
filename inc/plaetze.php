@@ -29,7 +29,7 @@ function sw_platz( $name ) {
 	?>
 	<a class="platz platz-<?php echo esc_attr( $name ); ?> neg" href="<?php echo esc_url( home_url( '/plus/' ) ); ?>" data-sw-platz="<?php echo esc_attr( $name ); ?>">
 		<span class="lbl grau">In eigener Sache</span>
-		<span class="platz-marke"><?php echo sw_nob( 'Plus' ); // phpcs:ignore ?></span>
+		<span class="platz-marke sw"><?php echo sw_nob( 'Plus' ); // phpcs:ignore ?></span>
 		<span class="platz-titel"><?php echo esc_html( $t[0] ); ?></span>
 		<span class="platz-text grau"><?php echo esc_html( $t[1] ); ?></span>
 		<span class="lbl pf">Auf die Warteliste</span>
