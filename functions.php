@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SEHENSWERT_VERSION', '0.29.0' );
+define( 'SEHENSWERT_VERSION', '0.30.0' );
 
 require_once __DIR__ . '/inc/daten.php';
 require_once __DIR__ . '/inc/helfer.php';
@@ -19,6 +19,7 @@ require_once __DIR__ . '/inc/oeffnung.php';
 require_once __DIR__ . '/inc/schema.php';
 require_once __DIR__ . '/inc/koepfe.php';
 require_once __DIR__ . '/inc/newsletter.php';
+require_once __DIR__ . '/inc/plaetze.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );

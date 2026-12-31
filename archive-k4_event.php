@@ -137,6 +137,7 @@ $tag_titel = function ( $ymd ) use ( $heute ) {
 				</a>
 			<?php endforeach; ?>
 			<a href="<?php echo esc_url( home_url( '/ausstellungen/' ) ); ?>" class="lbl pf" style="margin-top: 4px; padding-top: 18px; border-top: 1px solid var(--linie); display: flex">Alle Ausstellungen mit Bildern</a>
+			<?php sw_platz( 'kalender' ); ?>
 			<?php if ( $kommend ) : ?>
 				<p class="lbl grau" style="margin: 36px 0 14px">Demnächst</p>
 				<?php foreach ( $kommend as $a ) :
