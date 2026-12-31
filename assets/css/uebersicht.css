@@ -45,3 +45,4 @@
 @media (max-width:900px){.orte3{grid-template-columns:minmax(0,1fr)}.gruppe{grid-template-columns:minmax(0,1fr);gap:8px}.h1m{font-size:56px !important}.kopf-o{grid-template-columns:minmax(0,1fr) !important}}
 .gruppe[hidden],.ortz[hidden]{display:none !important}
 @media (max-width:700px){.as-art{grid-template-columns:minmax(0,1fr) !important;gap:8px !important}.as-art>span.lbl{margin-top:8px}}
+@media (max-width:700px){.ortz{flex-wrap:wrap}.ortz>.lbl{white-space:normal}}

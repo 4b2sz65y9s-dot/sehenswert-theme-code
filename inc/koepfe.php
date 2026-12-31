@@ -115,7 +115,7 @@ function sw_kopf_kuenstler( $liste ) {
 	mt_srand( (int) wp_date( 'Ymd' ) );
 	shuffle( $jetzt );
 	mt_srand();
-	$zeig = array_slice( $jetzt, 0, 44 );
+	$zeig = array_slice( $jetzt, 0, 30 );
 	$rest = count( $jetzt ) - count( $zeig );
 	// Auf dem Handy zeigt die Wand nur die ersten 18 Namen (koepfe.css).
 	?>

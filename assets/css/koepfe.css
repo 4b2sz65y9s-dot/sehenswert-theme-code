@@ -19,7 +19,7 @@
 	.kp-band-k{flex:0 0 78% !important;scroll-snap-align:start}
 	.kp-band-t{opacity:1;transform:none;top:auto;bottom:16px}
 	.kp-band-titel{position:static;color:var(--ink);padding-top:28px;padding-bottom:0}
-	.kp-band-titel h1{font-size:clamp(48px,15vw,96px) !important}
+	.kp-band-titel h1{font-size:clamp(44px,12.5vw,96px) !important}
 }
 
 /* Kalender: Datum groß */
