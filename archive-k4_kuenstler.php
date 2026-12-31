@@ -102,7 +102,7 @@ $z = array(
 
 <?php if ( count( $band ) >= 4 ) : ?>
 <section class="wrap" style="padding-bottom: 96px" data-sw-band>
-	<div style="display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 32px; border-top: 1px solid var(--ink); padding-top: 28px">
+	<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; margin-bottom: 32px; border-top: 1px solid var(--ink); padding-top: 28px">
 		<h2 class="sw" style="margin: 0; font-size: 56px; line-height: 1"><?php echo sw_nob( 'Gerade zu sehen' ); // phpcs:ignore ?></h2>
 		<span class="lbl grau">Ausstellungen, die bald enden, zuerst</span>
 	</div>
@@ -120,7 +120,7 @@ $z = array(
 <?php endif; ?>
 
 <section class="wrap" style="padding-bottom: 120px">
-	<div style="display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 24px">
+	<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; margin-bottom: 24px">
 		<h2 class="sw" style="margin: 0; font-size: 68px; line-height: 1"><?php echo sw_nob( 'Von A bis Z' ); // phpcs:ignore ?></h2>
 		<span class="lbl grau num"><span data-sw-anz><?php echo (int) count( $liste ); ?></span> Namen</span>
 	</div>

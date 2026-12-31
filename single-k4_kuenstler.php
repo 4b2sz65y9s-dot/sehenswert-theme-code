@@ -39,7 +39,7 @@ while ( have_posts() ) :
 	if ( $d['jetzt'] ) {
 		$erste  = $d['aktuell'][0];
 		$o      = sw_ort( (int) get_post_meta( $erste['id'], 'ort', true ) );
-		$satz[] = 'Gerade zu sehen' . ( $o ? ' in ' . $o['n'] . ( $o['stadt'] ? ', ' . $o['stadt'] : '' ) : '' ) . ( $d['jetzt'] > 1 ? ' und an ' . ( $d['jetzt'] - 1 ) . ( 2 === $d['jetzt'] ? ' weiterem Ort' : ' weiteren Orten' ) : '' ) . '.';
+		$satz[] = 'Gerade zu sehen' . ( $o ? ' in ' . $o['n'] . ( $o['stadt'] ? ', ' . $o['stadt'] : '' ) : '' ) . ( $d['jetzt'] > 1 ? ( 2 === $d['jetzt'] ? ' und an einem weiteren Ort' : ' und an ' . ( $d['jetzt'] - 1 ) . ' weiteren Orten' ) : '' ) . '.';
 	} elseif ( $d['aktuell'] ) {
 		$satz[] = 'Demnächst in einer Ausstellung zu sehen.';
 	}
@@ -61,7 +61,7 @@ while ( have_posts() ) :
 	usort( $lekt, 'sw_kue_lekt_sort' );
 	$nachbarn = sw_kue_nachbarn( $id );
 	?>
-	<header class="wrap" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: end; padding-top: 72px; padding-bottom: 56px">
+	<header class="wrap kue-kopf" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: end; padding-top: 72px; padding-bottom: 56px">
 		<div>
 			<p class="lbl ein" style="margin: 0; display: flex; gap: 14px; flex-wrap: wrap"><a href="<?php echo esc_url( home_url( '/kuenstler/' ) ); ?>" class="grau">Künstler*innen</a><?php if ( $zeile ) : ?><span class="grau">/</span><span><?php echo esc_html( implode( ' · ', $zeile ) ); ?></span><?php endif; ?></p>
 			<h1 class="sw ein2" style="margin: 26px 0 0; font-size: clamp(48px, 6.6vw, 112px); line-height: .92"><?php echo sw_nob( $name ); // phpcs:ignore ?></h1>
@@ -90,7 +90,7 @@ while ( have_posts() ) :
 
 	<?php if ( $d['aktuell'] ) : ?>
 	<section class="wrap" style="padding-bottom: 104px">
-		<div style="display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 32px; border-top: 1px solid var(--ink); padding-top: 28px">
+		<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; margin-bottom: 32px; border-top: 1px solid var(--ink); padding-top: 28px">
 			<h2 class="sw" style="margin: 0; font-size: 56px; line-height: 1"><?php echo sw_nob( 'Ausstellungen' ); // phpcs:ignore ?></h2>
 			<span class="lbl grau"><?php echo esc_html( $d['jetzt'] ? $d['jetzt'] . ' laufen gerade' : 'Demnächst' ); ?></span>
 		</div>
