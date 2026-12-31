@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SEHENSWERT_VERSION', '0.24.0' );
+define( 'SEHENSWERT_VERSION', '0.24.1' );
 
 require_once __DIR__ . '/inc/daten.php';
 require_once __DIR__ . '/inc/helfer.php';

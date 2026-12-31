@@ -117,6 +117,7 @@ function sw_kopf_kuenstler( $liste ) {
 	mt_srand();
 	$zeig = array_slice( $jetzt, 0, 44 );
 	$rest = count( $jetzt ) - count( $zeig );
+	// Auf dem Handy zeigt die Wand nur die ersten 18 Namen (koepfe.css).
 	?>
 	<section class="wrap kp-namen">
 		<div class="kp-namen-kopf">
@@ -124,8 +125,8 @@ function sw_kopf_kuenstler( $liste ) {
 			<p class="lbl grau ein" style="margin: 0"><span class="punkt" style="margin-right: 8px"></span>Gerade zu sehen · <span class="num"><?php echo count( $jetzt ); ?></span> Namen</p>
 		</div>
 		<p class="kp-namen-wand ein2">
-			<?php foreach ( $zeig as $i => $e ) : ?><a href="<?php echo esc_url( $e['url'] ); ?>"><span class="t"><?php echo esc_html( $e['n'] ); ?></span></a><?php echo $i < count( $zeig ) - 1 ? '<span class="kp-namen-tr" aria-hidden="true">/</span>' : ''; ?><?php endforeach; ?>
-			<?php if ( $rest > 0 ) : ?><button type="button" class="kp-namen-mehr" data-kp-jetzt>und <?php echo (int) $rest; ?> weitere</button><?php endif; ?>
+			<?php foreach ( $zeig as $i => $e ) : ?><span class="kp-n"><a href="<?php echo esc_url( $e['url'] ); ?>"><span class="t"><?php echo esc_html( $e['n'] ); ?></span></a><?php echo $i < count( $zeig ) - 1 ? '<span class="kp-namen-tr" aria-hidden="true">/</span>' : ''; ?></span> <?php endforeach; ?>
+			<?php if ( count( $jetzt ) > 18 ) : ?><button type="button" class="kp-namen-mehr" data-kp-jetzt><?php if ( $rest > 0 ) : ?><span class="kp-gross">und <?php echo (int) $rest; ?> weitere</span><?php endif; ?><span class="kp-klein">und <?php echo (int) ( count( $jetzt ) - 18 ); ?> weitere</span></button><?php endif; ?>
 		</p>
 	</section>
 	<script>document.addEventListener('click',function(e){var b=e.target.closest('[data-kp-jetzt]');if(!b)return;var c=document.querySelector('[data-sw-f="jetzt"]');if(c){c.click();var l=document.querySelector('[data-sw-kue] header');if(l)l.scrollIntoView({behavior:'smooth'});}});</script>
