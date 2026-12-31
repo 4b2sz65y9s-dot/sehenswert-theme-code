@@ -65,6 +65,7 @@
 			sk.setAttribute('aria-pressed', st.skulp ? 'true' : 'false');
 			$('[data-k-leg-s]').hidden = !(s === 'ms' && st.skulp);
 			fl.style.cursor = v.z > 1 ? 'grab' : 'default';
+			fl.style.touchAction = v.z > 1 ? 'none' : 'pan-y'; // vergrößert: ein Finger verschiebt die Karte, sonst scrollt die Seite
 			vor.hidden = true;
 			panel();
 		};
@@ -96,16 +97,84 @@
 		$('[data-k-rein]').addEventListener('click', () => { const v = ansicht(), zl = ZL(), i = zl.indexOf(v.z); if (i < zl.length - 1) setV({ z: zl[i + 1], cx: v.cx, cy: v.cy }); });
 		$('[data-k-raus]').addEventListener('click', () => { const v = ansicht(), zl = ZL(), i = zl.indexOf(v.z); if (i > 0) setV({ z: zl[i - 1], cx: v.cx, cy: v.cy }); });
 
+		// Zoomen um einen Punkt der Box (Anteil 0..1): Kartenpunkt unter dem Finger bleibt stehen.
+		const naechsteStufe = (z) => ZL().reduce((a, b) => (Math.abs(Math.log2(b) - Math.log2(z)) < Math.abs(Math.log2(a) - Math.log2(z)) ? b : a));
+		const zoomUm = (vAlt, z, ax, ay, bx = ax, by = ay) => {
+			const px = vAlt.cx + (ax * 100 - 50) / vAlt.z, py = vAlt.cy + (ay * 100 - 50) / vAlt.z;
+			setV({ z, cx: px - (bx * 100 - 50) / z, cy: py - (by * 100 - 50) / z });
+		};
+
+		// Zwei-Finger-Zoom: während der Geste nur die Box skalieren, am Ende auf die nächste Stufe einrasten.
+		const finger = new Map();
+		let pinch = null;
+		const pinchStart = () => {
+			const [a, b] = [...finger.values()], r = box.getBoundingClientRect();
+			pinch = { d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, m0: { x: (a.x + b.x) / 2 - r.left, y: (a.y + b.y) / 2 - r.top }, r, v: ansicht(), s: 1, m: null };
+			if (zug) { zug = null; box.style.transform = ''; }
+			el.classList.add('k4-ohne');
+			box.style.transformOrigin = `${pinch.m0.x}px ${pinch.m0.y}px`;
+		};
+		const pinchEnde = () => {
+			const p = pinch; pinch = null;
+			box.style.transform = ''; box.style.transformOrigin = '';
+			const zl = ZL(), z = naechsteStufe(Math.min(zl[zl.length - 1], Math.max(1, p.v.z * p.s)));
+			const m1 = p.m || p.m0;
+			zoomUm(p.v, z, p.m0.x / p.r.width, p.m0.y / p.r.height, m1.x / p.r.width, m1.y / p.r.height);
+			requestAnimationFrame(() => el.classList.remove('k4-ohne'));
+		};
+		fl.addEventListener('pointerdown', (e) => {
+			if (e.pointerType !== 'touch') return;
+			finger.set(e.pointerId, { x: e.clientX, y: e.clientY });
+			if (finger.size === 2) pinchStart();
+		});
+		fl.addEventListener('pointermove', (e) => {
+			if (!finger.has(e.pointerId)) return;
+			finger.set(e.pointerId, { x: e.clientX, y: e.clientY });
+			if (!pinch || finger.size < 2) return;
+			e.preventDefault();
+			const [a, b] = [...finger.values()], zl = ZL();
+			pinch.s = Math.min(zl[zl.length - 1] / pinch.v.z * 1.25, Math.max(0.8 / pinch.v.z, Math.hypot(a.x - b.x, a.y - b.y) / pinch.d0));
+			pinch.m = { x: (a.x + b.x) / 2 - pinch.r.left, y: (a.y + b.y) / 2 - pinch.r.top };
+			box.style.transform = `translate(${pinch.m.x - pinch.m0.x}px, ${pinch.m.y - pinch.m0.y}px) scale(${pinch.s})`;
+		});
+		const fingerWeg = (e) => {
+			if (!finger.delete(e.pointerId)) return;
+			if (pinch && finger.size < 2) pinchEnde();
+		};
+		fl.addEventListener('pointerup', fingerWeg);
+		fl.addEventListener('pointercancel', fingerWeg);
+
+		// Doppeltippen oder Doppelklick: eine Stufe hinein, an dieser Stelle.
+		fl.addEventListener('dblclick', (e) => {
+			if (e.target.closest('button')) return;
+			const v = ansicht(), zl = ZL(), i = zl.indexOf(v.z), r = box.getBoundingClientRect();
+			if (i >= zl.length - 1) return;
+			zoomUm(v, zl[i + 1], (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+		});
+		// Strg/Cmd + Mausrad oder Trackpad-Spreizen: stufenweise zoomen (normales Scrollen bleibt der Seite).
+		let rad = 0, radZeit = 0;
+		fl.addEventListener('wheel', (e) => {
+			if (!e.ctrlKey && !e.metaKey) return;
+			e.preventDefault();
+			rad += e.deltaY;
+			if (Math.abs(rad) < 40 || Date.now() - radZeit < 350) return;
+			const v = ansicht(), zl = ZL(), i = zl.indexOf(v.z), r = box.getBoundingClientRect();
+			const j = rad < 0 ? Math.min(zl.length - 1, i + 1) : Math.max(0, i - 1);
+			rad = 0; radZeit = Date.now();
+			if (j !== i) zoomUm(v, zl[j], (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+		}, { passive: false });
+
 		// Ziehen (ohne Neuzeichnen der Punkte während der Bewegung: Box verschieben, am Ende übernehmen).
 		let zug = null;
 		fl.addEventListener('pointerdown', (e) => {
+			if (pinch || finger.size > 1) return;
 			if (e.target.closest('button') || (e.pointerType === 'mouse' && e.button !== 0)) return;
 			const v = ansicht(); if (v.z === 1) return;
 			const r = box.getBoundingClientRect();
 			zug = { x: e.clientX, y: e.clientY, v, w: r.width, h: r.height, los: false, id: e.pointerId };
 		});
 		fl.addEventListener('pointermove', (e) => {
-			if (!zug || e.pointerId !== zug.id) return;
+			if (!zug || e.pointerId !== zug.id || pinch) return;
 			const dx = e.clientX - zug.x, dy = e.clientY - zug.y;
 			if (!zug.los && Math.abs(dx) + Math.abs(dy) < 4) return;
 			if (!zug.los) { zug.los = true; el.classList.add('k4-ohne'); fl.setPointerCapture(e.pointerId); fl.style.cursor = 'grabbing'; }
