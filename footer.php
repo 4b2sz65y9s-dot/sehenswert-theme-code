@@ -5,7 +5,7 @@ $sw_spalten = array(
 	'Magazin'     => array( 'Alle Texte' => '/magazin/' ),
 	'Entdecken'   => array( 'Kalender' => '/kalender/', 'Orte' => '/orte/', 'Künstler*innen' => '/kuenstler/', 'Art Map' => '/orte/#art-map', 'In der Nähe' => '/in-der-naehe/', 'Mit Ausstellung' => '/orte/?lauf=1' ),
 	'Übersichten' => array( 'Ausstellungen in Münster' => '/ausstellungen/muenster/', 'Museen in Münster' => '/orte/museen-muenster/', 'Galerien in Münster' => '/orte/galerien-muenster/', 'Ausstellungen in Osnabrück' => '/ausstellungen/osnabrueck/', 'Museen in Osnabrück' => '/orte/museen-osnabrueck/', 'Museen im Münsterland' => '/orte/museen-muensterland/' ),
-	'SEHENSWERT'  => array( 'So funktioniert’s' => '/so-funktionierts/', 'Über uns' => '/ueber-uns/', 'Mediadaten' => '/mediadaten/', 'Für Häuser' => '/fuer-haeuser/', 'Kontakt' => 'mailto:redaktion@sehenswert.art' ),
+	'SEHENSWERT'  => array( 'So funktioniert’s' => '/so-funktionierts/', 'Über uns' => '/ueber-uns/', 'Mediadaten' => '/mediadaten/', 'Für Häuser' => '/fuer-haeuser/', 'Förderer werden' => '/foerdern/', 'Kontakt' => 'mailto:redaktion@sehenswert.art' ),
 );
 ?>
 </main>

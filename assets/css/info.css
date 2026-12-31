@@ -53,3 +53,7 @@
 .nh-zu,.nh-spaeter{color:var(--grau,#6f6e69)}
 .nh-zeit{font-size:15px;line-height:1.45}
 @media (max-width:900px){.nh-reihe{grid-template-columns:minmax(0,1fr);gap:8px}.nh-zeile{grid-template-columns:72px minmax(0,1fr);gap:8px 16px}.nh-jetzt,.nh-zeit{grid-column:2}.nh-trenn{display:none}}
+.fd-weg{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px;padding:22px 0 24px;border-top:1px solid var(--ink)}
+.fd-weg h3{margin:0;font-weight:400;font-size:26px;line-height:1.1;letter-spacing:-.02em}
+.fd-weg p{margin:0;font-size:17px;line-height:1.55}
+@media (max-width:700px){.fd-weg{grid-template-columns:minmax(0,1fr);gap:10px}}

@@ -48,6 +48,13 @@ $n_orte = (int) wp_count_posts( 'k4_ort' )->publish;
 	</section>
 
 	<section class="in-abschnitt">
+		<h2>Fördern</h2>
+		<div class="in-text">
+			<p>SEHENSWERT ist unabhängig und frei lesbar. Unternehmen, Stiftungen und Menschen aus der Region können das mit einer Förderung möglich machen. Wie das geht, steht unter <a href="<?php echo esc_url( home_url( '/foerdern/' ) ); ?>" style="text-decoration: underline; text-underline-offset: 3px">Förderer werden</a>.</p>
+		</div>
+	</section>
+
+	<section class="in-abschnitt">
 		<h2>Für Häuser</h2>
 		<div class="in-text">
 			<p>Fehlt dein Haus oder stimmt eine Angabe nicht? Eine Mail an die Redaktion genügt. Wie du dein Programm von SEHENSWERT auf deiner eigenen Website zeigst, steht unter <a href="<?php echo esc_url( home_url( '/fuer-haeuser/' ) ); ?>" style="text-decoration: underline; text-underline-offset: 3px">Für Häuser</a>.</p>
