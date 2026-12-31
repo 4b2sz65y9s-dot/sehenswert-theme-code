@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SEHENSWERT_VERSION', '0.19.0' );
+define( 'SEHENSWERT_VERSION', '0.20.0' );
 
 require_once __DIR__ . '/inc/daten.php';
 require_once __DIR__ . '/inc/helfer.php';
@@ -15,6 +15,7 @@ require_once __DIR__ . '/inc/kuenstler.php';
 require_once __DIR__ . '/inc/kunst.php';
 require_once __DIR__ . '/inc/haeuser.php';
 require_once __DIR__ . '/inc/einstieg.php';
+require_once __DIR__ . '/inc/oeffnung.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -79,10 +80,10 @@ add_action( 'init', function () {
 	add_rewrite_rule( '^magazin/?$', 'index.php?sw_magazin=1', 'top' );
 	add_rewrite_rule( '^skulptur-projekte-2027/?$', 'index.php?sw_skulptur=1', 'top' );
 	add_rewrite_rule( '^so-funktionierts/?$', 'index.php?sw_info=1', 'top' );
-	add_rewrite_rule( '^(ueber-uns|fuer-haeuser|mediadaten|gemerkt)/?$', 'index.php?sw_seite=$matches[1]', 'top' );
-	if ( '7' !== get_option( 'sw_rewrite_kalender' ) ) {
+	add_rewrite_rule( '^(ueber-uns|fuer-haeuser|mediadaten|gemerkt|in-der-naehe)/?$', 'index.php?sw_seite=$matches[1]', 'top' );
+	if ( '8' !== get_option( 'sw_rewrite_kalender' ) ) {
 		flush_rewrite_rules( false );
-		update_option( 'sw_rewrite_kalender', '7' );
+		update_option( 'sw_rewrite_kalender', '8' );
 	}
 } );
 
@@ -104,7 +105,7 @@ add_filter( 'template_include', function ( $t ) {
 	if ( isset( sw_einstiege()[ get_query_var( 'sw_einstieg' ) ] ) ) {
 		return get_theme_file_path( 'seite-einstieg.php' );
 	}
-	$seiten = array( 'ueber-uns' => 'seite-ueber-uns.php', 'fuer-haeuser' => 'seite-haeuser.php', 'mediadaten' => 'seite-mediadaten.php', 'gemerkt' => 'seite-gemerkt.php' );
+	$seiten = array( 'ueber-uns' => 'seite-ueber-uns.php', 'fuer-haeuser' => 'seite-haeuser.php', 'mediadaten' => 'seite-mediadaten.php', 'gemerkt' => 'seite-gemerkt.php', 'in-der-naehe' => 'seite-naehe.php' );
 	if ( isset( $seiten[ get_query_var( 'sw_seite' ) ] ) ) {
 		return get_theme_file_path( $seiten[ get_query_var( 'sw_seite' ) ] );
 	}
@@ -129,7 +130,7 @@ function sw_titel_virtuell_name() {
 	if ( isset( $e[ get_query_var( 'sw_einstieg' ) ] ) ) {
 		return $e[ get_query_var( 'sw_einstieg' ) ]['name'];
 	}
-	$seiten = array( 'ueber-uns' => 'Über uns', 'fuer-haeuser' => 'Für Häuser', 'mediadaten' => 'Mediadaten', 'gemerkt' => 'Gemerkt' );
+	$seiten = array( 'ueber-uns' => 'Über uns', 'fuer-haeuser' => 'Für Häuser', 'mediadaten' => 'Mediadaten', 'gemerkt' => 'Gemerkt', 'in-der-naehe' => 'In der Nähe' );
 	if ( isset( $seiten[ get_query_var( 'sw_seite' ) ] ) ) {
 		return $seiten[ get_query_var( 'sw_seite' ) ];
 	}

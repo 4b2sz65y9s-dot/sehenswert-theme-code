@@ -12,6 +12,7 @@ $sw_menue   = array(
 	'Orte und Kunst' => array(
 		array( 'Orte', '/orte/', 'Museen, Kunstvereine, Galerien' ),
 		array( 'Art Map', '/orte/#art-map', 'Alles auf einer Karte' ),
+		array( 'In der Nähe', '/in-der-naehe/', 'Was um dich herum geöffnet hat' ),
 		array( 'Künstler*innen', '/kuenstler/', 'Wer wo ausstellt' ),
 		array( 'Skulpturen im Stadtraum', '/skulptur-projekte-2027/#stadtraum', 'Was von den Skulptur Projekten geblieben ist' ),
 	),
