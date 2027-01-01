@@ -161,3 +161,6 @@ main h2{animation:k4rv linear both;animation-timeline:view();animation-range:ent
 .platz-kalender .platz-marke{font-size:64px;margin-top:8px}
 .platz:hover .pf{text-decoration:underline}
 @media (max-width:600px){main h2.sw[style*="font-size: 56px"]{font-size:46px !important}main h2.sw[style*="font-size: 68px"]{font-size:54px !important}.au-ev .t,main [style*="font-size: 24px"]>.t,main [style*="font-size: 34px"]>.t{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}}
+.konto-fertig input,.konto-fertig button[type=submit],.konto-fertig label{display:none !important}
+.konto-form input::placeholder{color:var(--grau)}
+@media (max-width:600px){.k4-konto-ico{display:none !important}}

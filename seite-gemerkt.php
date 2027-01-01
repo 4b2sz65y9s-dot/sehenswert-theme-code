@@ -1,7 +1,7 @@
 <?php
 /**
  * Merkliste unter /gemerkt/. Die Liste liegt nur im Browser (localStorage k4merk); die Seite liefert die Angaben dazu.
- * Konto und Warteliste aus dem Prototyp sind noch nicht live.
+ * Angemeldet gleicht sehenswert.js die Liste mit dem Konto ab (inc/konto.php).
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -32,7 +32,7 @@ get_header();
 		<div>
 			<p class="lbl grau" style="margin: 0 0 18px">Merkliste</p>
 			<h1 class="sw ein" style="margin: 0; font-size: clamp(44px, 7vw, 116px); line-height: .92"><?php echo sw_nob( 'Gemerkt' ); // phpcs:ignore ?></h1>
-			<p class="ein2" style="margin: 32px 0 0; max-width: 760px; font-size: 21px; line-height: 1.5">Was du mit dem Lesezeichen gemerkt hast. Die Liste bleibt in diesem Browser und wird nicht an uns übertragen.</p>
+			<p class="ein2" style="margin: 32px 0 0; max-width: 760px; font-size: 21px; line-height: 1.5">Was du mit dem Lesezeichen gemerkt hast.<?php if ( is_user_logged_in() ) : ?> Die Liste ist in deinem Konto gespeichert und auf allen deinen Geräten gleich.<?php else : ?> Die Liste bleibt in diesem Browser. Mit einem <a href="<?php echo esc_url( home_url( '/konto/' ) ); ?>" style="text-decoration: underline">kostenlosen Konto</a> hast du sie auf allen Geräten.<?php endif; ?></p>
 		</div>
 	</div>
 </section>

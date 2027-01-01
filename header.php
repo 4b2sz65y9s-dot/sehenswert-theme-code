@@ -8,6 +8,7 @@ $sw_menue   = array(
 		array( 'Ausstellungen', '/ausstellungen/', $sw_laufend . ' laufen gerade' ),
 		array( 'Kalender', '/kalender/', 'Eröffnungen, Führungen, Gespräche' ),
 		array( 'Gemerkt', '/gemerkt/', 'Deine Merkliste' ),
+		array( 'Konto', '/konto/', 'Merkliste auf allen Geräten' ),
 	),
 	'Orte und Kunst' => array(
 		array( 'Orte', '/orte/', 'Museen, Kunstvereine, Galerien' ),
@@ -53,6 +54,7 @@ $sw_menue   = array(
 	<div style="justify-self: end; display: flex; gap: 10px; align-items: center">
 		<button type="button" class="ico" data-sw-suche aria-label="Suche öffnen" title="Suche · ⌘K oder Strg K"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.5"/><path d="M11.5 11.5 16 16"/></svg></button>
 		<a href="<?php echo esc_url( home_url( '/gemerkt/' ) ); ?>" class="ico k4-merk-ico" aria-label="Merkliste" title="Merkliste"><svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5h8v11L7 9.6 3 12.5z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span class="k4-merk-n" data-sw-merk-n hidden></span></a>
+		<a href="<?php echo esc_url( home_url( '/konto/' ) ); ?>" class="ico k4-konto-ico" aria-label="Konto" title="Konto"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="5.5" r="3"/><path d="M2.5 14.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/></svg></a>
 		<a href="<?php echo esc_url( home_url( '/ausstellungen/' ) ); ?>" class="kn gelb" style="padding: 0 18px"><span class="punkt" style="box-shadow: 0 0 0 1px #000"></span><span class="heute-txt">Jetzt zu sehen</span><span class="num" style="font-weight: 500"><?php echo (int) $sw_laufend; ?></span></a>
 		<button type="button" class="kn menue-kn" aria-controls="sw-menue" aria-expanded="false" data-sw-menue><span class="menue-txt">Menü</span><svg width="16" height="12" viewBox="0 0 16 12" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 2h16M0 6h16M0 10h16"/></svg></button>
 	</div>

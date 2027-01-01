@@ -35,7 +35,7 @@
 			let l = lies();
 			const da = l.some((m) => m.t === t && String(m.id) === id);
 			l = da ? l.filter((m) => !(m.t === t && String(m.id) === id)) : l.concat([{ t, id: Number(id) }]);
-			try { localStorage.setItem('k4merk', JSON.stringify(l)); } catch (e) {}
+			schreib(l);
 			setz(); zaehler();
 		});
 	});
@@ -46,11 +46,69 @@
 			let l = lies();
 			const da = l.some((m) => m.t === t && String(m.id) === id);
 			l = da ? l.filter((m) => !(m.t === t && String(m.id) === id)) : l.concat([{ t, id: Number(id) }]);
-			try { localStorage.setItem('k4merk', JSON.stringify(l)); } catch (e) {}
+			schreib(l);
 			merkKnopf(k); zaehler();
 		});
 	});
 	zaehler();
+
+	// Konto: Merkliste mit dem Server abgleichen (nur angemeldet).
+	const K = window.swKonto || {};
+	function schreib(l) {
+		try { localStorage.setItem('k4merk', JSON.stringify(l)); } catch (e) {}
+		if (K.an) { clearTimeout(schreib.t); schreib.t = setTimeout(() => sende(lies()), 400); }
+	}
+	const sende = (l) => fetch(K.api + 'merkliste', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': K.nonce }, body: JSON.stringify({ liste: l }) }).catch(() => {});
+	const neuMalen = () => {
+		document.querySelectorAll('[data-sw-merk]').forEach(merkKnopf);
+		document.querySelectorAll('[data-sw-merk-icon]').forEach((k) => { const [t, id] = k.dataset.swMerkIcon.split(':'); k.setAttribute('aria-pressed', lies().some((m) => m.t === t && String(m.id) === id) ? 'true' : 'false'); });
+		zaehler();
+		const n2 = document.querySelector('[data-sw-merk-n2]'); if (n2) n2.textContent = lies().length ? '(' + lies().length + ')' : '';
+		document.dispatchEvent(new CustomEvent('sw-merk-neu'));
+	};
+	if (K.an) {
+		fetch(K.api + 'merkliste', { credentials: 'same-origin', headers: { 'X-WP-Nonce': K.nonce } }).then((r) => r.ok ? r.json() : null).then((d) => {
+			if (!d) return;
+			const schon = localStorage.getItem('k4merk_konto') === String(K.u);
+			let l = d.liste || [];
+			if (!schon) {
+				// Erstes Mal auf diesem Gerät: Browser-Liste dazunehmen.
+				lies().forEach((m) => { if (!l.some((x) => x.t === m.t && String(x.id) === String(m.id))) l.push({ t: m.t, id: Number(m.id) }); });
+				try { localStorage.setItem('k4merk_konto', String(K.u)); } catch (e) {}
+				if (l.length !== (d.liste || []).length) sende(l);
+			}
+			try { localStorage.setItem('k4merk', JSON.stringify(l)); } catch (e) {}
+			neuMalen();
+		});
+	} else {
+		try { localStorage.removeItem('k4merk_konto'); } catch (e) {}
+	}
+
+	// Seite /konto/: Link anfordern, Konto löschen.
+	const kf = document.querySelector('[data-sw-konto-form]');
+	if (kf) {
+		const st = kf.querySelector('[data-sw-konto-status]');
+		kf.addEventListener('submit', (e) => {
+			e.preventDefault();
+			const b = kf.querySelector('button[type=submit]'); b.disabled = true; st.textContent = 'Einen Moment …';
+			fetch(K.api + 'konto/link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: kf.email.value, website: kf.website.value, ziel: kf.dataset.ziel }) })
+				.then((r) => r.json().then((j) => [r.ok, j]))
+				.then(([ok, j]) => {
+					b.disabled = false;
+					if (ok) { kf.classList.add('konto-fertig'); st.innerHTML = '<strong style="font-size:22px;font-weight:500">Schau in dein Postfach.</strong><br>Wir haben dir einen Link an ' + kf.email.value.replace(/[<>&"]/g, '') + ' geschickt. Er gilt 30 Minuten.'; }
+					else st.textContent = (j && j.message) || 'Das hat nicht geklappt. Bitte versuch es noch einmal.';
+				})
+				.catch(() => { b.disabled = false; st.textContent = 'Keine Verbindung. Bitte versuch es noch einmal.'; });
+		});
+	}
+	const kw = document.querySelector('[data-sw-konto-weg]');
+	if (kw) {
+		kw.addEventListener('click', () => { document.querySelector('[data-sw-konto-weg-frage]').hidden = false; kw.hidden = true; });
+		document.querySelector('[data-sw-konto-weg-ja]').addEventListener('click', () => {
+			fetch(K.api + 'konto/loeschen', { method: 'POST', credentials: 'same-origin', headers: { 'X-WP-Nonce': K.nonce } }).then(() => { try { localStorage.removeItem('k4merk_konto'); } catch (e) {} location.href = '/konto/?geloescht=1'; });
+		});
+	}
+	neuMalen();
 
 	// Seite „Gemerkt“: Liste aus dem Browser mit Angaben der Seite.
 	const gm = document.querySelector('[data-sw-gemerkt]');
@@ -74,10 +132,11 @@
 		gm.addEventListener('click', (e) => {
 			const b = e.target.closest('[data-sw-gm-weg]'); if (!b) return;
 			const [t, id] = b.dataset.swGmWeg.split(':');
-			try { localStorage.setItem('k4merk', JSON.stringify(lies().filter((m) => !(m.t === t && String(m.id) === id)))); } catch (x) {}
+			schreib(lies().filter((m) => !(m.t === t && String(m.id) === id)));
 			male(); zaehler();
 		});
 		male();
+		document.addEventListener('sw-merk-neu', male);
 	}
 
 	// Kalender-Menü („In meinen Kalender“, „Letzten Tag eintragen“).
