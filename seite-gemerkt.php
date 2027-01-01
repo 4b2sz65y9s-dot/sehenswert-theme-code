@@ -38,6 +38,9 @@ get_header();
 </section>
 
 <div class="wrap" style="padding-bottom: 144px" data-sw-gemerkt>
+	<?php if ( function_exists( 'sw_plus_aktiv' ) && ( sw_plus_aktiv() || ( is_user_logged_in() && sw_plus_verkauf() ) ) ) : ?>
+	<p style="margin: 0 0 40px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><a class="kn gelb" href="<?php echo esc_url( home_url( '/wochenende/' ) ); ?>">Mein Wochenende planen</a><span class="grau" style="font-size: 15px">Aus dieser Liste wird ein Plan für Samstag und Sonntag<?php echo sw_plus_aktiv() ? '' : ', mit Plus'; ?>.</span></p>
+	<?php endif; ?>
 	<script type="application/json" data-sw-gemerkt-daten><?php echo wp_json_encode( $daten, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG ); ?></script>
 	<?php foreach ( array( 'a' => 'Ausstellungen', 'e' => 'Termine', 'o' => 'Orte', 't' => 'Texte' ) as $t => $n ) : ?>
 	<section class="in-abschnitt" data-sw-gm-gruppe="<?php echo esc_attr( $t ); ?>" hidden>

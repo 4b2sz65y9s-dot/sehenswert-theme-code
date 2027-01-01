@@ -62,3 +62,21 @@
 .plus-frei{margin:18px 0;padding:0;list-style:none;font-size:17px;line-height:1.55}
 .plus-frei li{padding:10px 0;border-top:1px solid var(--linie)}
 .plus-frei li::before{content:"✓";margin-right:12px;color:var(--grau)}
+/* Mein Wochenende (Plus) */
+.we-dat{font-size:.5em;margin-left:14px;letter-spacing:0}
+.we-liste{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.we-liste>li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--linie)}
+.we-nr{font-size:28px;line-height:1.1}
+.we-liste>li>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.we-t{font-size:21px;line-height:1.25;color:var(--ink);text-decoration:none;overflow-wrap:break-word}
+.we-t:hover{text-decoration:underline}
+.we-liste .grau{font-size:16px;line-height:1.4}
+.we-weg{margin-top:8px;font-size:14px !important}
+.we-weg::before{content:"↓ "}
+.we-knoepfe{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.we-f{margin:0}
+.we-k{border:1px solid var(--linie);background:transparent;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+.we-k:hover{border-color:var(--ink)}
+.we-rest .we-t{font-size:18px}
+.we-link .feld{width:100%;max-width:620px}
+@media (max-width:700px){.we-liste>li{grid-template-columns:44px 1fr;gap:12px}.we-nr{font-size:22px}.we-dat{display:block;margin:6px 0 0}}
