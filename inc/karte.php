@@ -34,7 +34,9 @@ function sw_karte_daten() {
 			$lauf[ $oid ] = array( get_the_title( $aid ), $b ? $b['url'] : '' );
 		}
 	}
-	$orte = array();
+	$orte  = array();
+	$heute = new DateTimeImmutable( 'today', wp_timezone() );
+	$tage  = array( $heute, $heute->modify( '+1 day' ) );
 	foreach ( get_posts( array( 'post_type' => 'k4_ort', 'post_status' => 'publish', 'numberposts' => -1 ) ) as $p ) {
 		$lat = get_post_meta( $p->ID, 'lat', true );
 		$lng = get_post_meta( $p->ID, 'lng', true );
@@ -55,6 +57,9 @@ function sw_karte_daten() {
 			'rg'   => $l['rg'],
 			'a'    => isset( $lauf[ $p->ID ] ) ? html_entity_decode( $lauf[ $p->ID ][0], ENT_QUOTES, 'UTF-8' ) : '',
 			'b'    => $bild,
+			'la'   => (float) $lat,
+			'lo'   => (float) $lng,
+			'oz'   => array_combine( array_map( function ( $t ) { return $t->format( 'Ymd' ); }, $tage ), array_map( function ( $t ) use ( $o ) { return sw_oeff_tag( $o['zeiten'], $t ); }, $tage ) ),
 		);
 	}
 	$werke = array();
@@ -76,6 +81,8 @@ function sw_karte_daten() {
 			'weg' => 'vorhanden' !== get_post_meta( $w->ID, 'status', true ),
 			'ort' => (string) get_post_meta( $w->ID, 'standort', true ),
 			'ms'  => $l['ms'],
+			'la'  => (float) $lat,
+			'lo'  => (float) $lng,
 		);
 	}
 	$lbl = array();
@@ -109,6 +116,7 @@ function sw_karte( $args = array() ) {
 				<button type="button" class="chip" aria-pressed="true" data-k-sicht="ms">Münster</button>
 				<button type="button" class="chip" aria-pressed="false" data-k-sicht="rg">Region</button>
 				<button type="button" class="chip" aria-pressed="false" data-k-skulp><span class="k4-raute"></span>Skulpturen</button>
+				<button type="button" class="chip" aria-pressed="false" data-k-uw hidden><span class="k4-ich-l"></span>Unterwegs</button>
 			</div>
 			<span class="lbl k4-leg"><span><i class="k4-l-gelb"></i>Ausstellung läuft</span><span><i class="k4-l-ort"></i>Ort</span><span data-k-leg-s hidden><i class="k4-l-sk"></i>Skulptur</span></span>
 		</div>
@@ -124,6 +132,7 @@ function sw_karte( $args = array() ) {
 		<span class="k4-osm">Kartendaten © OpenStreetMap-Mitwirkende, Overture Maps</span>
 		<div class="k4-zoom"><button type="button" aria-label="Hineinzoomen" data-k-rein>+</button><button type="button" aria-label="Herauszoomen" data-k-raus>−</button></div>
 		<div class="k4-pan" data-k-pan hidden></div>
+		<div class="k4-pan k4-uw" data-k-uwp hidden></div>
 		<script type="application/json" data-k-daten><?php echo wp_json_encode( sw_karte_daten(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG ); ?></script>
 	</div>
 	<?php

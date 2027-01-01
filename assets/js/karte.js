@@ -5,6 +5,33 @@
 	const LBL = { wasser: [13, 400, 0, 'italic', '#6f7376', 'none'], viertel: [11, 600, 1.6, 'normal', '#7f7e78', 'uppercase'], mark: [12, 400, 0, 'normal', '#6e6d68', 'none'], gross: [13, 600, 1.4, 'normal', '#5f5e59', 'uppercase'], stadt: [11, 400, 0.4, 'normal', '#6f6e69', 'none'] };
 	const MASS = { ms: [[1, '1 km'], [2, '500 m'], [4, '250 m']], rg: [[1, '10 km'], [2, '5 km'], [4, '2,5 km'], [8, '1 km']] };
 	const MASS_W = { ms: 10.8, rg: 10.26 };
+	// Wie sw_lage() in inc/karte.php.
+	const lage = (la, lo) => {
+		const x = 7411.53374533 * lo - 56068.54175959, y = -12010.52092941 * la + 624427.13945147;
+		const ms = x >= 0 && x <= 1000 && y >= 0 && y <= 781 ? [x / 10, y / 7.81] : null;
+		const x2 = 500 + (lo * 0.6166735189009436 - 4.758954245466402) * 734.5300398547324, y2 = 390.5 - (la - 51.8658181) * 734.5300398547324;
+		return { ms, rg: [x2 / 10, y2 / 7.81] };
+	};
+	const dist = (a, b) => {
+		const r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLo = (b[1] - a[1]) * r;
+		const h = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) ** 2;
+		return 12742 * Math.asin(Math.sqrt(h));
+	};
+	const weit = (d) => (d < 1 ? Math.round(d * 20) * 50 + ' m' : (d < 10 ? d.toFixed(1).replace('.', ',') : Math.round(d)) + ' km') + (d < 2.5 ? ' · ' + Math.max(1, Math.round(d / 4.8 * 60)) + ' Min. zu Fuß' : '');
+	const uhr = (m) => Math.floor(m / 60) + (m % 60 ? '.' + String(m % 60).padStart(2, '0') : '') + ' Uhr';
+	// Öffnung jetzt aus den Tagesspannen (oz), Zeit in Münster.
+	const jetzt = () => {
+		const t = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+		const g = (k) => (t.find((x) => x.type === k) || {}).value;
+		return { tag: g('year') + g('month') + g('day'), min: Number(g('hour')) * 60 + Number(g('minute')) };
+	};
+	const offen = (o, j) => {
+		const z = o.oz ? o.oz[j.tag] : undefined;
+		if (z === undefined || z === null) return null;
+		for (const s of z) { if (j.min >= s[0] && j.min < s[1]) return { k: 'offen', txt: 'offen bis ' + uhr(s[1]) }; if (j.min < s[0]) return { k: 'spaeter', txt: 'öffnet um ' + uhr(s[0]) }; }
+		return { k: 'zu', txt: 'heute zu' };
+	};
+	const wegUrl = (la, lo, d) => 'https://www.google.com/maps/dir/?api=1&destination=' + la + ',' + lo + '&travelmode=' + (d < 2.5 ? 'walking' : 'transit');
 
 	const karte = (el) => {
 		const opt = JSON.parse(el.dataset.swKarte || '{}');
@@ -13,7 +40,8 @@
 		const box = $('[data-k-box]'), gk = $('[data-k-gk]'), lblEl = $('[data-k-lbl]'), pktEl = $('[data-k-pkt]'), vor = $('[data-k-vor]'), pan = $('[data-k-pan]'), fl = $('[data-k-fl]');
 		let nur = opt.nur && opt.nur.length ? new Set(opt.nur) : null; // Set von Ort-IDs (Filter der Orte-Seite oder Einstieg)
 		const hervor = D.orte.find((o) => o.id === opt.hervor);
-		const st = { sicht: hervor && !hervor.ms ? 'rg' : 'ms', skulp: !!opt.skulpturen, wahl: hervor ? hervor.id : null, swahl: null, v: { ms: null, rg: null } };
+		const st = { sicht: hervor && !hervor.ms ? 'rg' : 'ms', skulp: !!opt.skulpturen, wahl: hervor ? hervor.id : null, swahl: null, v: { ms: null, rg: null }, uw: false, ich: null, geo: null, j: null };
+		const uwp = $('[data-k-uwp]'), uwk = $('[data-k-uw]');
 		if (nur && !hervor && !D.orte.some((o) => o.ms && nur.has(o.id))) st.sicht = 'rg';
 		if (hervor) st.v[st.sicht] = { z: 2, cx: hervor[st.sicht][0], cy: hervor[st.sicht][1] };
 		const ZL = () => (st.sicht === 'ms' ? [1, 2, 4] : [1, 2, 4, 8]);
@@ -45,13 +73,18 @@
 			let h = sichtbar().map((o) => {
 				const q = P(o[s], v), gross = o.id === st.wahl, gelb = !!o.a || gross;
 				const d = gross ? 26 : (gelb ? 18 : 13);
-				return `<button type="button" class="k4-punkt${o.a ? ' lebt' : ''}" data-o="${o.id}" aria-label="${esc(o.n + (o.t ? ', ' + o.t : '') + (o.a ? ', Ausstellung läuft' : ''))}" style="left:${q[0]}%;top:${q[1]}%;z-index:${gross ? 3 : (gelb ? 2 : 1)}"><span style="width:${d}px;height:${d}px;background:${gelb ? '#effe56' : '#000'};border:${gelb ? '2px solid #000' : '0'}"></span></button>`;
+				const of = st.uw && st.j ? offen(o, st.j) : null, matt = of && of.k !== 'offen' && !gross;
+				return `<button type="button" class="k4-punkt${o.a ? ' lebt' : ''}" data-o="${o.id}" aria-label="${esc(o.n + (o.t ? ', ' + o.t : '') + (o.a ? ', Ausstellung läuft' : '') + (of ? ', ' + of.txt : ''))}" style="left:${q[0]}%;top:${q[1]}%;z-index:${gross ? 3 : (gelb ? 2 : 1)}${matt ? ';opacity:.3' : ''}"><span style="width:${d}px;height:${d}px;background:${gelb ? '#effe56' : '#000'};border:${gelb ? '2px solid #000' : '0'}"></span></button>`;
 			}).join('');
 			if (s === 'ms' && st.skulp) {
 				h += D.werke.map((w) => {
 					const q = P(w.ms, v), an = w.id === st.swahl, d = an ? 16 : 11;
 					return `<button type="button" class="k4-punkt" data-w="${w.id}" aria-label="${esc(w.n + ', ' + w.k + ' ' + w.j)}" style="left:${q[0]}%;top:${q[1]}%;z-index:${an ? 4 : 1}"><span style="width:${d}px;height:${d}px;border-radius:0;background:${an ? '#effe56' : '#fff'};border:${w.weg ? '1.5px dashed #8a8a8a' : '2px solid #000'};transform:rotate(45deg)"></span></button>`;
 				}).join('');
+			}
+			if (st.uw && st.ich) {
+				const l = lage(st.ich[0], st.ich[1]);
+				if (l[s]) { const q = P(l[s], v); h += `<span class="k4-ich" style="left:${q[0]}%;top:${q[1]}%" role="img" aria-label="Dein Standort"></span>`; }
 			}
 			pktEl.innerHTML = h;
 			const m = MASS[s].find((x) => x[0] === v.z) || MASS[s][0];
@@ -67,8 +100,54 @@
 			fl.style.cursor = v.z > 1 ? 'grab' : 'default';
 			fl.style.touchAction = v.z > 1 ? 'none' : 'pan-y'; // vergrößert: ein Finger verschiebt die Karte, sonst scrollt die Seite
 			vor.hidden = true;
+			if (uwk) uwk.setAttribute('aria-pressed', st.uw ? 'true' : 'false');
 			panel();
+			uwListe();
 		};
+
+		// Unterwegs-Modus (Plus): eigener Standort, was jetzt offen hat, die nächsten Ziele mit Weg. Standort bleibt im Browser.
+		const K = () => window.swKonto || {};
+		const uwListe = () => {
+			if (!uwp) return;
+			if (!st.uw || st.wahl || st.swahl) { uwp.hidden = true; return; }
+			uwp.hidden = false;
+			const zu = '<button type="button" class="k4-pan-x" aria-label="Unterwegs-Modus beenden">×</button>';
+			if (!K().plus) {
+				uwp.innerHTML = `<span class="lbl grau">SEHENSWERT Plus</span><span class="k4-pan-t">Unterwegs-Modus</span><span class="grau">Dein Standort auf der Art Map, was gerade geöffnet hat und der Weg zur nächsten Ausstellung.</span><a href="/plus/" class="lbl pf k4-pan-l">Was Plus kann</a>${zu}`;
+			} else if (!st.ich) {
+				uwp.innerHTML = `<span class="lbl grau">Unterwegs</span><span class="grau" role="status">${esc(st.geo || 'Standort wird ermittelt …')}</span>${zu}`;
+			} else {
+				const j = st.j, nah = D.orte.map((o) => ({ o, d: dist(st.ich, [o.la, o.lo]), of: offen(o, j) })).filter((x) => x.of && x.of.k === 'offen').sort((a, b) => (a.d - (a.o.a ? 0.6 : 0)) - (b.d - (b.o.a ? 0.6 : 0))).slice(0, 5);
+				const sk = st.skulp ? D.werke.filter((w) => !w.weg && w.la).map((w) => ({ w, d: dist(st.ich, [w.la, w.lo]) })).sort((a, b) => a.d - b.d)[0] : null;
+				const fern = nah.length && nah[0].d > 60;
+				uwp.innerHTML = `<span class="lbl grau">Unterwegs · jetzt geöffnet</span>${nah.length ? `<ol class="k4-uw-l">${nah.map((x) => `<li><button type="button" data-uw-o="${x.o.id}">${esc(x.o.n)}</button><span class="grau">${esc(x.of.txt)} · ${esc(weit(x.d))}</span>${x.o.a ? `<span class="k4-uw-a"><span class="punkt"></span>${esc(x.o.a)}</span>` : ''}<a href="${esc(wegUrl(x.o.la, x.o.lo, x.d))}" target="_blank" rel="noopener" class="lbl">Weg</a></li>`).join('')}</ol>` : '<span class="grau">Gerade hat kein Haus mit bekannten Öffnungszeiten geöffnet. Die Skulpturen im Stadtraum sind immer da.</span>'}${sk ? `<span class="grau k4-uw-s">Nächste Skulptur: <button type="button" data-uw-w="${sk.w.id}">${esc(sk.w.n)}</button> · ${esc(weit(sk.d))}</span>` : ''}${fern ? '<span class="grau">Du bist gerade weit weg vom Münsterland. Die Liste zeigt trotzdem das Nächste.</span>' : ''}<span class="grau k4-uw-h">Öffnungszeiten ohne Gewähr, Standort bleibt auf deinem Gerät.</span>${zu}`;
+			}
+			uwp.querySelector('.k4-pan-x').addEventListener('click', () => uwAus());
+			uwp.querySelectorAll('[data-uw-o]').forEach((b) => b.addEventListener('click', () => { const o = D.orte.find((x) => x.id === Number(b.dataset.uwO)); if (!o[st.sicht]) st.sicht = o.ms ? 'ms' : 'rg'; st.wahl = o.id; st.swahl = null; flieg(o[st.sicht]); }));
+			uwp.querySelectorAll('[data-uw-w]').forEach((b) => b.addEventListener('click', () => { const w = D.werke.find((x) => x.id === Number(b.dataset.uwW)); st.sicht = 'ms'; st.swahl = w.id; st.wahl = null; flieg(w.ms); }));
+		};
+		let erstePos = true, uhrTakt = null;
+		const uwAus = () => { st.uw = false; if (st.geo_id != null) navigator.geolocation.clearWatch(st.geo_id); st.geo_id = null; clearInterval(uhrTakt); zeichne(); };
+		const uwAn = () => {
+			st.uw = true; st.j = jetzt(); st.wahl = null; st.swahl = null;
+			clearInterval(uhrTakt); uhrTakt = setInterval(() => { st.j = jetzt(); zeichne(); }, 60000);
+			if (K().plus) {
+				if (!navigator.geolocation) { st.geo = 'Dein Browser gibt keinen Standort heraus.'; }
+				else {
+					st.geo = null; erstePos = true;
+					st.geo_id = navigator.geolocation.watchPosition((p) => {
+						st.ich = [p.coords.latitude, p.coords.longitude]; st.geo = null;
+						if (erstePos) { erstePos = false; const l = lage(st.ich[0], st.ich[1]); st.sicht = l.ms ? 'ms' : 'rg'; setV({ z: 2, cx: l[st.sicht][0], cy: l[st.sicht][1] }); return; }
+						zeichne();
+					}, () => { st.geo = 'Den Standort konnten wir nicht abfragen. Erlaube ihn bitte in den Einstellungen deines Browsers.'; zeichne(); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
+				}
+			}
+			zeichne();
+		};
+		if (uwk) {
+			uwk.hidden = !(K().plus || K().pv);
+			uwk.addEventListener('click', () => (st.uw ? uwAus() : uwAn()));
+		}
 
 		// Klicks und Vorschau.
 		pktEl.addEventListener('click', (e) => {

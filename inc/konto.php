@@ -226,6 +226,8 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( $an ) {
 		$d['nonce'] = wp_create_nonce( 'wp_rest' );
 		$d['u']     = get_current_user_id();
+		$d['plus']  = function_exists( 'sw_plus_aktiv' ) && sw_plus_aktiv();
 	}
+	$d['pv'] = function_exists( 'sw_plus_verkauf' ) && sw_plus_verkauf();
 	wp_add_inline_script( 'sehenswert', 'window.swKonto=' . wp_json_encode( $d ) . ';', 'before' );
 }, 20 );

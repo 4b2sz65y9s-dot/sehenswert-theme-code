@@ -190,3 +190,22 @@ function sw_oeffnung_status( $txt, $jetzt = null ) {
 	}
 	return array( 'k' => 'zu', 'txt' => 'Heute nicht mehr geöffnet' );
 }
+
+/**
+ * Öffnungszeiten eines Tages als Minuten-Spannen: array( array( von, bis ), … ), array() = geschlossen, null = unklar.
+ * Für den Unterwegs-Modus der Art Map (Browser prüft selbst, ob gerade offen ist).
+ */
+function sw_oeff_tag( $txt, DateTimeImmutable $tag ) {
+	$plan = sw_oeff_plan( $txt );
+	if ( ! $plan ) {
+		return null;
+	}
+	$sonder = sw_oeff_heute_sonder( $txt, $tag );
+	if ( true === $sonder ) {
+		return array();
+	}
+	if ( null === $sonder || in_array( $tag->format( 'md' ), sw_feiertage( (int) $tag->format( 'Y' ) ), true ) ) {
+		return null;
+	}
+	return empty( $plan[ (int) $tag->format( 'N' ) ] ) ? array() : array_values( $plan[ (int) $tag->format( 'N' ) ] );
+}
