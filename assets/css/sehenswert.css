@@ -60,6 +60,7 @@ a:hover .t{background-size:100% 34%}
 .pf::after{content:'→';font-family:'neue-haas-grotesk-display',sans-serif;transition:transform .45s var(--ease)}
 a:hover .pf::after,a.pf:hover::after{transform:translateX(5px)}
 .kn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 15px/1 'neue-haas-grotesk-display',sans-serif;letter-spacing:.01em;cursor:pointer;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s}
+.kn[hidden]{display:none}
 .kn:hover{background:var(--ink);color:var(--grund)}
 .kn.voll{background:var(--ink);color:var(--grund)}
 .kn.voll:hover{background:var(--gelb);color:var(--ink)}

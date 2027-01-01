@@ -80,3 +80,11 @@
 .we-rest .we-t{font-size:18px}
 .we-link .feld{width:100%;max-width:620px}
 @media (max-width:700px){.we-liste>li{grid-template-columns:44px 1fr;gap:12px}.we-nr{font-size:22px}.we-dat{display:block;margin:6px 0 0}}
+/* Kunsttagebuch (Plus) */
+.tb-notiz{margin:10px 0 0;font-size:18px;line-height:1.5;max-width:680px;padding-left:14px;border-left:2px solid var(--gelb)}
+.tb-edit{margin-top:8px}
+.tb-edit summary{display:inline-block;list-style:none}
+.tb-edit summary::-webkit-details-marker{display:none}
+.tb-edit form{display:flex;flex-direction:column;gap:14px;margin-top:14px;max-width:560px}
+.tb-edit label{display:flex;flex-direction:column;gap:6px}
+.tb-edit textarea{font:inherit;font-size:17px;line-height:1.5;resize:vertical}

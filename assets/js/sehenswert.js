@@ -426,4 +426,21 @@
 				.catch(function (e) { fs.textContent = 'Das hat nicht geklappt: ' + e.message; kn.disabled = false; });
 		});
 	})();
+	// Plus: „Gesehen“ fürs Kunsttagebuch.
+	(function () {
+		const K = window.swKonto || {};
+		const b = document.querySelector('[data-sw-gesehen]');
+		if (!b || !(K.plus || K.pv)) return;
+		b.hidden = false;
+		const id = Number(b.dataset.swGesehen);
+		const setz = (an) => { b.setAttribute('aria-pressed', an ? 'true' : 'false'); b.textContent = an ? 'Gesehen ✓' : 'Gesehen'; b.title = an ? 'Steht in deinem Kunsttagebuch' : ''; };
+		if (!K.plus) { b.addEventListener('click', () => { location.href = '/tagebuch/'; }); return; }
+		const api = (daten) => fetch(K.api + 'tagebuch', { method: daten ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': K.nonce || '' }, body: daten ? JSON.stringify(daten) : undefined }).then((r) => r.json());
+		api().then((j) => setz((j.ids || []).includes(id))).catch(() => {});
+		b.addEventListener('click', () => {
+			const an = b.getAttribute('aria-pressed') !== 'true';
+			setz(an);
+			api({ id, weg: !an }).then((j) => setz((j.ids || []).includes(id))).catch(() => setz(!an));
+		});
+	})();
 })();

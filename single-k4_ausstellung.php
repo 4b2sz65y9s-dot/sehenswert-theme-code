@@ -59,6 +59,7 @@ while ( have_posts() ) :
 			<span class="kn<?php echo $lz['laeuft'] ? ' gelb' : ''; ?>" style="cursor: default"><?php if ( $lz['laeuft'] ) : ?><span class="punkt"></span><?php endif; ?><?php echo esc_html( $lz['rest'] ); ?></span>
 			<span class="au-knoepfe">
 				<button type="button" class="kn" aria-pressed="false" data-sw-merk="a:<?php echo (int) $id; ?>">Merken</button>
+				<button type="button" class="kn" aria-pressed="false" data-sw-gesehen="<?php echo (int) $id; ?>" hidden>Gesehen</button>
 				<?php if ( $kal ) : ?>
 					<span class="kal rechts" data-sw-kal>
 						<button type="button" class="kn" aria-expanded="false">Letzten Tag eintragen <span aria-hidden="true">▾</span></button>

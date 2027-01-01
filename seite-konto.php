@@ -58,7 +58,7 @@ get_header();
 		<?php endif; ?>
 		<?php if ( function_exists( 'sw_plus_aktiv' ) && sw_plus_aktiv( $u->ID ) ) : ?>
 		<p style="font-size: 19px; line-height: 1.5; margin: 0">Du hast SEHENSWERT Plus<?php echo 'monat' === get_user_meta( $u->ID, 'sw_plus_plan', true ) ? ' (monatlich)' : ' (jährlich)'; ?>. <?php echo $pl_endet ? 'Gekündigt, läuft bis ' : 'Verlängert sich am '; ?><?php echo esc_html( wp_date( 'j. F Y', $pl_bis ) ); ?>.</p>
-		<p style="margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 12px"><a class="kn gelb" href="<?php echo esc_url( home_url( '/wochenende/' ) ); ?>">Mein Wochenende</a><button type="button" class="kn" data-sw-plus-verwalten>Zahlung und Rechnungen</button><a class="kn" href="<?php echo esc_url( home_url( '/plus/beenden/' ) ); ?>">Plus kündigen</a></p>
+		<p style="margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 12px"><a class="kn gelb" href="<?php echo esc_url( home_url( '/wochenende/' ) ); ?>">Mein Wochenende</a><a class="kn" href="<?php echo esc_url( home_url( '/tagebuch/' ) ); ?>">Kunsttagebuch</a><button type="button" class="kn" data-sw-plus-verwalten>Zahlung und Rechnungen</button><a class="kn" href="<?php echo esc_url( home_url( '/plus/beenden/' ) ); ?>">Plus kündigen</a></p>
 		<p class="grau" data-sw-plus-status role="status" style="margin: 10px 0 0; font-size: 15px"></p>
 		<?php elseif ( function_exists( 'sw_plus_verkauf' ) && sw_plus_verkauf() ) : ?>
 		<p style="font-size: 19px; line-height: 1.5; margin: 0">Unterwegs-Modus, Mein Wochenende, Eröffnungs-Alarm und mehr. <a href="<?php echo esc_url( home_url( '/plus/' ) ); ?>" class="pf" style="text-decoration: underline">Was Plus kann</a></p>
