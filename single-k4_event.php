@@ -131,7 +131,7 @@ while ( have_posts() ) :
 	<?php endif; ?>
 
 	<section class="wrap" style="padding-top: 128px; padding-bottom: 152px">
-		<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 28px">
+		<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 16px; margin-bottom: 28px">
 			<div><p class="lbl grau" style="margin: 0 0 14px">Kalender</p><h2 class="sw" style="margin: 0; font-size: 56px; line-height: 1"><?php echo sw_nob( $weitere_titel ); // phpcs:ignore ?></h2></div>
 			<a href="<?php echo esc_url( home_url( '/kalender/' ) ); ?>" class="lbl pf">Ganzer Kalender</a>
 		</div>

@@ -86,7 +86,7 @@ $gesamt    = count( $posten );
 <?php endif; ?>
 
 <section id="liste" class="wrap" style="padding-top: <?php echo $sw_kp ? 56 : 128; ?>px; padding-bottom: 152px">
-	<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 36px">
+	<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 16px; margin-bottom: 36px">
 		<h2 class="sw" style="margin: 0; font-size: 68px; line-height: 1"><?php echo sw_nob( 'Von A bis Z' ); // phpcs:ignore ?></h2>
 	</div>
 	<?php foreach ( $orte as $b => $liste ) : ?>

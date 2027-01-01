@@ -123,7 +123,7 @@ while ( have_posts() ) :
 			$vnach   = (string) get_post_meta( get_the_ID(), 'k4_video_nachweis', true );
 			?>
 		<section class="wrap" style="padding-bottom: 96px">
-			<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 28px; padding-top: 18px; border-top: 1px solid var(--ink)"><p class="lbl" style="margin: 0">Im Raum</p><p class="lbl grau" style="margin: 0">Video, ohne Ton</p></div>
+			<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 16px; margin-bottom: 28px; padding-top: 18px; border-top: 1px solid var(--ink)"><p class="lbl" style="margin: 0">Im Raum</p><p class="lbl grau" style="margin: 0">Video, ohne Ton</p></div>
 			<figure class="art-video" style="margin: 0; display: flex; flex-direction: column; align-items: center; background: #e9e7e1; padding: 40px 0">
 				<video data-sw-video src="<?php echo esc_url( $video ); ?>"<?php echo $vposter ? ' poster="' . esc_url( $vposter ) . '"' : ''; ?> muted loop playsinline preload="metadata" style="display: block; max-height: min(80vh, 820px); max-width: 100%; height: auto; cursor: pointer" aria-label="<?php echo esc_attr( $vtext ? $vtext : 'Video aus der Ausstellung' ); ?>"></video>
 			</figure>
@@ -135,7 +135,7 @@ while ( have_posts() ) :
 			$hoch = array_shift( $strecke );
 			?>
 		<section class="wrap" style="padding-bottom: 128px">
-			<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 28px; padding-top: 18px; border-top: 1px solid var(--ink)"><p class="lbl" style="margin: 0">Bildstrecke</p><p class="lbl grau num" style="margin: 0"><?php echo count( $strecke ) + 1; ?> Bilder</p></div>
+			<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 16px; margin-bottom: 28px; padding-top: 18px; border-top: 1px solid var(--ink)"><p class="lbl" style="margin: 0">Bildstrecke</p><p class="lbl grau num" style="margin: 0"><?php echo count( $strecke ) + 1; ?> Bilder</p></div>
 			<div class="strecke" style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start">
 				<figure style="margin: 0"><div class="bild" style="aspect-ratio: 2 / 3"><img src="<?php echo esc_url( $hoch['url'] ); ?>" alt="<?php echo esc_attr( (string) get_post_meta( $hoch['id'], '_wp_attachment_image_alt', true ) ); ?>" loading="lazy"></div><figcaption style="margin-top: 10px; font-size: 14px; line-height: 1.4"><?php $ht = trim( wp_strip_all_tags( (string) get_post_field( 'post_content', $hoch['id'] ) ) ); if ( $ht ) : ?><?php echo esc_html( $ht ); ?><br><?php endif; ?><span class="grau"><?php echo esc_html( $hoch['nachweis'] ); ?></span></figcaption></figure>
 				<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px">
@@ -184,7 +184,7 @@ while ( have_posts() ) :
 		?>
 	<section style="border-top: 1px solid var(--ink)">
 		<div class="wrap" style="padding-top: 96px; padding-bottom: 152px">
-			<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 40px"><h2 class="sw" style="margin: 0; font-weight: 400; font-size: 56px; line-height: 1"><?php echo sw_nob( 'Weiter erzählt' ); // phpcs:ignore ?></h2><a href="<?php echo esc_url( home_url( '/magazin/' ) ); ?>" class="lbl pf">Alle Texte</a></div>
+			<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 16px; margin-bottom: 40px"><h2 class="sw" style="margin: 0; font-weight: 400; font-size: 56px; line-height: 1"><?php echo sw_nob( 'Weiter erzählt' ); // phpcs:ignore ?></h2><a href="<?php echo esc_url( home_url( '/magazin/' ) ); ?>" class="lbl pf">Alle Texte</a></div>
 			<div class="weiter" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px">
 				<?php foreach ( $weiter as $w ) :
 					$wt = sw_text( $w );

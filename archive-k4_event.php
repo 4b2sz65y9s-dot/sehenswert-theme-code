@@ -107,7 +107,7 @@ $tag_titel = function ( $ymd ) use ( $heute ) {
 		<div>
 			<?php foreach ( $tage as $ymd => $liste ) : ?>
 				<section class="kal-tag" data-tag="<?php echo esc_attr( $ymd ); ?>" style="margin-bottom: 64px">
-					<h2 style="margin: 0 0 18px; font-weight: 400; font-size: 40px; line-height: 1.05; letter-spacing: -0.02em; display: flex; justify-content: space-between; align-items: baseline; gap: 16px"><?php echo esc_html( $tag_titel( $ymd ) ); ?><span class="lbl grau num" data-sw-n><?php echo count( $liste ); ?></span></h2>
+					<h2 style="margin: 0 0 18px; font-weight: 400; font-size: 40px; line-height: 1.05; letter-spacing: -0.02em; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 16px"><?php echo esc_html( $tag_titel( $ymd ) ); ?><span class="lbl grau num" data-sw-n><?php echo count( $liste ); ?></span></h2>
 					<?php foreach ( $liste as $e ) :
 						$t   = $e['t'];
 						$ort = sw_ort( get_post_meta( $t->ID, 'ort', true ) );

@@ -68,6 +68,7 @@ a:hover .pf::after,a.pf:hover::after{transform:translateX(5px)}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--linie);background:var(--grund);color:var(--ink);font:400 15px/1 'neue-haas-grotesk-display',sans-serif;cursor:pointer;transition:border-color .3s,background .3s,color .3s}
 .chip:hover{border-color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--grund)}
+.chip[aria-pressed="true"] .grau{color:#bdbdbd}
 .punkt{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gelb);box-shadow:0 0 0 1px var(--ink)}
 .feld{width:100%;min-height:52px;border:0;border-bottom:1px solid var(--ink);background:transparent;font:400 20px/1.2 'neue-haas-grotesk-display',sans-serif;color:var(--ink);padding:0;outline:none;border-radius:0}
 .feld::placeholder{color:#9a9a9a}
@@ -159,3 +160,4 @@ main h2{animation:k4rv linear both;animation-timeline:view();animation-range:ent
 .platz-kalender{margin-top:36px;padding:24px}
 .platz-kalender .platz-marke{font-size:64px;margin-top:8px}
 .platz:hover .pf{text-decoration:underline}
+@media (max-width:600px){main h2.sw[style*="font-size: 56px"]{font-size:46px !important}main h2.sw[style*="font-size: 68px"]{font-size:54px !important}.au-ev .t,main [style*="font-size: 24px"]>.t,main [style*="font-size: 34px"]>.t{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}}

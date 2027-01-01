@@ -144,7 +144,7 @@ $tage_sp = sw_tage_bis_skulptur();
 					</div>
 				</div>
 				<figure class="held-bild" style="margin: 0">
-					<a href="<?php echo esc_url( $h['url'] ); ?>" class="bild held-film" style="aspect-ratio: 5 / 4; position: relative" tabindex="-1"><?php if ( $h['bild'] ) : ?><img src="<?php echo esc_url( $h['bild']['url'] ); ?>" alt="" style="object-position: 50% 30%"<?php echo $i ? ' loading="lazy"' : ''; ?>><?php else : echo sw_ersatz( $h['titel'], $h['rubrik'] ); endif; // phpcs:ignore ?></a>
+					<a href="<?php echo esc_url( $h['url'] ); ?>" class="bild held-film" style="aspect-ratio: 5 / 4; position: relative" tabindex="-1" aria-label="<?php echo esc_attr( $h['titel'] ); ?>"><?php if ( $h['bild'] ) : ?><img src="<?php echo esc_url( $h['bild']['url'] ); ?>" alt="" style="object-position: 50% 30%"<?php echo $i ? ' loading="lazy"' : ''; ?>><?php else : echo sw_ersatz( $h['titel'], $h['rubrik'] ); endif; // phpcs:ignore ?></a>
 					<figcaption class="grau" style="display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; font-size: 15px"><span><?php echo esc_html( $h['titel'] ); ?></span><span style="text-align: right"><?php echo esc_html( $h['bild']['nachweis'] ?? '' ); ?></span></figcaption>
 				</figure>
 			</div>
@@ -183,7 +183,7 @@ $tage_sp = sw_tage_bis_skulptur();
 
 <section class="split" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 96px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink)">
 	<div style="padding: 56px var(--rand) 56px; border-right: 1px solid var(--ink)">
-		<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 28px">
+		<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 16px; margin-bottom: 28px">
 			<div><p class="lbl grau" style="margin: 0 0 14px">Kalender</p><h2 class="sw" style="margin: 0; font-weight: 400; font-size: 52px; line-height: 1; letter-spacing: 0"><?php echo sw_nob( 'Als Nächstes' ); // phpcs:ignore ?></h2></div>
 			<a href="<?php echo esc_url( home_url( '/kalender/' ) ); ?>" class="lbl pf">Ganzer Kalender</a>
 		</div>
