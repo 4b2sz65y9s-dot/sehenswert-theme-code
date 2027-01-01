@@ -45,12 +45,12 @@
 			let h = sichtbar().map((o) => {
 				const q = P(o[s], v), gross = o.id === st.wahl, gelb = !!o.a || gross;
 				const d = gross ? 26 : (gelb ? 18 : 13);
-				return `<button type="button" class="k4-punkt${o.a ? ' lebt' : ''}" data-o="${o.id}" aria-label="${esc(o.n + (o.t ? ', ' + o.t : '') + (o.a ? ', Ausstellung läuft' : ''))}" style="left:${q[0]}%;top:${q[1]}%;z-index:${gross ? 3 : (gelb ? 2 : 1)}"><span style="width:${d}px;height:${d}px;background:${gelb ? '#ffef72' : '#000'};border:${gelb ? '2px solid #000' : '0'}"></span></button>`;
+				return `<button type="button" class="k4-punkt${o.a ? ' lebt' : ''}" data-o="${o.id}" aria-label="${esc(o.n + (o.t ? ', ' + o.t : '') + (o.a ? ', Ausstellung läuft' : ''))}" style="left:${q[0]}%;top:${q[1]}%;z-index:${gross ? 3 : (gelb ? 2 : 1)}"><span style="width:${d}px;height:${d}px;background:${gelb ? '#effe56' : '#000'};border:${gelb ? '2px solid #000' : '0'}"></span></button>`;
 			}).join('');
 			if (s === 'ms' && st.skulp) {
 				h += D.werke.map((w) => {
 					const q = P(w.ms, v), an = w.id === st.swahl, d = an ? 16 : 11;
-					return `<button type="button" class="k4-punkt" data-w="${w.id}" aria-label="${esc(w.n + ', ' + w.k + ' ' + w.j)}" style="left:${q[0]}%;top:${q[1]}%;z-index:${an ? 4 : 1}"><span style="width:${d}px;height:${d}px;border-radius:0;background:${an ? '#ffef72' : '#fff'};border:${w.weg ? '1.5px dashed #8a8a8a' : '2px solid #000'};transform:rotate(45deg)"></span></button>`;
+					return `<button type="button" class="k4-punkt" data-w="${w.id}" aria-label="${esc(w.n + ', ' + w.k + ' ' + w.j)}" style="left:${q[0]}%;top:${q[1]}%;z-index:${an ? 4 : 1}"><span style="width:${d}px;height:${d}px;border-radius:0;background:${an ? '#effe56' : '#fff'};border:${w.weg ? '1.5px dashed #8a8a8a' : '2px solid #000'};transform:rotate(45deg)"></span></button>`;
 				}).join('');
 			}
 			pktEl.innerHTML = h;

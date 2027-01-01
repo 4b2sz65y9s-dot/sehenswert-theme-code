@@ -9,7 +9,7 @@
 .k4-leg{display:flex;gap:18px;align-items:center}
 .k4-leg>span{display:inline-flex;gap:6px;align-items:center}
 .k4-leg>span[hidden]{display:none}
-.k4-l-gelb{width:12px;height:12px;border-radius:50%;background:#ffef72;border:1.5px solid #000}
+.k4-l-gelb{width:12px;height:12px;border-radius:50%;background:#effe56;border:1.5px solid #000}
 .k4-l-ort{width:10px;height:10px;border-radius:50%;background:#000}
 .k4-l-sk{width:10px;height:10px;background:#fff;border:2px solid #000}
 .k4-fl{position:absolute;inset:84px 0 0;overflow:hidden;border-top:1px solid #dedcd4;touch-action:pan-y}
@@ -22,7 +22,7 @@
 .k4-punkt:hover span,.k4-punkt:focus-visible span{transform:scale(1.5)}
 .k4-punkt:hover span[style*="rotate"],.k4-punkt:focus-visible span[style*="rotate"]{transform:rotate(45deg) scale(1.5) !important}
 .k4-punkt.lebt::after{content:"";position:absolute;inset:4px;border-radius:50%;pointer-events:none;animation:k4atmen 3.2s ease-out infinite}
-@keyframes k4atmen{0%{box-shadow:0 0 0 0 rgba(255,239,114,.85)}70%,100%{box-shadow:0 0 0 12px rgba(255,239,114,0)}}
+@keyframes k4atmen{0%{box-shadow:0 0 0 0 rgba(239,254,86,.85)}70%,100%{box-shadow:0 0 0 12px rgba(239,254,86,0)}}
 .k4-punkt:focus-visible{outline:2px solid #000;outline-offset:2px;border-radius:50%}
 .k4-ohne .k4-gk{transition:none}
 .k4-zoom{position:absolute;right:20px;bottom:36px;display:flex;flex-direction:column;background:#fff;border:1px solid #d6d4cb;border-radius:999px;overflow:hidden;z-index:6}

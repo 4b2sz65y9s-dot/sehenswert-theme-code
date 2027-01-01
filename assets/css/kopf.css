@@ -9,7 +9,7 @@
 @keyframes k4sIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.lauf{animation:none}}
 .k4-merk-ico{position:relative}
-.k4-merk-n{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#FFEF72;box-shadow:0 0 0 1px #000;font:600 11px/17px 'neue-haas-grotesk-display',sans-serif;text-align:center;color:#000}
+.k4-merk-n{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#effe56;box-shadow:0 0 0 1px #000;font:600 11px/17px 'neue-haas-grotesk-display',sans-serif;text-align:center;color:#000}
 .k4m{position:fixed;inset:0;z-index:210;background:#fff;display:flex;flex-direction:column;padding:0 var(--rand) 28px;overflow:auto;animation:k4sIn .3s var(--ease) both}
 .k4m-kopf{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px 0;border-bottom:1px solid var(--ink)}
 .k4m-logo{width:320px;max-width:52vw;height:auto;display:block}

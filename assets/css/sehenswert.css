@@ -14,7 +14,7 @@ License: 	The WebFont(s) listed in this document must follow the YouWorkForThem
 			All details above must always remain unaltered and visible in your CSS.
 */
 @font-face{font-family:'K4 Nob';src:url(../../fonts/nobleman.woff2) format('woff2');font-weight:400;font-display:swap}
-:root{--grund:#fff;--ink:#0b0b0b;--grau:#6b6b6b;--linie:rgba(0,0,0,.13);--gelb:#ffef72;--papier:#f5f4f0;--rand:clamp(20px,5vw,80px);--ease:cubic-bezier(.2,.7,.1,1)}
+:root{--grund:#fff;--ink:#0b0b0b;--grau:#6b6b6b;--linie:rgba(0,0,0,.13);--gelb:#effe56;--papier:#f5f4f0;--rand:clamp(20px,5vw,80px);--ease:cubic-bezier(.2,.7,.1,1)}
 body{margin:0;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 .k4{font-family:'neue-haas-grotesk-display',system-ui,sans-serif;color:var(--ink);background:#fff;font-kerning:normal}
 .k4 a{color:inherit;text-decoration:none}
@@ -94,7 +94,7 @@ a:hover .pf::after,a.pf:hover::after{transform:translateX(5px)}
 .k4-dot{display:inline-block;width:8px;height:8px;border-radius:50%;border:1.3px solid #8a8984;flex:none;font-style:normal}
 .k4-dot.offen,.k4-dot.bald{background:var(--gelb);border-color:var(--ink)}
 .k4-dot.offen{animation:k4puls 2.4s ease-in-out infinite}
-@keyframes k4puls{0%,100%{box-shadow:0 0 0 0 rgba(255,239,114,.9)}50%{box-shadow:0 0 0 5px rgba(255,239,114,0)}}
+@keyframes k4puls{0%,100%{box-shadow:0 0 0 0 rgba(239,254,86,.9)}50%{box-shadow:0 0 0 5px rgba(239,254,86,0)}}
 .k4-status{display:inline-flex;align-items:center;gap:8px;font-size:15px;line-height:1.3;color:var(--grau)}
 .k4-status.offen,.k4-status.bald{color:var(--ink)}
 @media (prefers-reduced-motion: reduce){.k4-dot.offen{animation:none}}
@@ -137,7 +137,7 @@ main h2{animation:k4rv linear both;animation-timeline:view();animation-range:ent
 .vorbei{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:28px;padding:16px 20px;background:var(--papier);font-size:15px}
 .ortszeile{display:block;font:600 12px/1.3 'neue-haas-grotesk-display',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#6e6d68;margin:0 0 14px}
 @media (max-width:900px){.fakt{grid-template-columns:repeat(2,minmax(0,1fr))}.fakt>div{padding-bottom:14px}}
-.ps-link{color:inherit;text-decoration:underline;text-decoration-color:#c9c7bf;text-decoration-thickness:1px;text-underline-offset:.18em;transition:text-decoration-color .3s}.ps-link:hover{text-decoration-color:#FFEF72;text-decoration-thickness:.35em;text-underline-offset:-.05em;text-decoration-skip-ink:none}
+.ps-link{color:inherit;text-decoration:underline;text-decoration-color:#c9c7bf;text-decoration-thickness:1px;text-underline-offset:.18em;transition:text-decoration-color .3s}.ps-link:hover{text-decoration-color:#effe56;text-decoration-thickness:.35em;text-underline-offset:-.05em;text-decoration-skip-ink:none}
 
 /* Negativ: weiß auf schwarz (Fuß, Magazin, Artikelkopf). Gelb bleibt Auszeichnung. */
 .neg{--grund:#0b0b0b;--ink:#f3f2ee;--grau:#9d9b94;--linie:rgba(255,255,255,.16);--papier:#1a1a18;background:var(--grund);color:var(--ink)}
