@@ -363,7 +363,7 @@
 				body: JSON.stringify({ email: mail.value.trim(), ziel: plus ? 'plus' : 'newsletter', app: !!(nl.querySelector('[name="app"]') || {}).checked, website: nl.querySelector('[name="website"]').value, dauer: Date.now() - t0 })
 			}).then((r) => r.json().then((d) => ({ ok: r.ok, d })))
 				.then(({ ok, d }) => {
-					if (ok) { nl.reset(); nl.classList.add('nl-fertig'); sag(plus ? 'Fast geschafft! Bitte klick in der Mail, die wir dir gerade geschickt haben, auf „Platz bestätigen“.' : 'Fast geschafft! Wir haben dir eine Mail geschickt. Bitte klick darin auf „Anmeldung bestätigen“, erst dann bist du dabei.'); }
+					if (ok) { nl.reset(); nl.classList.add('nl-fertig'); sag(plus ? 'Fast geschafft! Bitte klick in der Mail, die wir dir gerade geschickt haben, auf „Platz bestätigen“. Keine Mail da? Schau bitte auch im Spam-Ordner nach.' : 'Fast geschafft! Wir haben dir eine Mail geschickt. Bitte klick darin auf „Anmeldung bestätigen“, erst dann bist du dabei. Keine Mail da? Schau bitte auch im Spam-Ordner nach.'); }
 					else { sag(d && d.message ? d.message : 'Das hat nicht geklappt. Bitte versuch es später noch einmal.'); }
 				})
 				.catch(() => sag('Keine Verbindung. Bitte versuch es später noch einmal.'))
