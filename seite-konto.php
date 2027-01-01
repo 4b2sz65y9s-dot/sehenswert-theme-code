@@ -48,14 +48,14 @@ get_header();
 <section class="wrap" style="padding-top: 72px; padding-bottom: 144px">
 	<div class="in-abschnitt" style="max-width: 760px">
 		<h2>Plus</h2>
-		<p style="font-size: 19px; line-height: 1.5; margin: 0">Unterwegs-Modus, Mein Wochenende, Eröffnungs-Alarm und mehr kommen mit SEHENSWERT Plus. <a href="<?php echo esc_url( home_url( '/plus/' ) ); ?>" class="pf" style="text-decoration: underline">Was Plus kann</a></p>
+		<div><p style="font-size: 19px; line-height: 1.5; margin: 0">Unterwegs-Modus, Mein Wochenende, Eröffnungs-Alarm und mehr kommen mit SEHENSWERT Plus. <a href="<?php echo esc_url( home_url( '/plus/' ) ); ?>" class="pf" style="text-decoration: underline">Was Plus kann</a></p></div>
 	</div>
 	<?php if ( sw_konto_nur_leser( $u ) ) : ?>
 	<div class="in-abschnitt" style="max-width: 760px; margin-top: 56px">
 		<h2>Konto löschen</h2>
-		<p style="font-size: 17px; line-height: 1.5; margin: 0 0 18px">Löscht dein Konto und die gespeicherte Merkliste sofort und endgültig. Die Liste in diesem Browser bleibt erhalten.</p>
+		<div><p style="font-size: 17px; line-height: 1.5; margin: 0 0 18px">Löscht dein Konto und die gespeicherte Merkliste sofort und endgültig. Die Liste in diesem Browser bleibt erhalten.</p>
 		<button type="button" class="kn" data-sw-konto-weg>Konto löschen</button>
-		<span data-sw-konto-weg-frage hidden style="margin-left: 12px; font-size: 17px">Wirklich? <button type="button" class="kn" data-sw-konto-weg-ja style="margin-left: 8px">Ja, endgültig löschen</button></span>
+		<span data-sw-konto-weg-frage hidden style="margin-left: 12px; font-size: 17px">Wirklich? <button type="button" class="kn" data-sw-konto-weg-ja style="margin-left: 8px">Ja, endgültig löschen</button></span></div>
 	</div>
 	<?php endif; ?>
 </section>
