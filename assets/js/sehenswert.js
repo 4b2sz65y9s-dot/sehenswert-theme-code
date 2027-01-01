@@ -96,7 +96,7 @@
 				.then((r) => r.json().then((j) => [r.ok, j]))
 				.then(([ok, j]) => {
 					b.disabled = false;
-					if (ok) { kf.classList.add('konto-fertig'); st.innerHTML = '<strong style="font-size:22px;font-weight:500">Schau in dein Postfach.</strong><br>Wir haben dir einen Link an ' + kf.email.value.replace(/[<>&"]/g, '') + ' geschickt. Er gilt 30 Minuten.'; }
+					if (ok) { kf.classList.add('konto-fertig'); st.innerHTML = '<strong style="font-size:22px;font-weight:500">Schau in dein Postfach.</strong><br>Wir haben dir einen Link an ' + kf.email.value.replace(/[<>&"]/g, '') + ' geschickt. Er gilt 30 Minuten. Keine Mail da? Schau bitte auch im Spam-Ordner nach.'; }
 					else st.textContent = (j && j.message) || 'Das hat nicht geklappt. Bitte versuch es noch einmal.';
 				})
 				.catch(() => { b.disabled = false; st.textContent = 'Keine Verbindung. Bitte versuch es noch einmal.'; });
