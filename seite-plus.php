@@ -31,7 +31,7 @@ $frei = array( 'Magazin und Kritikenspiegel', 'Kalender und Ausstellungen', 'Art
 		<div class="ein3" style="border-top: 2px solid var(--ink); padding-top: 18px">
 			<p class="lbl grau" style="margin: 0 0 10px">Geplanter Preis</p>
 			<p style="margin: 0"><span class="sw num" style="font-size: 56px; line-height: 1">9,99 €</span> <span class="grau" style="font-size: 17px">im Jahr</span></p>
-			<p class="grau" style="margin: 12px 0 0; font-size: 15px; line-height: 1.5">oder 0,99 € im Monat. Noch nicht buchbar: Trag dich in die Warteliste ein, dann sagen wir dir zum Start Bescheid.</p>
+			<p class="grau" style="margin: 12px 0 0; font-size: 15px; line-height: 1.5">oder 1,49 € im Monat. Noch nicht buchbar: Trag dich in die Warteliste ein, dann sagen wir dir zum Start Bescheid.</p>
 			<p style="margin: 20px 0 0"><a class="kn gelb" href="#warteliste">Auf die Warteliste</a></p>
 		</div>
 	</div>
