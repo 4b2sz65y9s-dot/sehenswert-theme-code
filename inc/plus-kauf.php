@@ -64,25 +64,46 @@ function sw_stripe( $methode, $pfad, $daten = array() ) {
 	return $j;
 }
 
-/** Produkt, Preise und Webhook bei Stripe anlegen (einmal je Modus). */
+/** Produkt, Preise (per lookup_key wiederverwendet), Steuersatz 19 % und Webhook bei Stripe anlegen. */
 function sw_stripe_einrichten() {
-	$prod = sw_stripe( 'POST', 'products', array( 'name' => 'SEHENSWERT Plus', 'description' => 'Zusatzfunktionen für SEHENSWERT, jederzeit kündbar.', 'tax_code' => 'txcd_10000000' ) );
-	if ( is_wp_error( $prod ) ) {
-		return $prod;
-	}
+	$prod_id = '';
 	foreach ( SW_PLUS_PREISE as $plan => $p ) {
+		$da = sw_stripe( 'GET', 'prices?active=true&lookup_keys%5B%5D=plus_' . $plan );
+		if ( ! is_wp_error( $da ) && ! empty( $da['data'][0]['id'] ) && (int) $da['data'][0]['unit_amount'] === $p['cent'] ) {
+			update_option( 'sw_stripe_preis_' . $plan, $da['data'][0]['id'], false );
+			$prod_id = $da['data'][0]['product'];
+			continue;
+		}
+		if ( ! $prod_id ) {
+			$prod = sw_stripe( 'POST', 'products', array( 'name' => 'SEHENSWERT Plus', 'description' => 'Zusatzfunktionen für SEHENSWERT, jederzeit kündbar.' ) );
+			if ( is_wp_error( $prod ) ) {
+				return $prod;
+			}
+			$prod_id = $prod['id'];
+		}
 		$pr = sw_stripe( 'POST', 'prices', array(
-			'product'      => $prod['id'],
-			'currency'     => 'eur',
-			'unit_amount'  => $p['cent'],
-			'recurring'    => array( 'interval' => $p['intervall'] ),
-			'tax_behavior' => 'inclusive',
-			'nickname'     => 'Plus ' . $p['name'],
+			'product'             => $prod_id,
+			'currency'            => 'eur',
+			'unit_amount'         => $p['cent'],
+			'recurring'           => array( 'interval' => $p['intervall'] ),
+			'tax_behavior'        => 'inclusive',
+			'lookup_key'          => 'plus_' . $plan,
+			'transfer_lookup_key' => 'true',
+			'nickname'            => 'Plus ' . $p['name'],
 		) );
 		if ( is_wp_error( $pr ) ) {
 			return $pr;
 		}
 		update_option( 'sw_stripe_preis_' . $plan, $pr['id'], false );
+	}
+	$satz = get_option( 'sw_stripe_steuer' );
+	$tr   = $satz ? sw_stripe( 'GET', 'tax_rates/' . rawurlencode( $satz ) ) : null;
+	if ( ! $satz || is_wp_error( $tr ) || empty( $tr['active'] ) || (bool) $tr['livemode'] === sw_stripe_test() ) {
+		$tr = sw_stripe( 'POST', 'tax_rates', array( 'display_name' => 'USt.', 'description' => 'Umsatzsteuer 19 %', 'percentage' => '19', 'inclusive' => 'true', 'country' => 'DE', 'jurisdiction' => 'DE' ) );
+		if ( is_wp_error( $tr ) ) {
+			return $tr;
+		}
+		update_option( 'sw_stripe_steuer', $tr['id'], false );
 	}
 	$alt = get_option( 'sw_stripe_wh_id' );
 	if ( $alt ) {
@@ -91,14 +112,14 @@ function sw_stripe_einrichten() {
 	$wh = sw_stripe( 'POST', 'webhook_endpoints', array(
 		'url'            => rest_url( 'sehenswert/v1/stripe' ),
 		'description'    => 'SEHENSWERT Plus',
-		'enabled_events' => array( 'checkout.session.completed', 'customer.subscription.created', 'customer.subscription.updated', 'customer.subscription.deleted', 'invoice.payment_failed' ),
+		'enabled_events' => array( 'checkout.session.completed', 'customer.subscription.created', 'customer.subscription.updated', 'customer.subscription.deleted', 'invoice.paid', 'invoice.payment_failed' ),
 	) );
 	if ( is_wp_error( $wh ) ) {
 		return $wh;
 	}
 	update_option( 'sw_stripe_wh', $wh['secret'], false );
 	update_option( 'sw_stripe_wh_id', $wh['id'], false );
-	update_option( 'sw_stripe_produkt', $prod['id'], false );
+	update_option( 'sw_stripe_produkt', $prod_id, false );
 	return true;
 }
 
@@ -187,7 +208,7 @@ function sw_plus_kaufen( WP_REST_Request $req ) {
 		'mode'                 => 'subscription',
 		'customer'             => $kunde,
 		'client_reference_id'  => $uid,
-		'line_items'           => array( array( 'price' => get_option( 'sw_stripe_preis_' . $plan ), 'quantity' => 1 ) ),
+		'line_items'           => array( array_filter( array( 'price' => get_option( 'sw_stripe_preis_' . $plan ), 'quantity' => 1, 'tax_rates' => get_option( 'sw_stripe_steuer' ) ? array( get_option( 'sw_stripe_steuer' ) ) : null ) ) ),
 		'subscription_data'    => array( 'metadata' => array( 'wp_user' => $uid ) ),
 		'locale'               => 'de',
 		'billing_address_collection' => 'auto',
@@ -246,7 +267,15 @@ function sw_stripe_webhook( WP_REST_Request $req ) {
 		case 'customer.subscription.created':
 		case 'customer.subscription.updated':
 		case 'customer.subscription.deleted':
-			sw_plus_abo_merken( $obj );
+		case 'invoice.paid':
+		case 'invoice.payment_failed':
+			$sid = 'invoice' === ( $obj['object'] ?? '' ) ? ( $obj['subscription'] ?? ( $obj['parent']['subscription_details']['subscription'] ?? '' ) ) : ( $obj['id'] ?? '' );
+			if ( $sid ) {
+				$sub = sw_stripe( 'GET', 'subscriptions/' . rawurlencode( $sid ) );
+				if ( ! is_wp_error( $sub ) ) {
+					sw_plus_abo_merken( $sub );
+				}
+			}
 			break;
 	}
 	return array( 'ok' => true );
@@ -336,6 +365,9 @@ function sw_plus_einstellungen() {
 				if ( sw_stripe_test() !== $war_test || ! get_option( 'sw_stripe_preis_jahr' ) ) {
 					delete_option( 'sw_stripe_preis_jahr' );
 					delete_option( 'sw_stripe_preis_monat' );
+					delete_option( 'sw_stripe_steuer' );
+					delete_option( 'sw_stripe_wh' );
+					delete_option( 'sw_stripe_wh_id' );
 				}
 				$meldung = 'Schlüssel geprüft und gespeichert (' . ( sw_stripe_test() ? 'Testmodus' : 'Live-Modus' ) . ').';
 			} else {
@@ -365,7 +397,7 @@ function sw_plus_einstellungen() {
 			<p>Stripe: Entwickler &gt; API-Schlüssel &gt; Geheimer Schlüssel. Erst den Testschlüssel (sk_test_…), später den Live-Schlüssel (sk_live_…). Wird nach dem Speichern nicht mehr angezeigt.</p>
 			<p><input type="password" name="sw_stripe_sk" class="regular-text" autocomplete="off" placeholder="<?php echo sw_stripe_sk() ? 'gespeichert, wird nicht angezeigt' : 'sk_test_…'; ?>"> <button class="button button-primary">Prüfen und speichern</button></p>
 			<h2>2. Bei Stripe einrichten</h2>
-			<p>Legt das Produkt „SEHENSWERT Plus“, die Preise 9,99 € im Jahr und 1,49 € im Monat (inkl. MwSt.) und die Rückmeldung an diese Website an. Nach jedem Wechsel zwischen Test- und Live-Schlüssel einmal ausführen.</p>
+			<p>Übernimmt Produkt und Preise, wenn sie bei Stripe schon angelegt sind (Kennung plus_jahr und plus_monat), sonst legt es sie an: 9,99 € im Jahr und 1,49 € im Monat inkl. 19 % USt. Legt außerdem den Steuersatz und die Rückmeldung an diese Website an. Nach jedem Wechsel zwischen Test- und Live-Schlüssel einmal ausführen.</p>
 			<p><button class="button" name="sw_plus_einrichten" value="1" <?php disabled( ! sw_stripe_sk() ); ?>>Bei Stripe einrichten</button></p>
 			<h2>3. Verkauf freigeben</h2>
 			<p><label><input type="checkbox" name="sw_plus_verkauf" value="1" <?php checked( get_option( 'sw_plus_verkauf' ) ); ?>> Kaufknöpfe für alle zeigen (vorher nur für Admins)</label> <input type="hidden" name="sw_plus_verkauf_setzen" value="1"></p>
