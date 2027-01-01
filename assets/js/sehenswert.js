@@ -70,12 +70,13 @@
 		fetch(K.api + 'merkliste', { credentials: 'same-origin', headers: { 'X-WP-Nonce': K.nonce } }).then((r) => r.ok ? r.json() : null).then((d) => {
 			if (!d) return;
 			const schon = localStorage.getItem('k4merk_konto') === String(K.u);
-			let l = d.liste || [];
+			const srv = d.liste || [];
+			let l = srv.slice();
 			if (!schon) {
 				// Erstes Mal auf diesem Gerät: Browser-Liste dazunehmen.
 				lies().forEach((m) => { if (!l.some((x) => x.t === m.t && String(x.id) === String(m.id))) l.push({ t: m.t, id: Number(m.id) }); });
 				try { localStorage.setItem('k4merk_konto', String(K.u)); } catch (e) {}
-				if (l.length !== (d.liste || []).length) sende(l);
+				if (l.length !== srv.length) sende(l);
 			}
 			try { localStorage.setItem('k4merk', JSON.stringify(l)); } catch (e) {}
 			neuMalen();
