@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SEHENSWERT_VERSION', '0.31.5' );
+define( 'SEHENSWERT_VERSION', '0.32.0' );
 
 require_once __DIR__ . '/inc/daten.php';
 require_once __DIR__ . '/inc/helfer.php';
@@ -21,6 +21,7 @@ require_once __DIR__ . '/inc/koepfe.php';
 require_once __DIR__ . '/inc/newsletter.php';
 require_once __DIR__ . '/inc/plaetze.php';
 require_once __DIR__ . '/inc/konto.php';
+require_once __DIR__ . '/inc/plus-kauf.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -90,9 +91,10 @@ add_action( 'init', function () {
 	add_rewrite_rule( '^so-funktionierts/?$', 'index.php?sw_info=1', 'top' );
 	add_rewrite_rule( '^(ueber-uns|fuer-haeuser|mediadaten|gemerkt|in-der-naehe|foerdern|plus|konto)/?$', 'index.php?sw_seite=$matches[1]', 'top' );
 	add_rewrite_rule( '^newsletter/bestaetigt/?$', 'index.php?sw_seite=nl-bestaetigt', 'top' );
-	if ( '12' !== get_option( 'sw_rewrite_kalender' ) ) {
+	add_rewrite_rule( '^plus/(beenden|bedingungen)/?$', 'index.php?sw_seite=plus-$matches[1]', 'top' );
+	if ( '13' !== get_option( 'sw_rewrite_kalender' ) ) {
 		flush_rewrite_rules( false );
-		update_option( 'sw_rewrite_kalender', '12' );
+		update_option( 'sw_rewrite_kalender', '13' );
 	}
 } );
 
@@ -114,7 +116,7 @@ add_filter( 'template_include', function ( $t ) {
 	if ( isset( sw_einstiege()[ get_query_var( 'sw_einstieg' ) ] ) ) {
 		return get_theme_file_path( 'seite-einstieg.php' );
 	}
-	$seiten = array( 'ueber-uns' => 'seite-ueber-uns.php', 'fuer-haeuser' => 'seite-haeuser.php', 'mediadaten' => 'seite-mediadaten.php', 'gemerkt' => 'seite-gemerkt.php', 'in-der-naehe' => 'seite-naehe.php', 'foerdern' => 'seite-foerdern.php', 'nl-bestaetigt' => 'seite-nl-bestaetigt.php', 'plus' => 'seite-plus.php', 'konto' => 'seite-konto.php' );
+	$seiten = array( 'ueber-uns' => 'seite-ueber-uns.php', 'fuer-haeuser' => 'seite-haeuser.php', 'mediadaten' => 'seite-mediadaten.php', 'gemerkt' => 'seite-gemerkt.php', 'in-der-naehe' => 'seite-naehe.php', 'foerdern' => 'seite-foerdern.php', 'nl-bestaetigt' => 'seite-nl-bestaetigt.php', 'plus' => 'seite-plus.php', 'konto' => 'seite-konto.php', 'plus-beenden' => 'seite-plus-beenden.php', 'plus-bedingungen' => 'seite-plus-bedingungen.php' );
 	if ( isset( $seiten[ get_query_var( 'sw_seite' ) ] ) ) {
 		return get_theme_file_path( $seiten[ get_query_var( 'sw_seite' ) ] );
 	}
@@ -139,7 +141,7 @@ function sw_titel_virtuell_name() {
 	if ( isset( $e[ get_query_var( 'sw_einstieg' ) ] ) ) {
 		return $e[ get_query_var( 'sw_einstieg' ) ]['name'];
 	}
-	$seiten = array( 'ueber-uns' => 'Über uns', 'fuer-haeuser' => 'Für Häuser', 'mediadaten' => 'Mediadaten', 'gemerkt' => 'Gemerkt', 'in-der-naehe' => 'In der Nähe', 'foerdern' => 'Förderer werden', 'nl-bestaetigt' => 'Anmeldung bestätigt', 'plus' => 'SEHENSWERT Plus', 'konto' => 'Konto' );
+	$seiten = array( 'ueber-uns' => 'Über uns', 'fuer-haeuser' => 'Für Häuser', 'mediadaten' => 'Mediadaten', 'gemerkt' => 'Gemerkt', 'in-der-naehe' => 'In der Nähe', 'foerdern' => 'Förderer werden', 'nl-bestaetigt' => 'Anmeldung bestätigt', 'plus' => 'SEHENSWERT Plus', 'konto' => 'Konto', 'plus-beenden' => 'Plus kündigen oder widerrufen', 'plus-bedingungen' => 'Bedingungen für SEHENSWERT Plus' );
 	if ( isset( $seiten[ get_query_var( 'sw_seite' ) ] ) ) {
 		return $seiten[ get_query_var( 'sw_seite' ) ];
 	}

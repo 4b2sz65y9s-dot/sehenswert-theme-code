@@ -40,7 +40,7 @@ $sw_spalten = array(
 	<div class="lbl grau" style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--linie)">
 		<span>SEHENSWERT · Magazin für Kunst in Münster, Münsterland und Osnabrück</span>
 		<a href="https://www.nolte-hammer.de" data-sw-agentur>Initiiert und gestaltet von nolte/hammer</a>
-		<span style="display: flex; gap: 24px"><a href="<?php echo esc_url( home_url( '/impressum/' ) ); ?>">Impressum</a><a href="<?php echo esc_url( home_url( '/datenschutz/' ) ); ?>">Datenschutz</a><span class="num">© <?php echo esc_html( wp_date( 'Y' ) ); ?></span></span>
+		<span style="display: flex; gap: 24px"><a href="<?php echo esc_url( home_url( '/impressum/' ) ); ?>">Impressum</a><a href="<?php echo esc_url( home_url( '/datenschutz/' ) ); ?>">Datenschutz</a><?php if ( function_exists( 'sw_plus_verkauf' ) && get_option( 'sw_plus_verkauf' ) ) : ?><a href="<?php echo esc_url( home_url( '/plus/beenden/' ) ); ?>">Plus kündigen</a><?php endif; ?><span class="num">© <?php echo esc_html( wp_date( 'Y' ) ); ?></span></span>
 	</div>
 </div>
 </footer>

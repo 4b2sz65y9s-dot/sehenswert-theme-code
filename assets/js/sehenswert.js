@@ -380,4 +380,50 @@
 			new IntersectionObserver((es) => es.forEach((e) => { if (manuell) return; if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); } }), { threshold: 0.4 }).observe(v);
 		}
 	});
+	// Plus: kaufen, Zahlung verwalten, kündigen/widerrufen.
+	(function () {
+		const K = window.swKonto || {};
+		const st = document.querySelector('[data-sw-plus-status]');
+		function los(pfad, daten, knopf) {
+			if (knopf) knopf.disabled = true;
+			if (st) st.textContent = 'Einen Moment, du wirst zu Stripe weitergeleitet …';
+			fetch(K.api + pfad, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': K.nonce || '' }, body: JSON.stringify(daten || {}) })
+				.then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+				.then(function (a) {
+					if (a.ok && a.j.url) { window.location.href = a.j.url; return; }
+					throw new Error(a.j && a.j.message ? a.j.message : 'Fehler');
+				})
+				.catch(function (e) { if (st) st.textContent = 'Das hat nicht geklappt: ' + e.message + ' Bitte versuch es gleich noch einmal.'; if (knopf) knopf.disabled = false; });
+		}
+		document.querySelectorAll('[data-sw-plus-kaufen]').forEach(function (b) {
+			b.addEventListener('click', function () { los('plus/kaufen', { plan: b.getAttribute('data-sw-plus-kaufen') }, b); });
+		});
+		const v = document.querySelector('[data-sw-plus-verwalten]');
+		if (v) v.addEventListener('click', function () { los('plus/verwalten', {}, v); });
+
+		const f = document.querySelector('[data-sw-beenden]');
+		if (!f) return;
+		const kn = f.querySelector('[data-sw-beenden-knopf]');
+		const gr = f.querySelector('[data-sw-grund]');
+		const fs = f.querySelector('[data-sw-beenden-status]');
+		const text = { kuendigen: 'Jetzt kündigen', widerruf: 'Jetzt widerrufen', ausserordentlich: 'Jetzt kündigen' };
+		function art() { return (f.querySelector('[name="art"]:checked') || {}).value || 'kuendigen'; }
+		f.addEventListener('change', function () { kn.textContent = text[art()]; gr.hidden = art() !== 'ausserordentlich'; });
+		f.addEventListener('submit', function (e) {
+			e.preventDefault();
+			if (!f.name.value.trim() || !f.email.value.trim()) { fs.textContent = 'Bitte Name und E-Mail-Adresse angeben.'; return; }
+			kn.disabled = true; fs.textContent = 'Wird gesendet …';
+			fetch(K.api + 'plus/beenden', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ art: art(), name: f.name.value, email: f.email.value, grund: f.grund.value, website: f.website.value }) })
+				.then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+				.then(function (a) {
+					if (!a.ok) throw new Error(a.j && a.j.message ? a.j.message : 'Fehler');
+					const d = document.querySelector('[data-sw-beenden-fertig]');
+					d.querySelector('[data-sw-bf-titel]').textContent = a.j.titel + ' ist eingegangen';
+					d.querySelector('[data-sw-bf-folge]').textContent = a.j.folge;
+					d.querySelector('[data-sw-bf-zeit]').textContent = a.j.zeit;
+					f.hidden = true; d.hidden = false; d.focus();
+				})
+				.catch(function (e) { fs.textContent = 'Das hat nicht geklappt: ' + e.message; kn.disabled = false; });
+		});
+	})();
 })();

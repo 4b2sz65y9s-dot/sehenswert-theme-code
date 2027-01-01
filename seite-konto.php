@@ -48,7 +48,26 @@ get_header();
 <section class="wrap" style="padding-top: 72px; padding-bottom: 144px">
 	<div class="in-abschnitt" style="max-width: 760px">
 		<h2>Plus</h2>
-		<div><p style="font-size: 19px; line-height: 1.5; margin: 0">Unterwegs-Modus, Mein Wochenende, Eröffnungs-Alarm und mehr kommen mit SEHENSWERT Plus. <a href="<?php echo esc_url( home_url( '/plus/' ) ); ?>" class="pf" style="text-decoration: underline">Was Plus kann</a></p></div>
+		<div>
+		<?php
+		$pl_bis   = (int) get_user_meta( $u->ID, 'sw_plus_bis', true );
+		$pl_endet = (int) get_user_meta( $u->ID, 'sw_plus_endet', true );
+		if ( isset( $_GET['plus'] ) && 'danke' === $_GET['plus'] ) : // phpcs:ignore
+			?>
+		<p class="nl-status" style="margin: 0 0 18px; font-size: 19px; line-height: 1.4; padding: 6px 0 6px 20px">Danke! Deine Zahlung ist angekommen. Plus ist gleich freigeschaltet, spätestens nach einer Minute. Die Rechnung kommt per Mail.</p>
+		<?php endif; ?>
+		<?php if ( function_exists( 'sw_plus_aktiv' ) && sw_plus_aktiv( $u->ID ) ) : ?>
+		<p style="font-size: 19px; line-height: 1.5; margin: 0">Du hast SEHENSWERT Plus<?php echo 'monat' === get_user_meta( $u->ID, 'sw_plus_plan', true ) ? ' (monatlich)' : ' (jährlich)'; ?>. <?php echo $pl_endet ? 'Gekündigt, läuft bis ' : 'Verlängert sich am '; ?><?php echo esc_html( wp_date( 'j. F Y', $pl_bis ) ); ?>.</p>
+		<p style="margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 12px"><button type="button" class="kn" data-sw-plus-verwalten>Zahlung und Rechnungen</button><a class="kn" href="<?php echo esc_url( home_url( '/plus/beenden/' ) ); ?>">Plus kündigen</a></p>
+		<p class="grau" data-sw-plus-status role="status" style="margin: 10px 0 0; font-size: 15px"></p>
+		<?php elseif ( function_exists( 'sw_plus_verkauf' ) && sw_plus_verkauf() ) : ?>
+		<p style="font-size: 19px; line-height: 1.5; margin: 0">Unterwegs-Modus, Mein Wochenende, Eröffnungs-Alarm und mehr. <a href="<?php echo esc_url( home_url( '/plus/' ) ); ?>" class="pf" style="text-decoration: underline">Was Plus kann</a></p>
+		<p style="margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="kn gelb" data-sw-plus-kaufen="jahr">Plus für 9,99 € im Jahr</button><button type="button" class="kn" data-sw-plus-kaufen="monat">1,49 € im Monat</button></p>
+		<p class="grau" data-sw-plus-status role="status" style="margin: 10px 0 0; font-size: 15px"><?php echo sw_stripe_test() ? 'Testmodus: Es wird nichts abgebucht.' : ''; ?></p>
+		<?php else : ?>
+		<p style="font-size: 19px; line-height: 1.5; margin: 0">Unterwegs-Modus, Mein Wochenende, Eröffnungs-Alarm und mehr kommen mit SEHENSWERT Plus. <a href="<?php echo esc_url( home_url( '/plus/' ) ); ?>" class="pf" style="text-decoration: underline">Was Plus kann</a></p>
+		<?php endif; ?>
+		</div>
 	</div>
 	<?php if ( sw_konto_nur_leser( $u ) ) : ?>
 	<div class="in-abschnitt" style="max-width: 760px; margin-top: 56px">

@@ -18,7 +18,7 @@ $funktionen = array(
 	'Kunsttagebuch.'      => 'Hake ab, was du gesehen hast, mit Notiz und Foto. Am Jahresende bekommst du dein persönliches Kunstjahr.',
 	'Gemeinsam hingehen.' => 'Sag, wann du in eine Ausstellung gehst, und triff andere, die sich dafür interessieren. Dazu ein offener SEHENSWERT-Termin im Monat.',
 );
-$frei = array( 'Magazin und Kritikenspiegel', 'Kalender und Ausstellungen', 'Art Map und Orte', 'In der Nähe mit deinem Standort', 'Merkliste, bald mit Konto auf allen Geräten', 'Newsletter jeden Donnerstag' );
+$frei = array( 'Magazin und Kritikenspiegel', 'Kalender und Ausstellungen', 'Art Map und Orte', 'In der Nähe mit deinem Standort', 'Merkliste mit Konto auf allen Geräten', 'Newsletter jeden Donnerstag' );
 ?>
 <div class="neg">
 <section class="wrap" style="padding-top: 104px; padding-bottom: 88px">
@@ -31,8 +31,21 @@ $frei = array( 'Magazin und Kritikenspiegel', 'Kalender und Ausstellungen', 'Art
 		<div class="ein3" style="border-top: 2px solid var(--ink); padding-top: 18px">
 			<p class="lbl grau" style="margin: 0 0 10px">Geplanter Preis</p>
 			<p style="margin: 0"><span class="sw num" style="font-size: 56px; line-height: 1">9,99 €</span> <span class="grau" style="font-size: 17px">im Jahr</span></p>
+			<?php if ( function_exists( 'sw_plus_verkauf' ) && sw_plus_verkauf() ) : ?>
+			<p class="grau" style="margin: 12px 0 0; font-size: 15px; line-height: 1.5">oder 1,49 € im Monat. Inklusive Mehrwertsteuer, jederzeit zum Ende der Laufzeit kündbar.<?php echo sw_stripe_test() ? ' <strong>Testmodus</strong>' : ''; ?></p>
+			<?php if ( sw_plus_aktiv() ) : ?>
+			<p style="margin: 20px 0 0"><a class="kn gelb" href="<?php echo esc_url( home_url( '/konto/' ) ); ?>">Du hast Plus</a></p>
+			<?php elseif ( is_user_logged_in() ) : ?>
+			<p style="margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="kn gelb" data-sw-plus-kaufen="jahr">Plus für 9,99 € im Jahr</button><button type="button" class="kn" data-sw-plus-kaufen="monat">1,49 € im Monat</button></p>
+			<p class="grau" data-sw-plus-status role="status" style="margin: 10px 0 0; font-size: 15px"></p>
+			<?php else : ?>
+			<p style="margin: 20px 0 0"><a class="kn gelb" href="<?php echo esc_url( home_url( '/konto/?ziel=%2Fplus%2F' ) ); ?>">Anmelden und Plus buchen</a></p>
+			<p class="grau" style="margin: 10px 0 0; font-size: 15px">Plus hängt an deinem kostenlosen Konto. Die Anmeldung geht per Mail-Link.</p>
+			<?php endif; ?>
+			<?php else : ?>
 			<p class="grau" style="margin: 12px 0 0; font-size: 15px; line-height: 1.5">oder 1,49 € im Monat. Noch nicht buchbar: Trag dich in die Warteliste ein, dann sagen wir dir zum Start Bescheid.</p>
 			<p style="margin: 20px 0 0"><a class="kn gelb" href="#warteliste">Auf die Warteliste</a></p>
+			<?php endif; ?>
 		</div>
 	</div>
 </section>
