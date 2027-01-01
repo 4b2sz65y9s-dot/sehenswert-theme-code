@@ -137,7 +137,7 @@
 					st.geo = null; erstePos = true;
 					st.geo_id = navigator.geolocation.watchPosition((p) => {
 						st.ich = [p.coords.latitude, p.coords.longitude]; st.geo = null;
-						if (erstePos) { erstePos = false; const l = lage(st.ich[0], st.ich[1]); st.sicht = l.ms ? 'ms' : 'rg'; setV({ z: 2, cx: l[st.sicht][0], cy: l[st.sicht][1] }); return; }
+						if (erstePos) { erstePos = false; const l = lage(st.ich[0], st.ich[1]); st.sicht = l.ms ? 'ms' : 'rg'; setV({ z: 2, cx: l[st.sicht][0], cy: l[st.sicht][1] + (window.innerWidth <= 700 ? 14 : 0) }); return; }
 						zeichne();
 					}, () => { st.geo = 'Den Standort konnten wir nicht abfragen. Erlaube ihn bitte in den Einstellungen deines Browsers.'; zeichne(); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
 				}
